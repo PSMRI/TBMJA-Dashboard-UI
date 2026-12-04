@@ -1,0 +1,38 @@
+/** DB-19: one row of the screened-population matrix. */
+export interface MatrixRow {
+  /** Demographic category label, e.g. "Male" or ">5–15 years". */
+  label: string;
+  /** Which block the row belongs to — used for grouping and the overlap rule. */
+  group: "sex" | "age" | "overlap" | "total";
+  screened: number;
+  cxrDone: number;
+  truenatDone: number;
+  /** DB-21: coverage as a percentage of the eligible group. */
+  cxrPct: number;
+  truenatPct: number;
+  /** True for Pregnant women — shown separately, never added to the total. */
+  excludedFromTotal?: boolean;
+}
+
+/** DB-23: unscreened population and the reasons recorded. */
+export interface UnscreenedRow {
+  label: string;
+  count: number;
+  pct: number;
+}
+
+export interface MatrixData {
+  scopeLabel: string;
+  rows: MatrixRow[];
+  total: MatrixRow;
+  unscreened: {
+    total: number;
+    groups: UnscreenedRow[];
+    reasons: UnscreenedRow[];
+  };
+  /**
+   * DB-20 reconciliation. If a check fails the UI shows a data-quality flag
+   * instead of a number, rather than presenting a figure that does not add up.
+   */
+  checks: { label: string; passed: boolean; detail: string }[];
+}

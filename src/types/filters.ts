@@ -1,0 +1,36 @@
+export type Period = "Last 7 days" | "This month" | "This cycle" | "Since launch" | "Custom";
+
+export const ALL_STATES = "All states";
+export const ALL_DISTRICTS = "All districts";
+export const ALL_BLOCKS = "All TB units";
+export const ALL_PHIS = "All PHIs";
+export const ALL_VILLAGES = "All villages";
+export const ALL_TEAMS = "All camp teams";
+export const ALL_CAMP_STATUS = "All camp statuses";
+
+/** DB-01: six geography levels, each populated from the one above it. */
+export interface Filters {
+  period: Period;
+  /** Only used when period is "Custom" (DB-03). */
+  from?: string;
+  to?: string;
+  state: string;
+  district: string;
+  block: string;
+  phi: string;
+  village: string;
+  team: string;
+  /** DB-03: Conducted / Ongoing / Not conducted, plus Planned and Postponed. */
+  campStatus: string;
+}
+
+export const INITIAL_FILTERS: Filters = {
+  period: "This cycle",
+  state: ALL_STATES,
+  district: ALL_DISTRICTS,
+  block: ALL_BLOCKS,
+  phi: ALL_PHIS,
+  village: ALL_VILLAGES,
+  team: ALL_TEAMS,
+  campStatus: ALL_CAMP_STATUS,
+};

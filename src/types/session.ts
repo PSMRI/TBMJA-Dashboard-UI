@@ -1,0 +1,35 @@
+export type Role =
+  | "NATIONAL_ADMIN"
+  | "STATE_ADMIN"
+  | "DISTRICT_ADMIN"
+  | "BLOCK_TU_ADMIN"
+  | "PHI_ADMIN"
+  | "VILLAGE_USER"
+  | "CAMP_TEAM_LEAD"
+  | "SYSTEM_ADMIN"
+  | "STORES_MANAGER";
+
+export type ScopeLevel =
+  | "national" | "state" | "district" | "block" | "phi" | "village" | "camp_team";
+
+/**
+ * What the user is allowed to see (DB-02). In production this is resolved
+ * server-side at login and enforced by the API — the UI only reflects it.
+ */
+export interface Scope {
+  level: ScopeLevel;
+  state?: string;
+  district?: string;
+  block?: string;
+  phi?: string;
+  village?: string;
+  team?: string;
+}
+
+export interface Session {
+  userId: string;
+  name: string;
+  role: Role;
+  scopeLabel: string;
+  scope: Scope;
+}

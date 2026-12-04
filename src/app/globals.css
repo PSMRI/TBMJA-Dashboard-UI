@@ -1,0 +1,67 @@
+@import "tailwindcss";
+
+/* Tokens copied verbatim from the prototype's :root block. */
+:root {
+  --ink: #1c2b3a;
+  --ink-2: #44566b;
+  --ink-3: #6b7a8c;
+  --base: #eef2f5;
+  --panel: #fff;
+  --line: #d7dde2;
+  --line-soft: #e6eaed;
+  --primary: #1b4e7e;
+  --primary-deep: #143a5f;
+  --accent-warm: #e07b39;
+  --chart-blue: #2d6da8;
+  --ok: #1e8a5a;
+  --warn: #d98e1b;
+  --bad: #b3372b;
+  --ok-bg: #e4f2ea;
+  --warn-bg: #faf0dc;
+  --bad-bg: #f7e4e1;
+  --series-1: #2a78d6;
+  --series-2: #eb6834;
+  --series-3: #1baf7a;
+  --series-4: #eda100;
+  --wait: #b9c3cd;
+  --shadow: 0 1px 2px #1428460f, 0 1px 1px #1428460a;
+}
+
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-base: var(--base);
+  --color-panel: var(--panel);
+  --color-line: var(--line);
+  --color-line-soft: var(--line-soft);
+  --color-primary: var(--primary);
+  --color-primary-deep: var(--primary-deep);
+  --color-accent-warm: var(--accent-warm);
+  --color-chart-blue: var(--chart-blue);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-bg: var(--ok-bg);
+  --color-warn-bg: var(--warn-bg);
+  --color-bad-bg: var(--bad-bg);
+  --color-series-1: var(--series-1);
+  --color-series-2: var(--series-2);
+  --color-series-3: var(--series-3);
+  --color-series-4: var(--series-4);
+  --color-wait: var(--wait);
+
+  --font-sans: var(--font-plex);
+  --font-mono: var(--font-plex-mono);
+}
+
+body {
+  background: var(--base);
+  color: var(--ink);
+  font-family: var(--font-plex), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Tabular figures for every number in the UI, as in the prototype. */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
