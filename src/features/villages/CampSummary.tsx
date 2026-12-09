@@ -30,7 +30,8 @@ function Field({ label, value, hint }: { label: string; value: string; hint?: st
 
 /** DB-11 to DB-18: the camp summary for a single village. */
 export function CampSummary({ summary }: { summary: VillageSummary }) {
-  const daysVariance = summary.actualCampDays - summary.estimatedCampDays;
+  const daysVariance = summary.actualCampDays !== null && summary.estimatedCampDays !== null
+    ? summary.actualCampDays - summary.estimatedCampDays : null;
 
   return (
     <Panel>
@@ -63,7 +64,7 @@ export function CampSummary({ summary }: { summary: VillageSummary }) {
           <Field
             label="Enumerated population"
             value={formatIndianNumber(summary.enumeratedPopulation)}
-            hint={`${formatPercent((summary.enumeratedPopulation / summary.estimatedPopulation) * 100)} of estimated`}
+            hint={`${formatPercent(summary.estimatedPopulation !== null && summary.estimatedPopulation > 0 ? (summary.enumeratedPopulation / summary.estimatedPopulation) * 100 : null)} of estimated`}
           />
 
           <Field label="Camp start" value={summary.campStart ?? "—"} />
@@ -71,11 +72,11 @@ export function CampSummary({ summary }: { summary: VillageSummary }) {
             label="Camp end"
             value={summary.campEnd ?? (summary.status === "Ongoing" ? "In progress" : "—")}
           />
-          <Field label="Estimated camp days" value={String(summary.estimatedCampDays)} />
+          <Field label="Estimated camp days" value={summary.estimatedCampDays === null ? "—" : String(summary.estimatedCampDays)} />
           <Field
             label="Actual camp days"
             value={summary.actualCampDays ? String(summary.actualCampDays) : "—"}
-            hint={summary.actualCampDays
+            hint={summary.actualCampDays && daysVariance !== null
               ? daysVariance === 0 ? "On plan"
                 : `${daysVariance > 0 ? "+" : ""}${daysVariance} vs plan`
               : undefined}
@@ -93,7 +94,7 @@ export function CampSummary({ summary }: { summary: VillageSummary }) {
           />
           <Field
             label="Mop-up round"
-            value={summary.mopUpRequired ? "Required" : "Not required"}
+            value={summary.mopUpRequired === null ? "—" : summary.mopUpRequired ? "Required" : "Not required"}
             hint={summary.mopUpRequired ? "Closed below 85% coverage" : undefined}
           />
         </div>

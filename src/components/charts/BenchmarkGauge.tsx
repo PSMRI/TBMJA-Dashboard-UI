@@ -36,7 +36,7 @@ export function BenchmarkGauge({ benchmark }: { benchmark: Benchmark }) {
   const scaleMax = benchmark.scaleMax ?? 100;
   const clamp = (v: number) => Math.max(0, Math.min(v / scaleMax, 1));
 
-  const valueFrac = clamp(benchmark.value);
+  const valueFrac = benchmark.value === null ? 0 : clamp(benchmark.value);
   const benchmarkFrac = clamp(benchmark.benchmark);
 
   // The tick crosses the band, sticking out slightly on each side.
@@ -48,7 +48,7 @@ export function BenchmarkGauge({ benchmark }: { benchmark: Benchmark }) {
       <div
         className="relative h-[78px] w-[140px]"
         role="img"
-        aria-label={`${benchmark.label} ${benchmark.value.toFixed(1)}${benchmark.unit}, benchmark ${benchmark.benchmark}${benchmark.unit}`}
+        aria-label={`${benchmark.label} ${benchmark.value === null ? "—" : benchmark.value.toFixed(1)}${benchmark.unit}, benchmark ${benchmark.benchmark}${benchmark.unit}`}
       >
         <svg viewBox="0 0 140 78" className="h-full w-full">
           <path d={arcPath(0, 1)} fill="none" stroke="var(--line-soft)" strokeWidth={BAND} />
@@ -71,8 +71,8 @@ export function BenchmarkGauge({ benchmark }: { benchmark: Benchmark }) {
         </svg>
 
         <div className="absolute bottom-0 left-0 right-0 text-center text-[19px] font-semibold leading-none tnum">
-          {benchmark.value.toFixed(1)}
-          {benchmark.unit}
+          {benchmark.value === null ? "—" : benchmark.value.toFixed(1)}
+          {benchmark.value !== null && benchmark.unit}
         </div>
       </div>
 

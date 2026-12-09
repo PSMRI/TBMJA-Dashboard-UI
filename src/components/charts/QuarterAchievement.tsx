@@ -4,7 +4,8 @@ import { BarChart, Bar, XAxis, YAxis, Cell, ReferenceLine, ResponsiveContainer, 
 import type { QuarterAchievement as Row } from "@/types/fcsds";
 
 /** Green once past the expected-today line, amber within 15 points, else red. */
-function colorFor(pct: number, expected: number) {
+function colorFor(pct: number | null, expected: number | null) {
+  if (pct === null || expected === null) return "var(--line-soft)";
   if (pct >= expected * 0.95) return "var(--ok)";
   if (pct >= expected * 0.8) return "var(--warn)";
   return "var(--bad)";
@@ -15,7 +16,7 @@ export function QuarterAchievementChart({
   expectedTodayPct,
 }: {
   rows: Row[];
-  expectedTodayPct: number;
+  expectedTodayPct: number | null;
 }) {
   return (
     <div
@@ -46,11 +47,11 @@ export function QuarterAchievementChart({
             contentStyle={{ fontSize: 12, borderRadius: 8, border: "1px solid var(--line)" }}
           />
           <ReferenceLine
-            x={expectedTodayPct}
+            x={expectedTodayPct ?? undefined}
             stroke="var(--ink)"
             strokeDasharray="4 3"
             label={{
-              value: `Expected today ${Math.round(expectedTodayPct)}%`,
+              value: `Expected today ${expectedTodayPct === null ? "—" : Math.round(expectedTodayPct)}%`,
               position: "top",
               fontSize: 10,
               fill: "var(--ink-3)",

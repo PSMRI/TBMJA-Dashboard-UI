@@ -20,19 +20,18 @@ export function Donut({
   centreLabel,
 }: {
   slices: DonutSlice[];
-  centreValue: number;
+  centreValue: number | null;
   centreLabel: string;
 }) {
-  const total = slices.reduce((sum, s) => sum + s.value, 0);
+  const available = slices.every((slice) => slice.value !== null);
+  const total = slices.reduce((sum, s) => sum + (s.value ?? 0), 0);
 
-  let offset = 0;
-  const arcs = slices.map((slice) => {
-    const fraction = total > 0 ? slice.value / total : 0;
+  const arcs = slices.reduce<(DonutSlice & { length: number; offset: number })[]>((arcs, slice) => {
+    const fraction = available && total > 0 ? (slice.value ?? 0) / total : 0;
     const length = fraction * CIRCUMFERENCE;
-    const arc = { ...slice, length, offset };
-    offset += length;
-    return arc;
-  });
+    const previous = arcs.at(-1);
+    return [...arcs, { ...slice, length, offset: previous ? previous.offset + previous.length : 0 }];
+  }, []);
 
   return (
     <div className="flex items-center gap-4">
@@ -74,7 +73,7 @@ export function Donut({
             <span className="text-ink-2">{slice.label}</span>
             <span className="ml-auto pl-3 font-semibold tnum">{formatIndianNumber(slice.value)}</span>
             <span className="w-11 text-right text-[11px] text-ink-3 tnum">
-              {total ? Math.round((slice.value / total) * 100) : 0}%
+              {!available ? "—" : `${total ? Math.round(((slice.value ?? 0) / total) * 100) : 0}%`}
             </span>
           </li>
         ))}

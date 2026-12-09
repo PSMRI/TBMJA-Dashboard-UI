@@ -6,8 +6,9 @@ import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { loadNeedsAction } from "@/store/slices/needsActionSlice";
 import { applyScope } from "@/store/slices/filtersSlice";
 import { AppHeader } from "@/components/layout/AppHeader";
-import { FilterBar } from "@/components/layout/FilterBar";
+import { ProgrammeFilters } from "@/features/geography/ProgrammeFilters";
 import { DATA_REFRESHED_AT, TEAMS_NOT_SYNCED_24H, TOTAL_BLOCK_TEAMS } from "@/store/mockData";
+import { USE_API_FILTERS } from "@/lib/programme/config";
 
 export default function PortalLayout({ children }: { children: React.ReactNode }) {
   const router = useRouter();
@@ -22,9 +23,9 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     }
   }, [session, router]);
 
-  // Pin the filters this role has no choice about, before any panel loads.
+  // Sample role mappings belong only to demo geography, never Java location IDs.
   useEffect(() => {
-    if (session) dispatch(applyScope(session.scope));
+    if (session && !USE_API_FILTERS) dispatch(applyScope(session.scope));
   }, [dispatch, session]);
 
   // The tab badge needs the queue totals on every page, not just this tab.
@@ -45,7 +46,7 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         totalTeams={TOTAL_BLOCK_TEAMS}
         needsActionBadge={needsActionBadge}
       />
-      <FilterBar />
+      <ProgrammeFilters />
       <main className="mx-auto w-full max-w-7xl px-4 py-5 md:px-6">{children}</main>
     </div>
   );

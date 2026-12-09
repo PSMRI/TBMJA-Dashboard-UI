@@ -1,10 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
-import { clsx } from "clsx";
 import { useRouter } from "next/navigation";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadOverview } from "@/store/slices/overviewSlice";
+import { useProgrammeDashboard } from "./useProgrammeDashboard";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { KpiCard } from "@/components/panels/KpiCard";
 import { DataSourceBanner } from "@/components/panels/DataSourceBanner";
@@ -19,20 +16,12 @@ import { BubbleChart } from "@/components/charts/BubbleChart";
 import { PaceBar } from "@/components/charts/PaceBar";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 import type { PerformanceRow } from "@/types/overview";
+import { ProgrammeGeography } from "@/features/geography/ProgrammeGeography";
+import { USE_API_DASHBOARD, USE_API_FILTERS } from "@/lib/programme/config";
 
 export function OverviewPage() {
-  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { data, status, live } = useAppSelector((state) => state.overview);
-  const filters = useAppSelector((state) => state.filters);
-  const session = useAppSelector((state) => state.auth.session);
-
-  // Refetches whenever a filter changes — this is the seam the real API
-  // slots into, with the same filter object sent as query params.
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadOverview({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
+  const { data, status, live, partialError } = useProgrammeDashboard();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load overview data.</div>;
@@ -44,7 +33,7 @@ export function OverviewPage() {
 
   // Defensive: scope + filters should never combine to an empty set now that
   // the dropdowns cascade, but say so plainly rather than drawing blank panels.
-  if (data.reach[1]?.total === 0) {
+  if (!USE_API_DASHBOARD && !USE_API_FILTERS && data.reach[1]?.total === 0) {
     return (
       <div className="rounded-xl border border-line bg-panel p-8 text-center shadow-[var(--shadow)]">
         <p className="text-[14px] font-semibold text-ink">No data for this combination</p>
@@ -65,34 +54,10 @@ export function OverviewPage() {
   ];
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" title={partialError ?? undefined}>
       <DataSourceBanner live={live} />
 
-      {/* Programme reach — every count split Active / Inactive (DB-06) */}
-      <div className="flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-panel px-4 py-2.5 text-[12.5px] shadow-[var(--shadow)]">
-        <span className="font-semibold text-ink">Programme reach</span>
-        {data.reach.map((r) => (
-          <span
-            key={r.label}
-            onClick={r.label === "Villages" ? () => router.push("/villages") : undefined}
-            className={clsx(
-              "flex items-baseline gap-1.5 text-ink-3",
-              r.label === "Villages" && "cursor-pointer hover:text-primary"
-            )}
-          >
-            {r.label}
-            <b className="text-[14px] text-ink tnum">{formatIndianNumber(r.total)}</b>
-            <span className="text-[11px] text-ok tnum">{r.active} active</span>
-            {r.inactive > 0 && (
-              <span className="text-[11px] text-ink-3 tnum">{r.inactive} inactive</span>
-            )}
-          </span>
-        ))}
-        <span className="ml-auto text-[11.5px] text-ink-3">
-          Data as of {data.dataAsOf}
-          {data.staleTeams > 0 && ` · ${data.staleTeams} team(s) not synced`}
-        </span>
-      </div>
+      <ProgrammeGeography sample={data} onVillagesClick={() => router.push("/villages")} />
 
       {/* KPI cards */}
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">

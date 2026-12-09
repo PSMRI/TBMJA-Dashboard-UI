@@ -6,7 +6,7 @@ import { formatIndianNumber } from "@/lib/utils/format";
 import type { Kpi } from "@/types/overview";
 
 export function KpiCard({ kpi, onClick }: { kpi: Kpi; onClick?: () => void }) {
-  const isUp = kpi.changePct >= 0;
+  const isUp = kpi.changePct !== null && kpi.changePct >= 0;
   const trendData = kpi.trend.map((value, i) => ({ i, value }));
 
   return (
@@ -36,11 +36,11 @@ export function KpiCard({ kpi, onClick }: { kpi: Kpi; onClick?: () => void }) {
         <span
           className={clsx(
             "rounded-full px-2 py-0.5 text-[11px] font-semibold tnum",
-            isUp ? "bg-ok-bg text-ok" : "bg-bad-bg text-bad"
+            kpi.changePct === null ? "bg-base text-ink-3" : isUp ? "bg-ok-bg text-ok" : "bg-bad-bg text-bad"
           )}
           title="Change vs the previous period of the same length"
         >
-          {isUp ? "▲" : "▼"} {Math.abs(kpi.changePct).toFixed(1)}%
+          {kpi.changePct === null ? "—" : `${isUp ? "▲" : "▼"} ${Math.abs(kpi.changePct).toFixed(1)}%`}
         </span>
       </div>
 

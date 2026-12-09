@@ -19,10 +19,11 @@ const PACE_COLOR = {
  * Green >= 95% of pace · amber 80-95% · red below 80%.
  */
 export function PaceBar({ datum }: { datum: PaceVsTarget }) {
-  const actualPct = datum.target > 0 ? Math.min((datum.actual / datum.target) * 100, 100) : 0;
-  const expectedValue = (datum.target * datum.expectedToday) / 100;
-  const pacePct = expectedValue > 0 ? (datum.actual / expectedValue) * 100 : 0;
-  const status = paceStatus(pacePct);
+  const available = datum.actual !== null && datum.target !== null && datum.expectedToday !== null;
+  const actualPct = available && datum.target! > 0 ? Math.min((datum.actual! / datum.target!) * 100, 100) : 0;
+  const expectedValue = available ? (datum.target! * datum.expectedToday!) / 100 : 0;
+  const pacePct = available ? expectedValue > 0 ? (datum.actual! / expectedValue) * 100 : 0 : null;
+  const status = pacePct === null ? "warn" : paceStatus(pacePct);
 
   return (
     <div className="flex flex-col gap-1 py-1.5">
@@ -39,7 +40,7 @@ export function PaceBar({ datum }: { datum: PaceVsTarget }) {
               color: PACE_COLOR[status],
             }}
           >
-            {pacePct.toFixed(0)}%
+            {pacePct === null ? "—" : `${pacePct.toFixed(0)}%`}
           </span>
           <span className="tnum text-ink-3">
             {formatIndianNumber(datum.actual)} / {formatIndianNumber(datum.target)}
@@ -54,7 +55,7 @@ export function PaceBar({ datum }: { datum: PaceVsTarget }) {
         />
         <div
           className="absolute top-[-3px] h-[16px] w-0.5 bg-ink"
-          style={{ left: `${datum.expectedToday}%` }}
+          style={{ left: `${datum.expectedToday ?? 0}%`, visibility: datum.expectedToday === null ? "hidden" : undefined }}
           title="Expected by today"
         />
       </div>

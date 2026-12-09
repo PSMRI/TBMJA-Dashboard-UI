@@ -1,9 +1,9 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import {
-  ALL_BLOCKS, ALL_CAMP_STATUS, ALL_DISTRICTS, ALL_PHIS, ALL_STATES, ALL_TEAMS, ALL_VILLAGES,
-  INITIAL_FILTERS, type Filters, type Period,
+  ALL_VILLAGES, INITIAL_FILTERS, type Filters, type Period, type SelectedGeography,
 } from "@/types/filters";
 import type { Scope } from "@/types/session";
+import { selectGeography } from "@/lib/programme/geography";
 
 const filtersSlice = createSlice({
   name: "filters",
@@ -28,27 +28,26 @@ const filtersSlice = createSlice({
     // DB-01: changing a level resets everything below it, so an impossible
     // combination can never be selected.
     setState: (state, action: PayloadAction<string>) => {
-      state.state = action.payload;
-      state.district = ALL_DISTRICTS; state.block = ALL_BLOCKS;
-      state.phi = ALL_PHIS; state.village = ALL_VILLAGES; state.team = ALL_TEAMS;
+      selectGeography(state, "state", action.payload);
     },
     setDistrict: (state, action: PayloadAction<string>) => {
-      state.district = action.payload;
-      state.block = ALL_BLOCKS; state.phi = ALL_PHIS;
-      state.village = ALL_VILLAGES; state.team = ALL_TEAMS;
+      selectGeography(state, "district", action.payload);
     },
     setBlock: (state, action: PayloadAction<string>) => {
-      state.block = action.payload;
-      state.phi = ALL_PHIS; state.village = ALL_VILLAGES; state.team = ALL_TEAMS;
+      selectGeography(state, "block", action.payload);
     },
     setPhi: (state, action: PayloadAction<string>) => {
-      state.phi = action.payload;
-      state.village = ALL_VILLAGES;
+      selectGeography(state, "phi", action.payload);
     },
-    setVillage: (state, action: PayloadAction<string>) => { state.village = action.payload; },
-    setTeam: (state, action: PayloadAction<string>) => { state.team = action.payload; },
+    setVillage: (state, action: PayloadAction<string>) => { selectGeography(state, "village", action.payload); },
+    setTeam: (state, action: PayloadAction<string>) => { selectGeography(state, "team", action.payload); },
 
     resetFilters: () => INITIAL_FILTERS,
+
+    /** Accept the server's resolved parents/defaults only for the current query. */
+    reconcileGeography: (state, action: PayloadAction<SelectedGeography>) => {
+      Object.assign(state, action.payload);
+    },
 
     /** DB-02: pins the filters a role has no choice about. */
     applyScope: (state, action: PayloadAction<Scope>) => {
@@ -66,7 +65,7 @@ const filtersSlice = createSlice({
 export const {
   setPeriod, setCustomRange, setCampStatus,
   setState, setDistrict, setBlock, setPhi, setVillage, setTeam,
-  resetFilters, applyScope,
+  resetFilters, applyScope, reconcileGeography,
 } = filtersSlice.actions;
 
 export type { Filters };

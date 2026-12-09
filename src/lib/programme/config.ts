@@ -1,0 +1,14 @@
+import { API_BASE_URL } from "@/lib/api/config";
+
+/** Public programme configuration. Explicit API mode also supports same-origin Java. */
+export const FILTERS_SOURCE = process.env.NEXT_PUBLIC_FILTERS_SOURCE
+  ?? (API_BASE_URL ? "api" : "demo");
+
+export const USE_API_FILTERS = FILTERS_SOURCE === "api";
+
+export const PROGRAMME_START_DATE = process.env.NEXT_PUBLIC_PROGRAMME_START_DATE ?? "";
+
+/** Feature sources are independent; demo geography must not disable dashboard requests. */
+export const USE_API_CAMPS = (process.env.NEXT_PUBLIC_CAMPS_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
+export const USE_API_DASHBOARD = (process.env.NEXT_PUBLIC_DASHBOARD_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
+

@@ -1,18 +1,21 @@
+import type { GeographyLevel } from "./filters";
+
 export type StatusBand = "green" | "amber" | "red" | "blue";
 
 /** DB-06: every count split Active / Inactive. */
 export interface ReachCount {
+  level: GeographyLevel;
   label: string;
-  total: number;
-  active: number;
-  inactive: number;
+  total: number | null;
+  active: number | null;
+  inactive: number | null;
 }
 
 export interface Kpi {
   id: string;
   label: string;
-  value: number;
-  changePct: number;
+  value: number | null;
+  changePct: number | null;
   subText: string;
   icon: string;
   color: string;
@@ -25,13 +28,13 @@ export interface ActionTile {
   id: string;
   label: string;
   subLabel: string;
-  count: number;
+  count: number | null;
   severity: "red" | "amber";
 }
 
 export interface FunnelStage {
   stage: string;
-  count: number;
+  count: number | null;
   /** Scaled bar width so later stages stay visible. */
   widthPct: number;
   rateLabel?: string;
@@ -44,7 +47,7 @@ export interface FunnelStage {
 export interface Benchmark {
   id: string;
   label: string;
-  value: number;
+  value: number | null;
   benchmark: number;
   unit: string;
   status: StatusBand;
@@ -56,8 +59,8 @@ export interface Benchmark {
 export interface WeeklyPoint {
   week: string;
   screened: number;
-  cxr: number;
-  presumptive: number;
+  cxr: number | null;
+  presumptive: number | null;
 }
 
 export interface WeeklyCasesPoint {
@@ -68,7 +71,7 @@ export interface WeeklyCasesPoint {
 
 export interface DonutSlice {
   label: string;
-  value: number;
+  value: number | null;
   color: string;
 }
 
@@ -84,9 +87,9 @@ export interface PaceVsTarget {
   /** FC-SDS indicator id, e.g. "1.0". */
   id: string;
   indicator: string;
-  actual: number;
-  target: number;
-  expectedToday: number;
+  actual: number | null;
+  target: number | null;
+  expectedToday: number | null;
 }
 
 export interface PerformanceRow {
@@ -101,7 +104,7 @@ export interface PerformanceRow {
 export interface OverviewData {
   reach: ReachCount[];
   dataAsOf: string;
-  staleTeams: number;
+  staleTeams: number | null;
   kpis: Kpi[];
   actionTiles: ActionTile[];
   cascadeFunnel: FunnelStage[];
@@ -110,8 +113,8 @@ export interface OverviewData {
   weeklyCases: WeeklyCasesPoint[];
   howTbWasFound: DonutSlice[];
   presumptiveRoute: DonutSlice[];
-  detectedTotal: number;
-  presumptiveTotal: number;
+  detectedTotal: number | null;
+  presumptiveTotal: number | null;
   /** "District" normally; "TB unit" once a single district is in view. */
   breakdownLevel: string;
   /** Same, cased for mid-sentence use: "district" but "TB unit". */

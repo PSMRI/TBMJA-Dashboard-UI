@@ -8,8 +8,8 @@ export interface MatrixRow {
   cxrDone: number;
   truenatDone: number;
   /** DB-21: coverage as a percentage of the eligible group. */
-  cxrPct: number;
-  truenatPct: number;
+  cxrPct: number | null;
+  truenatPct: number | null;
   /** True for Pregnant women — shown separately, never added to the total. */
   excludedFromTotal?: boolean;
 }

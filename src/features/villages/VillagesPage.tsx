@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { clsx } from "clsx";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadVillages } from "@/store/slices/villagesSlice";
+import { useAppDispatch } from "@/lib/hooks/redux";
+import { useProgrammeCamps } from "./useProgrammeCamps";
 import { setVillage } from "@/store/slices/filtersSlice";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { Input } from "@/components/ui/Input";
@@ -16,17 +16,10 @@ type SortKey = "name" | "status" | "screened" | "coverage";
 
 export function VillagesPage() {
   const dispatch = useAppDispatch();
-  const { data, status } = useAppSelector((s) => s.villages);
-  const filters = useAppSelector((s) => s.filters);
-  const session = useAppSelector((s) => s.auth.session);
+  const { data, status, filters } = useProgrammeCamps();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("screened");
   const [asc, setAsc] = useState(false);
-
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadVillages({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load villages.</div>;
@@ -42,26 +35,14 @@ export function VillagesPage() {
       const dir = asc ? 1 : -1;
       if (sort === "name") return a.name.localeCompare(b.name) * dir;
       if (sort === "status") return a.status.localeCompare(b.status) * dir;
-      if (sort === "coverage") return (a.coverage - b.coverage) * dir;
-      return (a.screened - b.screened) * dir;
+      if (sort === "coverage") return ((a.coverage ?? -1) - (b.coverage ?? -1)) * dir;
+      return ((a.screened ?? -1) - (b.screened ?? -1)) * dir;
     });
 
   const toggleSort = (key: SortKey) => {
     if (key === sort) setAsc((v) => !v);
     else { setSort(key); setAsc(false); }
   };
-
-  const Th = ({ k, label, align = "left" }: { k: SortKey; label: string; align?: "left" | "right" }) => (
-    <th
-      onClick={() => toggleSort(k)}
-      className={clsx(
-        "cursor-pointer select-none px-4 py-2 text-[11px] font-medium text-ink-3 hover:text-primary",
-        align === "right" ? "text-right" : "text-left"
-      )}
-    >
-      {label}{sort === k && (asc ? " ↑" : " ↓")}
-    </th>
-  );
 
   return (
     <div className="space-y-4">
@@ -89,13 +70,13 @@ export function VillagesPage() {
             <table className="w-full min-w-[920px] text-[12.5px]">
               <thead className="sticky top-0 bg-panel">
                 <tr className="border-b border-line">
-                  <Th k="name" label="VILLAGE" />
+                  <Th k="name" label="VILLAGE" sort={sort} asc={asc} onSort={toggleSort} />
                   <th className="px-4 py-2 text-left text-[11px] font-medium text-ink-3">PHI · TB UNIT</th>
                   <th className="px-4 py-2 text-left text-[11px] font-medium text-ink-3">CAMP TEAM</th>
-                  <Th k="status" label="STATUS" />
+                  <Th k="status" label="STATUS" sort={sort} asc={asc} onSort={toggleSort} />
                   <th className="px-4 py-2 text-left text-[11px] font-medium text-ink-3">CAMP DATES</th>
-                  <Th k="screened" label="SCREENED" align="right" />
-                  <Th k="coverage" label="COVERAGE" align="right" />
+                  <Th k="screened" label="SCREENED" align="right" sort={sort} asc={asc} onSort={toggleSort} />
+                  <Th k="coverage" label="COVERAGE" align="right" sort={sort} asc={asc} onSort={toggleSort} />
                   <th className="px-4 py-2 text-left text-[11px] font-medium text-ink-3">MOP-UP</th>
                 </tr>
               </thead>
@@ -132,6 +113,22 @@ export function VillagesPage() {
   );
 }
 
+function Th({ k, label, align = "left", sort, asc, onSort }: {
+  k: SortKey; label: string; align?: "left" | "right"; sort: SortKey; asc: boolean; onSort: (key: SortKey) => void;
+}) {
+  return (
+    <th
+      onClick={() => onSort(k)}
+      className={clsx(
+        "cursor-pointer select-none px-4 py-2 text-[11px] font-medium text-ink-3 hover:text-primary",
+        align === "right" ? "text-right" : "text-left"
+      )}
+    >
+      {label}{sort === k && (asc ? " ↑" : " ↓")}
+    </th>
+  );
+}
+
 function Row({
   row, selected, onSelect,
 }: {
@@ -159,7 +156,7 @@ function Row({
       </td>
       <td className="px-4 py-2 text-right tnum">{formatIndianNumber(row.screened)}</td>
       <td className="px-4 py-2 text-right tnum">
-        {row.coverage > 0 ? formatPercent(row.coverage) : "—"}
+        {row.coverage !== null && row.coverage > 0 ? formatPercent(row.coverage) : "—"}
       </td>
       <td className="px-4 py-2">
         {row.mopUpRequired

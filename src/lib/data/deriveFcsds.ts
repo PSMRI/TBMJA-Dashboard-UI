@@ -1,3 +1,4 @@
+import { FCSDS_SECTIONS, QUARTER_ROWS } from "@/lib/programme/indicatorDefinitions";
 import { selectDistricts } from "./legacyRows";
 import { QUARTER_DAYS_ELAPSED, QUARTER_DAYS_TOTAL } from "./legacyRows";
 import type { Filters } from "@/types/filters";
@@ -12,13 +13,10 @@ import type { FcsdsData, FcsdsIndicator, FcsdsSplit } from "@/types/fcsds";
  */
 const SEP_SHARE = 0.453382;
 const OCT_SHARE = 0.56584;
-const NOV_SHARE = 0.43416;
 
 /** Shares taken from the prototype's own sex and age splits. */
 const MALE = 0.500312;
-const FEMALE = 0.499688;
 const AGE_UNDER_15 = 0.315789;
-const AGE_OVER_15 = 0.684211;
 
 /** Ratios that are fixed in the prototype's dataset. */
 const ASYMPTOMATIC_OF_DETECTED = 1039 / 2467;
@@ -130,130 +128,29 @@ export function deriveFcsds(filters: Filters, scope: Scope): FcsdsData {
     };
   }
 
-  // Disaggregation sets, from the indicator dictionary.
-  const MFA = "M/F; \u226415, >15";
-  const MFAC = "M/F; \u226415, >15; Facility/Community";
-  const MF5 = "M/F; \u22645, >5";
-  const AGE16 = "16 age-sex cells: M/F \u00d7 0\u20134, 5\u201314, 15\u201324, 25\u201334, 35\u201344, 45\u201354, 55\u201364, \u226565";
-
-  const sections: FcsdsData["sections"] = [
-    {
-      title: "Section 1 — Screening and testing",
-      indicators: [
-        indicator("1.0", 1, "Number of people screened for TB", screened, MFAC, { splits: true, setting: true }),
-        indicator("1.1", 2, "Number of people screened with CXR", cxrDone, MFAC, { splits: true }),
-        indicator("1.2", 3, "Number of people with presumptive TB", presumptive, MFAC, { splits: true }),
-        indicator("1.3", 4, "Presumptive TB identified on CXR abnormality without symptoms", cxrOnlyPresumptive, MFAC),
-        indicator("1.4", 5, "Presumptive TB who received diagnostic testing", naatTested, MFA),
-        indicator("1.5", 6, "Among those tested, number who received a rapid molecular test", naatTested, MFA, {
-          note: "TrueNat — all testing in camps is molecular",
-          defect: "D2 — the source logic is identical to 1.4, so this can never differ from it",
-        }),
-      ],
-    },
-    {
-      title: "Section 2 — Diagnosis",
-      indicators: [
-        indicator("2.0", 7, "Number of people detected with TB (all forms)", detected, MFA, {
-          splits: true,
-          defect: "D1 — the source logic counts only bacteriologically confirmed cases, which drops clinical and extrapulmonary TB and makes 2.0 equal 2.2. Shown here as all forms, per the guide definition",
-        }),
-        indicator("2.1", 8, "TB diagnosed out of presumptive identified only on X-ray (asymptomatic TB)", asymptomaticTb, MFA),
-        indicator("2.2", 9, "Number of bacteriologically confirmed pulmonary TB", bacConfirmed, MFA),
-      ],
-    },
-    {
-      title: "Section 3 — Treatment initiation",
-      indicators: [
-        indicator("3.0", 10, "Bacteriologically confirmed TB started on treatment", bactTreated, MFA, { splits: true }),
-        indicator("3.1", 11, "Bacteriologically negative (clinical TB) started on treatment", clinicalTreated, MFA, {
-          defect: "D3 — no logic is defined for this indicator. Derived here as 3.3 minus 3.0, which is an assumption, not a measurement",
-        }),
-        indicator("3.2", 12, "Extrapulmonary TB started on treatment", 0, MFA, {
-          note: "Not recorded by camp teams",
-          defect: "D3 — no logic is defined. Shown as zero because camps do not diagnose extrapulmonary TB, not because the true value is zero",
-        }),
-        indicator("3.3", 13, "All forms of TB cases started treatment", treated, MFA),
-        indicator("3.4", 14, "New and relapse pulmonary TB started on treatment", newRelapse, AGE16, {
-          defect: "D8 — this indicator alone uses eight age bands; the split shown here is the standard one",
-        }),
-      ],
-    },
-    {
-      title: "Section 4 — Drug-resistant TB",
-      indicators: [
-        indicator("4.0", 15, "Bact. positive TB that received rifampicin resistance testing", rifTested, MFA, { splits: true }),
-        indicator("4.1", 16, "RR/MDR-TB diagnosed", drTb, MFA, { splits: true }),
-        indicator("5.0", 17, "RR/MDR-TB started on treatment", drTbTreated, MFA, { splits: true }),
-      ],
-    },
-    {
-      title: "Section 5 — Treatment outcomes",
-      indicators: [
-        unavailable("6.0", 18, "DS-TB treatment success rate", MFA,
-          "Cohort outcome — due roughly 6 months after treatment start", "rate"),
-        unavailable("7.0", 19, "DR-TB treatment success rate", MFA,
-          "Cohort outcome — due after the DR-TB regimen ends", "rate"),
-      ],
-    },
-    {
-      title: "Section 6 — TPT screening, eligibility, initiation and completion",
-      indicators: [
-        unavailable("8.0", 20, "People screened for TPT among contacts", MF5,
-          "Contact investigation not captured by camp teams"),
-        unavailable("8.1", 21, "Active TB diagnosed among contacts screened for TPT", MF5,
-          "Contact investigation not captured by camp teams"),
-        unavailable("8.2", 22, "People screened for TPT among PLHIV", MF5,
-          "PLHIV status not captured by camp teams"),
-        unavailable("8.3", 23, "People screened for TPT among other risk groups", MF5,
-          "Risk-group screening not captured by camp teams"),
-        unavailable("8.4", 24, "People eligible for TPT among contacts", MF5,
-          "Contact investigation not captured by camp teams"),
-        unavailable("8.5", 25, "People eligible for TPT among PLHIV", MFA,
-          "PLHIV status not captured by camp teams"),
-        unavailable("8.6", 26, "People eligible for TPT among other risk groups", MF5,
-          "Risk-group screening not captured by camp teams"),
-        unavailable("9.0", 27, "People started on TPT (overall)", "Not routinely disaggregated",
-          "TPT initiation not in the live datasets"),
-        unavailable("9.1", 28, "People started TPT among contacts", MF5,
-          "TPT initiation not in the live datasets"),
-        unavailable("9.2", 29, "People started TPT among PLHIV", MF5,
-          "TPT initiation not in the live datasets"),
-        unavailable("9.3", 30, "People started TPT among other risk groups", MF5,
-          "TPT initiation not in the live datasets"),
-        unavailable("10.0", 31, "TPT completion among contacts", MF5,
-          "Completion is due after the TPT course ends", "rate"),
-        unavailable("10.1", 32, "TPT completion among PLHIV", MF5,
-          "Completion is due after the TPT course ends", "rate"),
-        unavailable("10.2", 33, "TPT completion among other risk groups", MF5,
-          "Completion is due after the TPT course ends", "rate"),
-      ],
-    },
-  ];
-
-  const CHART_IDS = ["1.0", "1.1", "1.2", "1.3", "1.4", "2.0", "2.1", "2.2", "3.3", "3.4", "4.0", "4.1"];
-  const CHART_LABELS: Record<string, string> = {
-    "1.0": "1.0 screened for TB",
-    "1.1": "1.1 screened with CXR",
-    "1.2": "1.2 with presumptive TB",
-    "1.3": "1.3 Presumptive on CXR only",
-    "1.4": "1.4 Presumptive TB tested",
-    "2.0": "2.0 detected with TB",
-    "2.1": "2.1 Asymptomatic TB diagnosed",
-    "2.2": "2.2 Bact. confirmed pulmonary",
-    "3.3": "3.3 All forms started treatment",
-    "3.4": "3.4 New and relapse started",
-    "4.0": "4.0 RIF resistance tested",
-    "4.1": "4.1 RR/MDR-TB diagnosed",
+  const actuals: Record<string, number> = {
+    "1.0": screened, "1.1": cxrDone, "1.2": presumptive, "1.3": cxrOnlyPresumptive,
+    "1.4": naatTested, "1.5": naatTested, "2.0": detected, "2.1": asymptomaticTb,
+    "2.2": bacConfirmed, "3.0": bactTreated, "3.1": clinicalTreated, "3.2": 0,
+    "3.3": treated, "3.4": newRelapse, "4.0": rifTested, "4.1": drTb, "5.0": drTbTreated,
   };
+  const splitIds = ["1.0", "1.1", "1.2", "2.0", "3.0", "4.0", "4.1", "5.0"];
+  const sections: FcsdsData["sections"] = FCSDS_SECTIONS.map((section) => ({
+    title: section.title,
+    indicators: section.indicators.map((definition) => actuals[definition.id] !== undefined
+      ? indicator(definition.id, definition.guide, definition.label, actuals[definition.id], definition.disagg, {
+        note: definition.note, defect: definition.defect, splits: splitIds.includes(definition.id), setting: definition.id === "1.0",
+      })
+      : unavailable(definition.id, definition.guide, definition.label, definition.disagg, definition.unavailableReason!, definition.type)),
+  }));
 
   const allIndicators = sections.flatMap((s) => s.indicators);
-  const quarterAchievement = CHART_IDS.map((id) => {
+  const quarterAchievement = QUARTER_ROWS.map(({ id, label }) => {
     const ind = allIndicators.find((i) => i.id === id);
     const pct = ind?.target && ind.target > 0 && ind.actual !== null
       ? (ind.actual / ind.target) * 100
       : 0;
-    return { id, label: CHART_LABELS[id], pctOfTarget: pct };
+    return { id, label, pctOfTarget: pct };
   });
 
   const withTarget = allIndicators.filter((i) => i.pacePct !== null);

@@ -1,10 +1,11 @@
-import { selectVillages, reachCounts, dataAsOf, isActiveVillage } from "./select";
+import * as view from "@/lib/programme/overviewPresentation";
+import { selectVillages, reachCounts, dataAsOf } from "./select";
 import type { VillageRecord, Outcomes } from "./villages";
 import type { Filters } from "@/types/filters";
 import type { Scope } from "@/types/session";
 import type { FunnelStage, OverviewData, StatusBand } from "@/types/overview";
 import { formatIndianNumber } from "@/lib/utils/format";
-import { STATES, DISTRICTS, BLOCKS, GEO_BY_ID } from "./geography";
+import { GEO_BY_ID } from "./geography";
 
 function rate(n: number, d: number): number {
   return d > 0 ? (n / d) * 100 : 0;
@@ -98,14 +99,9 @@ export function deriveOverview(filters: Filters, scope: Scope): OverviewData {
   const detShares = [0.114, 0.129, 0.107, 0.138, 0.149, 0.165, 0.198];
 
   // DB-06: counts split Active / Inactive.
-  const reach = [
-    { label: "States", ...counts.states },
-    { label: "Districts", ...counts.districts },
-    { label: "TB units", ...counts.blocks },
-    { label: "PHIs", ...counts.phis },
-    { label: "Villages", ...counts.villages },
-    { label: "Camp teams", ...counts.teams },
-  ];
+  const reach: OverviewData["reach"] = view.reach.map((row) => ({
+    ...row, ...counts[({ state: "states", district: "districts", tu: "blocks", facility: "phis", village: "villages", team: "teams" } as const)[row.level]],
+  }));
 
   // Breakdown drills a level as the filters narrow.
   const groupKey = (v: VillageRecord) =>
@@ -165,55 +161,33 @@ export function deriveOverview(filters: Filters, scope: Scope): OverviewData {
 
     // DB-08: every card drills to the list behind the number.
     kpis: [
-      { id: "screened", label: "Screened for TB", value: screened, changePct: 12.4,
+      { ...view.kpis[0], value: screened, changePct: 12.4,
         subText: `${coverage.toFixed(1)}% of ${formatIndianNumber(enumerated)} enumerated`,
-        icon: "◉", color: "var(--series-1)", href: "/beneficiaries",
         trend: weekShares.map((w) => Math.round(screened * w)) },
-      { id: "cxr", label: "Chest X-ray done", value: cxrDone, changePct: 9.1,
+      { ...view.kpis[1], value: cxrDone, changePct: 9.1,
         subText: `${cxrCoverage.toFixed(1)}% of screened`,
-        icon: "▣", color: "var(--series-3)", href: "/beneficiaries?filter=cxr",
         trend: weekShares.map((w) => Math.round(cxrDone * w)) },
-      { id: "presumptive", label: "Presumptive TB", value: presumptive, changePct: 6.8,
+      { ...view.kpis[2], value: presumptive, changePct: 6.8,
         subText: `${formatIndianNumber(sputumCollected)} sputum collected`,
-        icon: "◑", color: "var(--series-2)", href: "/beneficiaries?filter=presumptive",
         trend: weekShares.map((w) => Math.round(presumptive * w)) },
-      { id: "detected", label: "TB diagnosed", value: detected, changePct: -2.1,
+      { ...view.kpis[3], value: detected, changePct: -2.1,
         subText: `NNS ${formatIndianNumber(nns)} · ${positivity.toFixed(1)}% positivity`,
-        icon: "✚", color: "var(--bad)", href: "/beneficiaries?filter=tb-detected",
         trend: detShares.map((w) => Math.round(detected * w)) },
-      { id: "treatment", label: "Started treatment", value: treated, changePct: 3.5,
+      { ...view.kpis[4], value: treated, changePct: 3.5,
         subText: `${initiation.toFixed(1)}% of diagnosed`,
-        icon: "✓", color: "var(--ok)", href: "/needs-action",
         trend: detShares.map((w) => Math.round(treated * w)) },
     ],
 
-    actionTiles: [
-      { id: "not-conducted", label: "Camps not conducted", subLabel: "Reason recorded against each",
-        count: notConducted, severity: "red" },
-      { id: "ongoing", label: "Camps ongoing now", subLabel: "Teams in the field today",
-        count: ongoing, severity: "amber" },
-      { id: "mop-up", label: "Villages needing mop-up", subLabel: "Closed below 85% coverage",
-        count: mopUp, severity: "amber" },
-      { id: "conducted", label: "Camps conducted", subLabel: "Completed this cycle",
-        count: conducted, severity: "amber" },
-    ],
+    actionTiles: view.actionTiles.map((row) => ({
+      ...row, count: ({ "not-conducted": notConducted, ongoing, "mop-up": mopUp, conducted })[row.id],
+    })),
 
     cascadeFunnel,
 
-    benchmarks: [
-      { id: "coverage", label: "Screening coverage", value: coverage, benchmark: 90, unit: "%",
-        status: band(coverage, 90), aimLabel: "aim ≥90%" },
-      { id: "cxr", label: "CXR coverage", value: cxrCoverage, benchmark: 90, unit: "%",
-        status: band(cxrCoverage, 90), aimLabel: "aim ≥90%" },
-      { id: "truenat", label: "Truenat completion", value: truenatCompletion, benchmark: 95, unit: "%",
-        status: band(truenatCompletion, 95), aimLabel: "≥95% tested" },
-      { id: "positivity", label: "Truenat positivity", value: positivity, benchmark: 5, unit: "%",
-        status: "blue", aimLabel: "≥5% · scale 0–10%", scaleMax: 10 },
-      { id: "initiation", label: "Treatment initiation", value: initiation, benchmark: 95, unit: "%",
-        status: band(initiation, 95), aimLabel: "≥95%" },
-      { id: "camps", label: "Camps conducted", value: rate(conducted, rows.length || 1), benchmark: 90,
-        unit: "%", status: band(rate(conducted, rows.length || 1), 90), aimLabel: "of planned villages" },
-    ],
+    benchmarks: view.benchmarks.map((row) => {
+      const value = ({ coverage, cxr: cxrCoverage, truenat: truenatCompletion, positivity, initiation, camps: rate(conducted, rows.length || 1) })[row.id];
+      return { ...row, value, status: row.id === "positivity" ? "blue" : band(value, row.benchmark) };
+    }),
 
     weekly: weekShares.map((w, i) => ({
       week: `Wk ${i + 1}`,
@@ -230,30 +204,22 @@ export function deriveOverview(filters: Filters, scope: Scope): OverviewData {
     detectedTotal: detected,
     presumptiveTotal: presumptive,
 
-    howTbWasFound: [
-      { label: "Bacteriologically confirmed", value: Math.round(detected * 0.73), color: "var(--series-1)" },
-      { label: "Rifampicin resistant (DR-TB)", value: Math.round(detected * 0.04), color: "var(--bad)" },
-      { label: "Clinically diagnosed", value: detected - Math.round(detected * 0.73) - Math.round(detected * 0.04), color: "var(--series-4)" },
-    ],
-    presumptiveRoute: [
-      { label: "Symptomatic", value: Math.round(presumptive * 0.53), color: "var(--series-2)" },
-      { label: "CXR abnormality only", value: presumptive - Math.round(presumptive * 0.53), color: "var(--series-4)" },
-    ],
+    howTbWasFound: view.howTbWasFound.map((row, index) => ({
+      ...row, value: [Math.round(detected * 0.73), Math.round(detected * 0.04), detected - Math.round(detected * 0.73) - Math.round(detected * 0.04)][index],
+    })),
+    presumptiveRoute: view.presumptiveRoute.map((row, index) => ({
+      ...row, value: index === 0 ? Math.round(presumptive * 0.53) : presumptive - Math.round(presumptive * 0.53),
+    })),
 
     breakdownLevel: level,
     breakdownLevelLower: level === "PHI" || level === "TB unit" ? level : level.toLowerCase(),
     breakdown,
 
-    paceVsTarget: [
-      { id: "1.0", indicator: "screened for TB", actual: screened,
-        target: Math.round(enumerated * 0.9), expectedToday: 61 },
-      { id: "1.1", indicator: "screened with CXR", actual: cxrDone,
-        target: Math.round(screened * 0.9), expectedToday: 61 },
-      { id: "1.2", indicator: "with presumptive TB", actual: presumptive,
-        target: Math.round(screened * 0.1), expectedToday: 61 },
-      { id: "2.0", indicator: "diagnosed with TB", actual: detected,
-        target: Math.round(screened / 650), expectedToday: 61 },
-    ],
+    paceVsTarget: view.paceVsTarget.map((row, index) => ({
+      ...row, actual: [screened, cxrDone, presumptive, detected][index],
+      target: [Math.round(enumerated * 0.9), Math.round(screened * 0.9), Math.round(screened * 0.1), Math.round(screened / 650)][index],
+      expectedToday: 61,
+    })),
 
     performanceLevel: level,
     performance,

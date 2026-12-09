@@ -14,8 +14,8 @@ export function BubbleChart({
 }) {
   // Fit the axes to the data in view. With a fixed 0-600 scale a drilled-in
   // district's units all collapse into one corner of the chart.
-  const coverages = data.map((d) => d.coverage);
-  const yields = data.map((d) => d.yieldPerLakh);
+  const coverages = data.length ? data.map((d) => d.coverage) : [0];
+  const yields = data.length ? data.map((d) => d.yieldPerLakh) : [0];
   const pad = (lo: number, hi: number, min: number) => {
     const span = Math.max(hi - lo, min);
     const mid = (lo + hi) / 2;
