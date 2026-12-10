@@ -3,6 +3,7 @@
 import { clsx } from "clsx";
 import { useRouter } from "next/navigation";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 import type { MatrixData, MatrixRow } from "@/types/matrix";
 
@@ -77,6 +78,7 @@ export function ScreenedMatrix({ data }: { data: MatrixData }) {
     <Panel>
       <PanelHeader
         title={`Screened population · ${data.scopeLabel}`}
+        info={<ChartInfo source="matrix" />}
         helper="Sex rows and age rows each add up to the total · select any cell to open its beneficiary list"
       />
       <PanelBody className="p-0">

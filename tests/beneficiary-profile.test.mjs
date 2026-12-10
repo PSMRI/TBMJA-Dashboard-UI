@@ -1,0 +1,93 @@
+import test from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { configureStore } from "@reduxjs/toolkit";
+import { parseBeneficiaryProfile } from "../src/lib/api/adapters/beneficiaryProfileAdapter.ts";
+import { profileModel } from "../src/features/profile/profileModel.ts";
+import { statusTone } from "../src/lib/programme/statusTone.ts";
+
+process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
+const { beneficiaryApi } = await import("../src/lib/api/endpoints/beneficiaryApi.ts");
+
+// The documented response for GET /api/dashboard/beneficiary/45470 (test-report fixture, identifiers already masked).
+const documented = JSON.parse(readFileSync(new URL("./fixtures/beneficiary-profile.json", import.meta.url), "utf8"));
+const model = () => profileModel(parseBeneficiaryProfile(documented));
+const group = (title) => model().groups.find((g) => g.title === title);
+const value = (title, label) => group(title).fields.find((f) => f.label === label)?.value;
+
+test("the documented record fills the summary strip from the API's own values", () => {
+  const profile = model();
+  assert.deepEqual([profile.id, profile.maskedName, profile.age, profile.sex, profile.village], ["45470", "HI•• HDH••", 99, "Male", "Addam"]);
+  assert.deepEqual([profile.caseStatus, profile.caseTone], ["Presumptive TB", "warn"]);
+  assert.equal(profile.path, "Andhra Pradesh › Anakapalli › Atchutapuram › Addam");
+});
+
+test("panels keep the original order and are filled with the API's rows, split where the original screen splits them", () => {
+  assert.deepEqual(model().groups.map((g) => g.title), [
+    "Identity and demographics", "Address", "Anthropometry", "Vitals", "TB symptom screening", "Chest X-ray", "Sputum and Truenat",
+    "Liquid culture", "Clinical assessment", "Whole genome sequencing", "Other tests (Cy-TB, Hb, RBS)", "TB case status", "Treatment", "Household and contacts",
+  ]);
+  assert.equal(value("Address", "PIN code"), "963333");
+  assert.equal(group("Identity and demographics").fields.some((f) => f.label === "PIN code"), false);
+  assert.equal(value("Anthropometry", "BMI"), "19.4");
+  assert.equal(value("Vitals", "Pulse"), "70 bpm");
+  assert.equal(value("TB symptom screening", "Presumptive TB"), "Yes");
+  assert.equal(value("TB symptom screening", "Key population risk factors"), "Not Applicable");
+  assert.equal(value("Chest X-ray", "Chest X-ray done"), "Yes");
+  assert.equal(value("Sputum and Truenat", "Sputum collected"), "Yes");
+  assert.equal(value("TB case status", "Current status"), "Presumptive TB");
+  assert.equal(value("TB case status", "Last contact"), "24 Aug 2026");
+  assert.equal(value("Household and contacts", "Household members"), "3");
+  assert.equal(value("Household and contacts", "SS•• SHO•• · Sister"), "29 yrs · Male · screened: No");
+});
+
+test("the masked badge follows the value, and sections the API leaves empty say so rather than inventing data", () => {
+  const masked = (title, label) => group(title).fields.find((f) => f.label === label).masked;
+  assert.equal(masked("Identity and demographics", "Name"), true);
+  assert.equal(masked("Identity and demographics", "Mobile"), true);
+  assert.equal(masked("Identity and demographics", "Date of birth"), undefined);
+  assert.equal(group("Whole genome sequencing").unavailable, "Not available");
+});
+
+test("there is no consent record or X-ray image in the API, so none is shown; provenance comes from the audit rows", () => {
+  const profile = model();
+  assert.equal(profile.consent, null);
+  assert.equal(profile.xray, null);
+  assert.deepEqual([profile.provenance.capturedBy, profile.provenance.capturedAt, profile.provenance.syncedAt, profile.provenance.device],
+    ["4718", "24 Aug 2026", "9 Sep 2026", "509 · Van 407"]);
+});
+
+test("a record with missing or malformed sections still loads; one without an ID does not", () => {
+  const sparse = profileModel(parseBeneficiaryProfile({ id: 7, identity: [["Age / sex", "x"], 5, ["Mobile", null]], vitals: "nope" }));
+  assert.deepEqual([sparse.age, sparse.sex, sparse.village, sparse.caseStatus], [null, "—", "—", "—"]);
+  assert.equal(sparse.groups.find((g) => g.title === "Vitals").unavailable, "Not available");
+  assert.throws(() => parseBeneficiaryProfile({ name: "A" }), /needs an ID/);
+});
+
+test("case status colours", () => {
+  assert.deepEqual(["Clinically diagnosed TB", "TB confirmed (microbiologically)", "Abnormal – suggestive of TB", "Abnormal – not suggestive of TB", "Normal", "Presumptive TB"].map(statusTone),
+    ["bad", "bad", "warn", "neutral", "ok", "warn"]);
+});
+
+async function withMockFetch(fetcher, run) {
+  const original = globalThis.fetch;
+  const store = configureStore({ reducer: { [beneficiaryApi.reducerPath]: beneficiaryApi.reducer }, middleware: (d) => d().concat(beneficiaryApi.middleware) });
+  globalThis.fetch = fetcher;
+  try { await run((args) => store.dispatch(beneficiaryApi.endpoints.getBeneficiaryProfile.initiate(args))); }
+  finally { store.dispatch(beneficiaryApi.util.resetApiState()); globalThis.fetch = original; }
+}
+
+test("the profile is requested by ID alone, an unknown ID reads clearly, and a different record is refused", async () => {
+  let url;
+  await withMockFetch(async (request) => { url = new URL(request.url); return Response.json(documented); }, async (get) => {
+    assert.equal((await get({ id: "45470", sessionKey: "u" }).unwrap()).name, "HI•• HDH••");
+  });
+  assert.equal(url.pathname, "/api/dashboard/beneficiary/45470");
+  assert.equal(url.search, "");
+  await withMockFetch(async () => Response.json({ error: "not-found" }, { status: 404 }), async (get) => {
+    assert.match((await get({ id: "999999999", sessionKey: "u" })).error.error, /not found/i);
+  });
+  await withMockFetch(async () => Response.json(documented), async (get) => {
+    assert.match((await get({ id: "1", sessionKey: "u" })).error.error, /different beneficiary/);
+  });
+});

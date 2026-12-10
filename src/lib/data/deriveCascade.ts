@@ -3,17 +3,10 @@ import { PERIOD_FACTOR } from "./legacyRows";
 import type { Filters } from "@/types/filters";
 import type { Scope } from "@/types/session";
 import type { CascadeData, CascadeGroupRow } from "@/types/cascade";
-import type { StatusBand } from "@/types/overview";
-import { formatIndianNumber } from "@/lib/utils/format";
+import { cascadeBenchmarkRows } from "@/lib/programme/cascadeBenchmarks";
 
 function rate(numerator: number, denominator: number): number {
   return denominator > 0 ? (numerator / denominator) * 100 : 0;
-}
-
-function band(value: number, benchmark: number): StatusBand {
-  if (value >= benchmark) return "green";
-  if (value >= benchmark * 0.85) return "amber";
-  return "red";
 }
 
 /**
@@ -63,90 +56,11 @@ export function deriveCascade(filters: Filters, scope: Scope): CascadeData {
 
   const detected = dsConfirmed + drTb + clinical;
   const bacConfirmed = dsConfirmed + drTb;
-  const notOnTreatment = Math.max(detected - treated, 0);
 
-  const coverage = rate(screened, enumerated);
-  const symptomaticPct = rate(symptomatic, screened);
-  const cxrCoverage = rate(cxrDone, screened);
-  const abnormalPct = rate(abnormalCxr, cxrDone);
-  const naatCompletion = rate(naatTested, sputum);
-  const naatPositivity = rate(bacConfirmed, naatTested);
-  const rifCoverage = rate(rifTested, bacConfirmed);
-  const treatmentInitiation = rate(treated, detected);
-  const nns = detected > 0 ? Math.round(screened / detected) : 0;
-  const yieldPerLakh = screened > 0 ? (detected * 100000) / screened : 0;
-
-  const pct = (v: number) => `${v.toFixed(1)}%`;
-  const num = (v: number) => formatIndianNumber(v);
-
-  const benchmarkTable: CascadeData["benchmarkTable"] = [
-    {
-      step: "2 · Screening", indicator: "Screening coverage",
-      definition: "Screened ÷ individuals enumerated", benchmark: "Programme aim ≥90%",
-      result: pct(coverage), numerator: num(screened), denominator: num(enumerated),
-      status: band(coverage, 90),
-    },
-    {
-      step: "", indicator: "Symptomatic % of screened",
-      definition: "Symptomatic ÷ screened", benchmark: "NTEP ACF: ≥5% presumptive",
-      result: pct(symptomaticPct), numerator: num(symptomatic), denominator: num(screened),
-      status: symptomaticPct >= 5 ? "green" : "amber",
-    },
-    {
-      step: "3 · Chest X-ray", indicator: "CXR coverage",
-      definition: "CXR done ÷ screened", benchmark: "Programme aim ≥90%",
-      result: pct(cxrCoverage), numerator: num(cxrDone), denominator: num(screened),
-      status: band(cxrCoverage, 90),
-    },
-    {
-      step: "", indicator: "Abnormal CXR %",
-      definition: "Abnormal CXR ÷ CXR done", benchmark: "Monitor",
-      result: pct(abnormalPct), numerator: num(abnormalCxr), denominator: num(cxrDone),
-      status: "blue",
-    },
-    {
-      step: "4 · Sputum & NAAT", indicator: "NAAT completion",
-      definition: "NAAT tested ÷ sputum collected", benchmark: "NTEP ACF: ≥95% tested",
-      result: pct(naatCompletion), numerator: num(naatTested), denominator: num(sputum),
-      status: band(naatCompletion, 95),
-    },
-    {
-      step: "", indicator: "NAAT positivity",
-      definition: "TB detected (bact) ÷ NAAT tested", benchmark: "NTEP ACF: ≥5%",
-      result: pct(naatPositivity), numerator: num(bacConfirmed), denominator: num(naatTested),
-      status: naatPositivity >= 5 ? "green" : "amber",
-    },
-    {
-      step: "4 · Diagnosis", indicator: "Number needed to screen",
-      definition: "Screened ÷ TB detected", benchmark: "≤769 good · ≤1,538 acceptable",
-      result: num(nns), numerator: num(screened), denominator: num(detected),
-      status: nns <= 769 ? "green" : nns <= 1538 ? "amber" : "red",
-    },
-    {
-      step: "", indicator: "TB yield per lakh screened",
-      definition: "TB detected × 1,00,000 ÷ screened", benchmark: "Monitor",
-      result: yieldPerLakh.toFixed(1), numerator: num(detected), denominator: num(screened),
-      status: "blue",
-    },
-    {
-      step: "", indicator: "Rif-resistance tested",
-      definition: "RIF result recorded ÷ bact-confirmed TB", benchmark: "NTEP: UDST for all diagnosed",
-      result: pct(rifCoverage), numerator: num(rifTested), denominator: num(bacConfirmed),
-      status: band(rifCoverage, 95),
-    },
-    {
-      step: "5 · Treatment", indicator: "Treatment initiation",
-      definition: "Treatment initiated ÷ TB detected", benchmark: "NTEP ACF: ≥95%",
-      result: pct(treatmentInitiation), numerator: num(treated), denominator: num(detected),
-      status: band(treatmentInitiation, 95),
-    },
-    {
-      step: "", indicator: "Diagnosed, not yet on treatment",
-      definition: "TB detected − treatment initiated", benchmark: "Target 0",
-      result: num(notOnTreatment), numerator: "–", denominator: "–",
-      status: notOnTreatment === 0 ? "green" : "red",
-    },
-  ];
+  const benchmarkTable = cascadeBenchmarkRows({
+    enumerated, screened, symptomatic, cxrDone, cxrBase: screened, abnormalCxr, sputumCollected: sputum,
+    naatTested, bacConfirmed, detected, rifTested, treated,
+  });
 
   const bactTreated = Math.round(treated * BACT_TREATED_OF_ALL);
 

@@ -93,12 +93,15 @@ export interface PaceVsTarget {
 }
 
 export interface PerformanceRow {
+  /** Stable area id from the API, when there is one. */
+  id?: string;
   name: string;
   screened: number;
   presumptive: number;
   detected: number;
   treated: number;
-  coverage: number;
+  /** Null when the area has no registered population to measure against. */
+  coverage: number | null;
 }
 
 export interface OverviewData {

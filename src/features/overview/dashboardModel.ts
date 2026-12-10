@@ -1,5 +1,5 @@
 import type { CampsData } from "@/lib/api/contracts/camps";
-import type { AnalysisData, IndicatorsData, UnscreenedData, WeeklyData } from "@/lib/api/contracts/dashboard";
+import type { AnalysisData, BreakdownData, IndicatorsData, UnscreenedData, WeeklyData } from "@/lib/api/contracts/dashboard";
 import type { Filters } from "@/types/filters";
 import { ALL_BLOCKS, ALL_DISTRICTS, ALL_PHIS, ALL_STATES } from "@/types/filters";
 import type { OutcomesResponse } from "@/types/live";
@@ -14,10 +14,11 @@ const band = (n: number | null, aim: number): StatusBand => n === null ? "blue" 
 export function dashboardModel(
   outcomes: OutcomesResponse,
   filters: Filters,
-  sources: { weekly?: WeeklyData; indicators?: IndicatorsData; unscreened?: UnscreenedData; analysis?: AnalysisData; camps?: CampsData } = {},
+  sources: { weekly?: WeeklyData; indicators?: IndicatorsData; unscreened?: UnscreenedData; analysis?: AnalysisData; breakdown?: BreakdownData; camps?: CampsData } = {},
 ): OverviewData {
   const o = outcomes;
-  const { camps, weekly, unscreened, indicators, analysis } = sources;
+  const { camps, weekly, unscreened, indicators, analysis, breakdown } = sources;
+  const areas = breakdown?.rows ?? [];
   // Analysis cover is explicitly screened + pending. Registration totals are a different measure.
   const cover = analysis?.pies.find((pie) => pie.id === "cover");
   const analysisEnumerated = cover?.slices.reduce((sum, slice) => sum + slice.count, 0);
@@ -33,10 +34,13 @@ export function dashboardModel(
     ongoing: camps?.summary.ongoing ?? null, conducted: camps?.summary.conducted ?? null, "mop-up": null,
   };
   const values: Record<string, number | null> = { screened: o.screened, cxr: o.cxr, presumptive: o.presumptive, detected: o.tbDetected, treatment: o.treated };
+  const changes: Record<string, number | null> = {
+    screened: o.change.screened, cxr: o.change.cxr, presumptive: o.change.presumptive, detected: o.change.tbDetected, treatment: o.change.treated,
+  };
   const subText: Record<string, string> = {
     screened: `${formatPercent(coverage)} of ${formatIndianNumber(enumerated)} enumerated`,
     cxr: `${formatPercent(cxr)} of eligible`,
-    presumptive: "— sputum collected",
+    presumptive: `${formatIndianNumber(o.sputumCollected)} sputum collected`,
     detected: `NNS ${formatIndianNumber(nns)} · ${formatPercent(ratio(o.conf, o.truenat))} positivity`,
     treatment: `${formatPercent(initiation)} of diagnosed`,
   };
@@ -50,7 +54,7 @@ export function dashboardModel(
     reach: view.reach.map((row) => ({ ...row, total: null, active: null, inactive: null })),
     dataAsOf: camps?.sync.lastSyncAt?.replace("T", " ") ?? "—", staleTeams: null,
     kpis: view.kpis.map((row) => ({
-      ...row, value: values[row.id], changePct: null, subText: subText[row.id],
+      ...row, value: values[row.id], changePct: changes[row.id], subText: subText[row.id],
       trend: row.id === "screened" ? weekly?.weekly.map((point) => point.screened) ?? [] : [],
     })),
     actionTiles: view.actionTiles.map((row) => ({ ...row, count: campCounts[row.id] })),
@@ -59,8 +63,11 @@ export function dashboardModel(
       { stage: "Screened for TB", count: o.screened, widthPct: width(o.screened), rateLabel: `${formatPercent(coverage)} coverage`, tone: "warn" },
       { stage: "Chest X-ray done", count: o.cxr, widthPct: width(o.cxr), rateLabel: `${formatPercent(cxr)} of eligible`, tone: "ok" },
       { stage: "Presumptive TB", count: o.presumptive, widthPct: width(o.presumptive), rateLabel: `${formatPercent(ratio(o.presumptive, o.screened))} of screened`, tone: "ok" },
-      // The endpoint's sputum field measures diagnostic testing, not sample collection.
-      { stage: "Sputum collected", count: null, widthPct: 0, tone: "blue" },
+      // `sputum` is diagnostic testing; collection is its own `sputumCollected` count. A rate above 100% of
+      // presumptive means the two measures cover different people, so only the count is shown then.
+      { stage: "Sputum collected", count: o.sputumCollected, widthPct: width(o.sputumCollected), tone: "blue",
+        ...(o.sputumCollected !== null && o.sputumCollected <= o.presumptive
+          ? { rateLabel: `${formatPercent(ratio(o.sputumCollected, o.presumptive))} of presumptive` } : {}) },
       { stage: "Truenat tested", count: o.truenat, widthPct: width(o.truenat), rateLabel: `${formatPercent(truenat)} completion`, tone: "ok" },
       { stage: "TB diagnosed", count: o.tbDetected, widthPct: width(o.tbDetected), tone: "warn" },
       { stage: "Started treatment", count: o.treated, widthPct: width(o.treated), rateLabel: `${formatPercent(initiation)} initiated`,
@@ -75,7 +82,11 @@ export function dashboardModel(
     howTbWasFound: view.howTbWasFound.map((row) => ({ ...row, value: null })),
     presumptiveRoute: view.presumptiveRoute.map((row, index) => ({ ...row, value: index === 0 ? Math.max(o.presumptive - o.abnormalXray, 0) : o.abnormalXray })),
     breakdownLevel: level, breakdownLevelLower: level === "PHI" || level === "TB unit" ? level : level.toLowerCase(),
-    breakdown: [], performanceLevel: level, performance: [],
+    // Charts need both measures; an area without a denominator is left out of them, never plotted as 0.
+    breakdown: areas.flatMap((area) => area.coverage === null || area.yieldPerLakh === null ? []
+      : [{ name: area.name, coverage: area.coverage, yieldPerLakh: area.yieldPerLakh, screened: area.screened }]),
+    performanceLevel: level,
+    performance: areas.map(({ id, name, screened, presumptive, detected, treated, coverage }) => ({ id, name, screened, presumptive, detected, treated, coverage })),
     paceVsTarget: view.paceVsTarget.map((row) => ({
       ...row, actual: indicators?.indicators.find((indicator) => indicator.code === row.id)?.value ?? null,
       target: null, expectedToday: null,

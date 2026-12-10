@@ -6,10 +6,11 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as fixture from "./fixtures/camps-dashboard.mjs";
 import { INITIAL_FILTERS } from "../src/types/filters.ts";
 import { parseCamps, parseVillageCamp } from "../src/lib/api/adapters/campsAdapter.ts";
-import { parseAnalysis, parseCoverage, parseIndicators, parseMatrix, parseOutcomes, parseUnscreened, parseWeekly } from "../src/lib/api/adapters/dashboardAdapter.ts";
+import { parseAnalysis, parseBreakdown, parseCoverage, parseIndicators, parseMatrix, parseOutcomes, parseUnscreened, parseWeekly } from "../src/lib/api/adapters/dashboardAdapter.ts";
 import { campsModel } from "../src/features/villages/campsModel.ts";
 import { matrixModel } from "../src/features/matrix/matrixModel.ts";
 import { dashboardModel } from "../src/features/overview/dashboardModel.ts";
+import { cascadeModel } from "../src/features/cascade/cascadeModel.ts";
 import { indicatorsModel } from "../src/features/fcsds/indicatorsModel.ts";
 import { CampSummary } from "../src/features/villages/CampSummary.tsx";
 
@@ -147,6 +148,14 @@ test("matrix excludes pregnancy overlap and preserves undefined percentages and 
   assert.equal(model.checks.find((check) => check.label === "Matrix matches screened population").passed, false);
 });
 
+test("matrix accepts a Total row with no group but still rejects unclassifiable rows", () => {
+  const total = { k: "ALL", l: "Total", grp: null, scr: 7972, cxr: 519, tn: 33, cxrEligible: 7963, tnEligible: 7933, cxrPct: 6.5, tnPct: 0.4 };
+  const matrix = parseMatrix({ matrix: [...fixture.matrix.matrix, total] });
+  assert.equal(matrix.total.screened, 7972);
+  assert.equal(matrix.rows.some((row) => row.id === "ALL"), false);
+  assert.throws(() => parseMatrix({ matrix: [{ ...total, k: "X", l: "Other" }] }), /unknown matrix group/);
+});
+
 test("weekly uses structured dates/counts and discards server SVG; unknown series stay unavailable", () => {
   const weekly = parseWeekly(fixture.weekly);
   assert.equal("svg" in weekly, false);
@@ -157,6 +166,76 @@ test("weekly uses structured dates/counts and discards server SVG; unknown serie
   assert.equal(data.kpis[0].changePct, null);
   assert.equal(data.cascadeFunnel.find((row) => row.stage === "Sputum collected").count, null);
   assert.deepEqual(data.breakdown, []);
+});
+
+test("outcomes extras feed the Overview, and stay null when the API omits or malforms them", () => {
+  const extras = { sputumCollected: 8213, change: { screened: -96.7, cxr: 9.1, presumptive: 6.8, tbDetected: -2.1, treated: 3.5 },
+    tbFound: { bacteriologicallyConfirmed: 4263, rifampicinResistant: 1872, clinicallyDiagnosed: null } };
+  const outcomes = parseOutcomes({ ...fixture.outcomes, ...extras });
+  assert.deepEqual(outcomes.change, extras.change);
+  assert.deepEqual(outcomes.tbFound, extras.tbFound);
+  const data = dashboardModel(outcomes, INITIAL_FILTERS);
+  assert.deepEqual(data.kpis.map((kpi) => kpi.changePct), [-96.7, 9.1, 6.8, -2.1, 3.5]);
+  const sputum = data.cascadeFunnel.find((row) => row.stage === "Sputum collected");
+  assert.equal(sputum.count, 8213);
+  assert.equal(sputum.rateLabel, undefined);
+  assert.match(data.kpis[2].subText, /8,213 sputum collected/);
+  const within = dashboardModel(parseOutcomes({ ...fixture.outcomes, sputumCollected: 100 }), INITIAL_FILTERS);
+  assert.match(within.cascadeFunnel.find((row) => row.stage === "Sputum collected").rateLabel, /of presumptive/);
+  const bare = parseOutcomes(fixture.outcomes);
+  assert.equal(bare.sputumCollected, null);
+  assert.ok(Object.values(bare.change).every((value) => value === null));
+  const bad = parseOutcomes({ ...fixture.outcomes, sputumCollected: -4, change: { screened: "x" }, tbFound: [] });
+  assert.equal(bad.sputumCollected, null);
+  assert.equal(bad.change.screened, null);
+});
+
+test("breakdown feeds the Overview charts and table, leaving out chart rows that have no coverage", () => {
+  const row = (id, name, extra = {}) => ({ id, name, screened: 1114, enumerated: 105090, coverage: 1.1, presumptive: 723, detected: 448, treated: 56, yieldPerLakh: 40215.4, ...extra });
+  const breakdown = parseBreakdown({ level: "state", rows: [row("8", "Odisha"), row(1, "Andhra Pradesh", { coverage: null, yieldPerLakh: null })] });
+  assert.equal(breakdown.rows[1].id, "1");
+  assert.equal(breakdown.rows[1].coverage, null);
+  const data = dashboardModel(parseOutcomes(fixture.outcomes), INITIAL_FILTERS, { breakdown });
+  assert.deepEqual(data.breakdown, [{ name: "Odisha", coverage: 1.1, yieldPerLakh: 40215.4, screened: 1114 }]);
+  assert.deepEqual(data.performance.map((r) => [r.id, r.name, r.coverage]), [["8", "Odisha", 1.1], ["1", "Andhra Pradesh", null]]);
+  assert.deepEqual(dashboardModel(parseOutcomes(fixture.outcomes), INITIAL_FILTERS).performance, []);
+  assert.throws(() => parseBreakdown({ rows: [row("8", "A"), row("8", "B")] }), /duplicate/);
+  assert.throws(() => parseBreakdown({ rows: [row("8", "A", { screened: -1 })] }), /screened/);
+});
+
+test("cascade benchmarks come from outcomes and unscreened; missing counts stay unavailable", () => {
+  const outcomes = parseOutcomes({ ...fixture.outcomes, sputumCollected: 40, symptomatic: 500, abnormalCxr: 30 });
+  const rows = cascadeModel(outcomes, { unscreened: parseUnscreened(fixture.unscreened) }).benchmarkTable;
+  const row = (name) => rows.find((r) => r.indicator === name);
+  assert.equal(rows.length, 11);
+  assert.equal(row("Screening coverage").result, `${(7970 / 10184 * 100).toFixed(1)}%`);
+  assert.equal(row("Screening coverage").numerator, "7,970");
+  assert.equal(row("NAAT completion").result, "82.5%");
+  assert.equal(row("Symptomatic % of screened").numerator, "500");
+  assert.equal(row("Number needed to screen").result, "362");
+  assert.equal(row("Diagnosed, not yet on treatment").result, "20");
+  assert.equal(row("Diagnosed, not yet on treatment").status, "red");
+  // Without the optional counts, those rows show "—" and no status instead of a made-up 0.
+  const bare = cascadeModel(parseOutcomes(fixture.outcomes)).benchmarkTable;
+  for (const name of ["Symptomatic % of screened", "Abnormal CXR %", "NAAT completion", "Screening coverage"]) {
+    const missing = bare.find((r) => r.indicator === name);
+    assert.equal(missing.result, "—", name);
+    assert.equal(missing.status, null, name);
+  }
+  assert.equal(bare.find((r) => r.indicator === "CXR coverage").numerator, "519");
+});
+
+test("cascade district table keeps districts together by state and leaves missing columns empty", () => {
+  const area = (id, name, parentName, extra = {}) => ({ id, name, screened: 100, enumerated: 1000, presumptive: 10, detected: 5, treated: 2, coverage: 10, yieldPerLakh: 5000, ...(parentName ? { parentId: "s", parentName } : {}), ...extra });
+  const districts = parseBreakdown({ level: "district", rows: [
+    area("1", "NDB", "MH", { cxr: 90, abnormalCxr: 7, sputum: 9, truenat: 8 }), area("2", "BSW", "RJ"), area("3", "GDC", "MH"),
+  ] });
+  const table = cascadeModel(parseOutcomes(fixture.outcomes), { districts }).summary;
+  assert.deepEqual(table.map((r) => [r.state, r.district]), [["MH", "NDB"], ["MH", "GDC"], ["RJ", "BSW"]]);
+  assert.equal(table[0].cxrDone, 90);
+  assert.equal(table[0].abnormalCxr, 7);
+  assert.equal(table[1].cxrDone, null);
+  assert.deepEqual([cascadeModel(parseOutcomes(fixture.outcomes)).bySex, cascadeModel(parseOutcomes(fixture.outcomes)).monthlyProgress], [[], []]);
 });
 
 test("Overview coverage uses enumerated population and eligible test denominators", () => {

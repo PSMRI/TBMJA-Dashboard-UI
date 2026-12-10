@@ -42,60 +42,6 @@ export function TeamsDataPage() {
     <div className="space-y-4">
       <Panel>
         <PanelHeader
-          title="Block team status: last sync, activity and data checks"
-          helper={`${data.notSynced} of ${data.totalTeams} not synced in 24 h · ${formatIndianNumber(data.villagesWithData)} villages with data`}
-        />
-        <PanelBody>
-          <div className="mb-1 text-[11.5px] text-ink-3">
-            Days since last sync, longest first (top {data.syncBars.length}) · dashed line = 1 day
-          </div>
-          <SyncBars rows={data.syncBars} />
-
-          <div className="mt-3 max-h-[420px] overflow-auto">
-            <table className="w-full min-w-[900px] text-[12.5px]">
-              <thead>
-                <tr className="border-b border-line text-left text-[11px] text-ink-3">
-                  <th className="sticky top-0 bg-panel px-3 py-2 font-medium">Block team</th>
-                  <th className="px-3 py-2 font-medium">TB unit · district</th>
-                  <th className="px-3 py-2 font-medium">Last sync</th>
-                  <th className="px-3 py-2 font-medium">Sync status</th>
-                  <th className="px-3 py-2 font-medium">Last field day</th>
-                  <th className="px-3 py-2 text-right font-medium">Field days</th>
-                  <th className="px-3 py-2 text-right font-medium">Screened</th>
-                  <th className="px-3 py-2 font-medium">Data checks</th>
-                </tr>
-              </thead>
-              <tbody>
-                {data.teamStatus.map((row) => {
-                  const pill = syncPill(row.daysSinceSync);
-                  return (
-                    <tr key={row.team} className="border-b border-line-soft last:border-0">
-                      <td className="px-3 py-2 font-medium">{row.team}</td>
-                      <td className="px-3 py-2 text-ink-3">{row.tuDistrict}</td>
-                      <td className="px-3 py-2 whitespace-nowrap">{row.lastSync}</td>
-                      <td className="px-3 py-2">
-                        <span className={clsx("inline-block rounded-md px-1.5 py-0.5 text-[11px] font-medium", pill.cls)}>
-                          {pill.label}
-                        </span>
-                      </td>
-                      <td className="px-3 py-2 whitespace-nowrap">{row.lastFieldDay}</td>
-                      <td className="px-3 py-2 text-right tnum">{row.fieldDays}</td>
-                      <td className="px-3 py-2 text-right tnum">{formatIndianNumber(row.screened)}</td>
-                      <td className={clsx("px-3 py-2 text-[12px]", row.checksClean ? "text-ink-3" : "font-medium text-bad")}>
-                        {row.dataChecks}
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        </PanelBody>
-        <PanelFooter sources={["TBMJA_Lastsyncdate", "TBMJA_data"]} />
-      </Panel>
-
-      <Panel>
-        <PanelHeader
           title="Users & roles · Stop TB service"
           helper={`${data.totalUsers} users · ${data.inactiveUsers} inactive`}
           action={<button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
@@ -162,6 +108,60 @@ export function TeamsDataPage() {
           )}
         </PanelBody>
         <PanelFooter sources={["Admin & User info"]} />
+      </Panel>
+
+      <Panel>
+        <PanelHeader
+          title="Block team status: last sync, activity and data checks"
+          helper={`${data.notSynced} of ${data.totalTeams} not synced in 24 h · ${formatIndianNumber(data.villagesWithData)} villages with data`}
+        />
+        <PanelBody>
+          <div className="mb-1 text-[11.5px] text-ink-3">
+            Days since last sync, longest first (top {data.syncBars.length}) · dashed line = 1 day
+          </div>
+          <SyncBars rows={data.syncBars} />
+
+          <div className="mt-3 max-h-[420px] overflow-auto">
+            <table className="w-full min-w-[900px] text-[12.5px]">
+              <thead>
+                <tr className="border-b border-line text-left text-[11px] text-ink-3">
+                  <th className="sticky top-0 bg-panel px-3 py-2 font-medium">Block team</th>
+                  <th className="px-3 py-2 font-medium">TB unit · district</th>
+                  <th className="px-3 py-2 font-medium">Last sync</th>
+                  <th className="px-3 py-2 font-medium">Sync status</th>
+                  <th className="px-3 py-2 font-medium">Last field day</th>
+                  <th className="px-3 py-2 text-right font-medium">Field days</th>
+                  <th className="px-3 py-2 text-right font-medium">Screened</th>
+                  <th className="px-3 py-2 font-medium">Data checks</th>
+                </tr>
+              </thead>
+              <tbody>
+                {data.teamStatus.map((row) => {
+                  const pill = syncPill(row.daysSinceSync);
+                  return (
+                    <tr key={row.team} className="border-b border-line-soft last:border-0">
+                      <td className="px-3 py-2 font-medium">{row.team}</td>
+                      <td className="px-3 py-2 text-ink-3">{row.tuDistrict}</td>
+                      <td className="px-3 py-2 whitespace-nowrap">{row.lastSync}</td>
+                      <td className="px-3 py-2">
+                        <span className={clsx("inline-block rounded-md px-1.5 py-0.5 text-[11px] font-medium", pill.cls)}>
+                          {pill.label}
+                        </span>
+                      </td>
+                      <td className="px-3 py-2 whitespace-nowrap">{row.lastFieldDay}</td>
+                      <td className="px-3 py-2 text-right tnum">{row.fieldDays}</td>
+                      <td className="px-3 py-2 text-right tnum">{formatIndianNumber(row.screened)}</td>
+                      <td className={clsx("px-3 py-2 text-[12px]", row.checksClean ? "text-ink-3" : "font-medium text-bad")}>
+                        {row.dataChecks}
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </PanelBody>
+        <PanelFooter sources={["TBMJA_Lastsyncdate", "TBMJA_data"]} />
       </Panel>
 
       <p className="text-[11px] text-ink-3">

@@ -1,32 +1,29 @@
 "use client";
 
-import { useEffect } from "react";
 import { clsx } from "clsx";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadCascade } from "@/store/slices/cascadeSlice";
+import { useProgrammeCascade } from "./useProgrammeCascade";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { StatusPill } from "@/components/panels/StatusPill";
 import { GroupCascadeTable } from "./GroupCascadeTable";
 import { MonthlyProgress } from "@/components/charts/MonthlyProgress";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 
 /** Coverage colours: green >=90%, amber 70-90%, red <70%. */
-function coverageClass(coverage: number) {
+function coverageClass(coverage: number | null) {
+  if (coverage === null) return "text-ink-3";
   if (coverage >= 90) return "bg-ok-bg text-ok";
   if (coverage >= 70) return "bg-warn-bg text-[#9a6210]";
   return "bg-bad-bg text-bad";
 }
 
-export function CascadePage() {
-  const dispatch = useAppDispatch();
-  const { data, status } = useAppSelector((s) => s.cascade);
-  const filters = useAppSelector((s) => s.filters);
-  const session = useAppSelector((s) => s.auth.session);
+/** Shown where the API has no data yet, so an empty panel is not mistaken for a fault. */
+function NotAvailable() {
+  return <p className="py-10 text-center text-[12.5px] text-ink-3">Not available from the API yet.</p>;
+}
 
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadCascade({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
+export function CascadePage() {
+  const { data, status, partialError } = useProgrammeCascade();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load cascade data.</div>;
@@ -36,11 +33,12 @@ export function CascadePage() {
   }
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" title={partialError ?? undefined}>
       <Panel>
         <PanelHeader
           title="Cascade performance against NTEP benchmarks"
           helper="Same indicators, definitions and bands as the live Indicator guide"
+          info={<ChartInfo source="outcomes" />}
         />
         <PanelBody className="p-0">
           <div className="overflow-x-auto">
@@ -67,7 +65,7 @@ export function CascadePage() {
                     <td className="px-4 py-2 text-right font-semibold tnum">{row.result}</td>
                     <td className="px-4 py-2 text-right tnum text-ink-2">{row.numerator}</td>
                     <td className="px-4 py-2 text-right tnum text-ink-2">{row.denominator}</td>
-                    <td className="px-4 py-2"><StatusPill status={row.status} /></td>
+                    <td className="px-4 py-2">{row.status ? <StatusPill status={row.status} /> : <span className="text-ink-3">—</span>}</td>
                   </tr>
                 ))}
               </tbody>
@@ -84,7 +82,7 @@ export function CascadePage() {
             helper="A group whose share shrinks along the cascade is being lost"
           />
           <PanelBody>
-            <GroupCascadeTable rows={data.bySex} />
+            {data.bySex.length ? <GroupCascadeTable rows={data.bySex} /> : <NotAvailable />}
           </PanelBody>
           <PanelFooter sources={["TBMJA_Cascade_Long"]} />
         </Panel>
@@ -95,7 +93,7 @@ export function CascadePage() {
             helper="A group whose share shrinks along the cascade is being lost"
           />
           <PanelBody>
-            <GroupCascadeTable rows={data.byAge} />
+            {data.byAge.length ? <GroupCascadeTable rows={data.byAge} /> : <NotAvailable />}
           </PanelBody>
           <PanelFooter sources={["TBMJA_Cascade_Long"]} />
         </Panel>
@@ -105,6 +103,7 @@ export function CascadePage() {
         <PanelHeader
           title="State & district-wise cascade summary"
           helper="Coverage colours: green ≥90% · amber 70–90% · red <70%"
+          info={<ChartInfo source="breakdown" />}
         />
         <PanelBody className="p-0">
           <div className="overflow-x-auto">
@@ -158,10 +157,14 @@ export function CascadePage() {
       <Panel>
         <PanelHeader title="Monthly progress through the cascade" helper="Sep – Nov 2026, all dates" />
         <PanelBody>
-          <MonthlyProgress data={data.monthlyProgress} />
-          <p className="text-[11px] text-ink-3">
-            Sputum collected is about 1% of screened, so its bars are small. Exact values show on hover.
-          </p>
+          {data.monthlyProgress.length ? (
+            <>
+              <MonthlyProgress data={data.monthlyProgress} />
+              <p className="text-[11px] text-ink-3">
+                Sputum collected is about 1% of screened, so its bars are small. Exact values show on hover.
+              </p>
+            </>
+          ) : <NotAvailable />}
         </PanelBody>
         <PanelFooter sources={["TBMJA_Cascade"]} />
       </Panel>

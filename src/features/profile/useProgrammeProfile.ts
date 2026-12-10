@@ -1,0 +1,30 @@
+"use client";
+
+import { useEffect } from "react";
+import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
+import { USE_API_DASHBOARD } from "@/lib/programme/config";
+import { apiErrorMessage } from "@/lib/api/errors";
+import { useGetBeneficiaryProfileQuery } from "@/lib/api/endpoints/beneficiaryApi";
+import { loadProfile } from "@/store/slices/profileSlice";
+import { profileModel } from "./profileModel";
+
+export function useProgrammeProfile(id: string) {
+  const dispatch = useAppDispatch();
+  const sample = useAppSelector((state) => state.profile);
+  const filters = useAppSelector((state) => state.filters);
+  const session = useAppSelector((state) => state.auth.session);
+  // A record is opened by ID alone, so the period and geography filters play no part in it.
+  const record = useGetBeneficiaryProfileQuery({ id, sessionKey: session?.userId ?? "" }, { skip: !USE_API_DASHBOARD || !session });
+
+  useEffect(() => {
+    if (!USE_API_DASHBOARD && session) dispatch(loadProfile({ id, filters, scope: session.scope }));
+  }, [dispatch, id, filters, session]);
+
+  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error };
+  const error = record.isError ? apiErrorMessage(record.error) : null;
+  return {
+    data: record.currentData ? profileModel(record.currentData) : null,
+    status: error ? "failed" as const : record.currentData ? "succeeded" as const : "loading" as const,
+    error,
+  };
+}

@@ -1,0 +1,425 @@
+{
+ "id": 45470,
+ "name": "HI•• HDH••",
+ "sub": "45470 · Addam",
+ "status": "Presumptive TB",
+ "alive": "Alive",
+ "identity": [
+  [
+   "Beneficiary ID",
+   "45470"
+  ],
+  [
+   "Name",
+   "HI•• HDH••"
+  ],
+  [
+   "Age / sex",
+   "99 yrs · Male"
+  ],
+  [
+   "Date of birth",
+   "1 Sep 1927"
+  ],
+  [
+   "Pregnancy",
+   "Not available"
+  ],
+  [
+   "Religion",
+   "Not available"
+  ],
+  [
+   "Caste category",
+   "SC"
+  ],
+  [
+   "Occupation",
+   "Unknown"
+  ],
+  [
+   "Education",
+   "Not available"
+  ],
+  [
+   "Marital status",
+   "Single"
+  ],
+  [
+   "ABHA number",
+   "Not created"
+  ],
+  [
+   "Ni-kshay ID",
+   "Not applicable"
+  ],
+  [
+   "Mobile",
+   "63XXXXX168"
+  ],
+  [
+   "Address",
+   "Addam, Atchutapuram, Anakapalli, Andhra Pradesh"
+  ],
+  [
+   "PIN code",
+   "963333"
+  ],
+  [
+   "DIGIPIN",
+   "39J59T46KJ"
+  ],
+  [
+   "GPS location",
+   "28.624056, 77.381800"
+  ]
+ ],
+ "vitals": [
+  [
+   "Height",
+   "190 cm"
+  ],
+  [
+   "Weight",
+   "70 kg"
+  ],
+  [
+   "BMI",
+   "19.4"
+  ],
+  [
+   "MUAC",
+   "Not available"
+  ],
+  [
+   "Temperature",
+   "98 °F"
+  ],
+  [
+   "Pulse",
+   "70 bpm"
+  ],
+  [
+   "Blood pressure",
+   "120/110 mmHg"
+  ],
+  [
+   "SpO₂",
+   "Not available"
+  ],
+  [
+   "Respiratory rate",
+   "Not available"
+  ]
+ ],
+ "symptoms": [
+  [
+   "Visit date",
+   "24 Aug 2026"
+  ],
+  [
+   "Coughing more than 2 weeks",
+   "Yes"
+  ],
+  [
+   "Blood in sputum",
+   "Yes"
+  ],
+  [
+   "Fever > 2 weeks",
+   "Yes"
+  ],
+  [
+   "Rise of fever in evening",
+   "Yes"
+  ],
+  [
+   "Loss of appetite",
+   "Yes"
+  ],
+  [
+   "Loss of weight",
+   "Yes"
+  ],
+  [
+   "Night sweats",
+   "Yes"
+  ],
+  [
+   "Chest pain",
+   "Not recorded"
+  ],
+  [
+   "Shortness of breath",
+   "Not recorded"
+  ],
+  [
+   "Fatigue",
+   "Not recorded"
+  ],
+  [
+   "Failure to gain weight (in children)",
+   "Not recorded"
+  ],
+  [
+   "Decreased activity or playfulness (in children)",
+   "Not recorded"
+  ],
+  [
+   "Others",
+   "Not recorded"
+  ],
+  [
+   "History of TB",
+   "No"
+  ],
+  [
+   "Are you currently taking anti-TB drugs",
+   "No"
+  ],
+  [
+   "Anyone in family currently suffering from TB",
+   "No"
+  ],
+  [
+   "Beneficiary is asymptomatic",
+   "Not recorded"
+  ],
+  [
+   "Presumptive TB",
+   "Yes"
+  ],
+  [
+   "HIV status",
+   "Unknown"
+  ]
+ ],
+ "risks": [
+  [
+   "Key population risk factors",
+   "Not Applicable"
+  ]
+ ],
+ "cxr": {
+  "facts": [
+   [
+    "Chest X-ray result",
+    "Not recorded"
+   ],
+   [
+    "Chest X-ray done",
+    "Yes"
+   ],
+   [
+    "Visit date",
+    "24 Aug 2026"
+   ],
+   [
+    "Visit",
+    "Visit 1"
+   ],
+   [
+    "AI summary",
+    "Not recorded"
+   ],
+   [
+    "AI provider",
+    "Not recorded"
+   ],
+   [
+    "Reason for refusal of X-ray",
+    "NA"
+   ],
+   [
+    "Referred",
+    "NA"
+   ],
+   [
+    "Referral facility",
+    "NA"
+   ],
+   [
+    "Reason for suspicion",
+    "Not recorded"
+   ],
+   [
+    "Type of TB case",
+    "Not recorded"
+   ]
+  ],
+  "device": [],
+  "imageAvailable": false,
+  "imageUrl": "",
+  "ai": null
+ },
+ "documents": [],
+ "sputum": {
+  "facts": [
+   [
+    "Sputum test result",
+    "Not recorded"
+   ],
+   [
+    "Sputum collected",
+    "Yes"
+   ],
+   [
+    "Sputum submitted at",
+    "TB Screening Camp"
+   ],
+   [
+    "Visit date",
+    "24 Aug 2026"
+   ],
+   [
+    "Reason for refusal of sputum",
+    "NA"
+   ],
+   [
+    "Reason for refusal of Truenat",
+    "Not recorded"
+   ],
+   [
+    "MDR / RIF result",
+    "NA"
+   ],
+   [
+    "Reason for refusal of MDR-RIF",
+    "Not recorded"
+   ],
+   [
+    "TB confirmed",
+    "No"
+   ],
+   [
+    "DRTB confirmed",
+    "Not recorded"
+   ],
+   [
+    "Follow-ups",
+    "Not recorded"
+   ],
+   [
+    "Ni-kshay ID",
+    "Not recorded"
+   ]
+  ],
+  "device": []
+ },
+ "culture": {
+  "referred": null,
+  "facts": [
+   [
+    "Liquid culture",
+    "Not referred"
+   ],
+   [
+    "Result",
+    "Not applicable"
+   ]
+  ]
+ },
+ "clinical": [
+  [
+   "Clinical referral",
+   "Not referred"
+  ]
+ ],
+ "wgs": null,
+ "other": [
+  [
+   "Haemoglobin",
+   "Not available"
+  ],
+  [
+   "Random blood sugar",
+   "90 mg/dL"
+  ]
+ ],
+ "treatment": [
+  [
+   "TB treatment",
+   "Not applicable"
+  ],
+  [
+   "Regimen",
+   "Not applicable"
+  ],
+  [
+   "Ni-kshay notification",
+   "—"
+  ],
+  [
+   "Recommended for TPT",
+   "Not recorded"
+  ]
+ ],
+ "tptForms": [],
+ "contactForms": [],
+ "householdInfo": [
+  [
+   "Household ID",
+   "1787232206989"
+  ],
+  [
+   "Family head",
+   "GAGAN"
+  ],
+  [
+   "Household members",
+   "3"
+  ]
+ ],
+ "household": [
+  {
+   "id": 45475,
+   "name": "SS•• SHO••",
+   "rel": "Sister",
+   "age": "29 yrs · Male",
+   "screened": "No",
+   "res": "NA",
+   "tpt": "NA"
+  }
+ ],
+ "vital": [
+  [
+   "Status",
+   "Alive"
+  ],
+  [
+   "Last contact",
+   "24 Aug 2026"
+  ]
+ ],
+ "audit": [
+  [
+   "Captured by",
+   "4718"
+  ],
+  [
+   "Captured at",
+   "24 Aug 2026"
+  ],
+  [
+   "Synced to central",
+   "9 Sep 2026"
+  ],
+  [
+   "Device (van laptop serial)",
+   509
+  ],
+  [
+   "Van ID",
+   "407"
+  ],
+  [
+   "Truenat device(s) for village",
+   "NAAT (UAT-NAAT-01), XRAY (UAT-XRAY-01)"
+  ],
+  [
+   "Camp",
+   "Addam"
+  ]
+ ],
+ "documentsViewer": false
+}

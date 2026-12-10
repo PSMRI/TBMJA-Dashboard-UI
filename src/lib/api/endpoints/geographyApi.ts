@@ -1,5 +1,5 @@
 import { baseApi } from "../baseApi";
-import { validatedGet } from "../queryFn";
+import { validatedCsv, validatedGet } from "../queryFn";
 import { parseGeographyList, parseGeographySummary } from "../adapters/geographyAdapter";
 import { parseGeographyOptions } from "../adapters/filtersAdapter";
 import type { GeographyOptions } from "../contracts/filters";
@@ -22,17 +22,7 @@ export const geographyApi = baseApi.injectEndpoints({
       ),
     }),
     exportGeography: build.mutation<string, GeographyExportQuery>({
-      async queryFn(args, _api, _extra, request) {
-        const response = await request({
-          url: "/api/dashboard/geo/list", params: { ...geographyListParams(args), format: "csv" },
-          headers: { Accept: "text/csv" }, responseHandler: "text",
-        });
-        if (response.error) return { error: response.error };
-        if (typeof response.data !== "string" || !response.meta?.response?.headers.get("content-type")?.toLowerCase().includes("text/csv")) {
-          return { error: { status: "CUSTOM_ERROR", error: "The export endpoint did not return a CSV file." } };
-        }
-        return { data: response.data };
-      },
+      queryFn: validatedCsv("/api/dashboard/geo/list", geographyListParams),
     }),
     getAdminGeography: build.query<GeographyOptions, ApiQueryContext>({
       queryFn: validatedGet("/api/access/geo-options", parseGeographyOptions),

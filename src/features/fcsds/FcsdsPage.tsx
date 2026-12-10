@@ -3,6 +3,7 @@
 import { useProgrammeIndicators } from "./useProgrammeIndicators";
 import { formatIndianNumber } from "@/lib/utils/format";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { QuarterAchievementChart } from "@/components/charts/QuarterAchievement";
 import { DualAxisLines } from "@/components/charts/DualAxisLines";
 import { MonitoringTable } from "./MonitoringTable";
@@ -19,6 +20,28 @@ export function FcsdsPage() {
 
   return (
     <div className="space-y-4">
+      <Panel>
+        <PanelHeader
+          title="FCSDS monitoring tool · Q4 2026 (Oct – Dec)"
+          info={<ChartInfo source="indicators" />}
+          helper={`Day ${formatIndianNumber(data.daysElapsed)} of ${data.daysInQuarter}`}
+          action={
+            <button className="ml-3 font-medium text-primary hover:underline">
+              Download in sheet layout (CSV)
+            </button>
+          }
+        />
+        <PanelBody className="p-0">
+          <MonitoringTable sections={data.sections} />
+        </PanelBody>
+        <PanelFooter sources={["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"]} />
+      </Panel>
+
+      <p className="text-[11px] text-ink-3">
+        * November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ {data.daysInQuarter}).
+        Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only.
+        Indicators the programme cannot report yet show the reason instead of a zero.
+      </p>
       <Panel>
         <PanelHeader
           title="Q4 achievement against FCSDS targets"
@@ -71,27 +94,6 @@ export function FcsdsPage() {
         </Panel>
       </div>
 
-      <Panel>
-        <PanelHeader
-          title="FCSDS monitoring tool · Q4 2026 (Oct – Dec)"
-          helper={`Day ${formatIndianNumber(data.daysElapsed)} of ${data.daysInQuarter}`}
-          action={
-            <button className="ml-3 font-medium text-primary hover:underline">
-              Download in sheet layout (CSV)
-            </button>
-          }
-        />
-        <PanelBody className="p-0">
-          <MonitoringTable sections={data.sections} />
-        </PanelBody>
-        <PanelFooter sources={["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"]} />
-      </Panel>
-
-      <p className="text-[11px] text-ink-3">
-        * November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ {data.daysInQuarter}).
-        Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only.
-        Indicators the programme cannot report yet show the reason instead of a zero.
-      </p>
     </div>
   );
 }

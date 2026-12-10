@@ -7,6 +7,9 @@ export function record(value: unknown, label: string): Record<string, unknown> {
 
 export function identifier(value: unknown, label: string): string {
   if (value === null || value === undefined || value === "") return "";
+  if (typeof value === "number" && Number.isFinite(value) && !Number.isSafeInteger(value)) {
+    throw new Error(`Invalid API response: ${label} is too long to read as a number; the API must send it as text.`);
+  }
   if (typeof value === "string" || (typeof value === "number" && Number.isFinite(value))) return String(value);
   throw new Error(`Invalid API response: ${label} must be an ID.`);
 }
@@ -43,6 +46,9 @@ export function percentage(value: unknown, label: string): number | null {
   if (typeof value !== "number" || !Number.isFinite(value) || value < 0) throw new Error(`Invalid API response: ${label} must be a percentage.`);
   return value;
 }
+
+/** For optional extras: anything that is not a whole non-negative number becomes null instead of failing the screen. */
+export const optionalCount = (value: unknown): number | null => typeof value === "number" && Number.isInteger(value) && value >= 0 ? value : null;
 
 export const nullableCount = (value: unknown, label: string): number | null => value == null ? null : count(value, label);
 

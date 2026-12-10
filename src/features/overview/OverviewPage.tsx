@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useProgrammeDashboard } from "./useProgrammeDashboard";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { KpiCard } from "@/components/panels/KpiCard";
 import { DataSourceBanner } from "@/components/panels/DataSourceBanner";
 import { ActionTile } from "@/components/panels/ActionTile";
@@ -79,6 +80,7 @@ export function OverviewPage() {
           <Panel>
             <PanelHeader
               title="TB care cascade"
+              info={<ChartInfo source="outcomes" />}
               helper="Bar width is scaled so later steps stay visible · exact counts on each bar"
             />
             <PanelBody>
@@ -115,6 +117,7 @@ export function OverviewPage() {
           <Panel>
             <PanelHeader
               title="Weekly screening"
+              info={<ChartInfo source="weekly" />}
               helper="Screened & CXR (left axis) · presumptive (right axis) · weeks starting Monday"
             />
             <PanelBody>
@@ -151,6 +154,7 @@ export function OverviewPage() {
             <PanelHeader
               title={`Screening coverage by ${data.breakdownLevelLower}`}
               helper="Click a bar to drill in"
+              info={<ChartInfo source="breakdown" />}
             />
             <PanelBody>
               <CoverageBar
@@ -169,6 +173,7 @@ export function OverviewPage() {
             <PanelHeader
               title={`${data.breakdownLevel}s: coverage vs TB yield`}
               helper="Bubble size = people screened"
+              info={<ChartInfo source="breakdown" />}
             />
             <PanelBody>
               <BubbleChart data={data.breakdown} benchmarkCoverage={90} level={data.breakdownLevelLower} />
@@ -199,11 +204,12 @@ export function OverviewPage() {
         <PanelHeader
           title={`${data.performanceLevel}-wise performance`}
           helper="Click a row to drill down"
+          info={<ChartInfo source="breakdown" />}
         />
         <DataTable
           columns={performanceColumns}
           rows={data.performance}
-          rowKey={(r) => r.name}
+          rowKey={(r) => r.id ?? r.name}
           onRowClick={(r) => router.push(`/cascade?area=${encodeURIComponent(r.name)}`)}
         />
         <PanelFooter sources={["TBMJA_Datasetv1"]} />

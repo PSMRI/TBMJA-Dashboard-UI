@@ -1,11 +1,11 @@
 import { baseApi } from "../baseApi";
 import { validatedGet } from "../queryFn";
 import {
-  parseAnalysis, parseCoverage, parseHouseholds, parseIndicators, parseMatrix,
+  parseAnalysis, parseBreakdown, parseCoverage, parseHouseholds, parseIndicators, parseMatrix,
   parseOutcomes, parseRegistrations, parseUnscreened, parseWeekly,
 } from "../adapters/dashboardAdapter";
 import type {
-  AnalysisData, CoverageData, HouseholdsData, IndicatorsData, RegistrationsData,
+  AnalysisData, BreakdownData, CoverageData, HouseholdsData, IndicatorsData, RegistrationsData,
   ScreenedMatrixData, UnscreenedData, WeeklyData,
 } from "../contracts/dashboard";
 import type { OutcomesResponse } from "@/types/live";
@@ -40,10 +40,13 @@ export const dashboardApi = baseApi.injectEndpoints({
     getAnalysis: build.query<AnalysisData, ApiQueryContext>({
       queryFn: validatedGet("/api/dashboard/analysis", parseAnalysis),
     }),
+    getBreakdown: build.query<BreakdownData, ApiQueryContext>({
+      queryFn: validatedGet("/api/dashboard/breakdown", parseBreakdown),
+    }),
   }),
 });
 
 export const {
   useGetIndicatorsQuery, useGetOutcomesQuery, useGetMatrixQuery, useGetUnscreenedQuery,
-  useGetRegistrationsQuery, useGetHouseholdsQuery, useGetCoverageQuery, useGetWeeklyQuery, useGetAnalysisQuery,
+  useGetRegistrationsQuery, useGetHouseholdsQuery, useGetCoverageQuery, useGetWeeklyQuery, useGetAnalysisQuery, useGetBreakdownQuery,
 } = dashboardApi;

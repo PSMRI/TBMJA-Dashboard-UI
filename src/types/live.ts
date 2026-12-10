@@ -18,12 +18,28 @@ export interface OutcomesResponse {
   /** Denominators — coverage is measured against these, not against screened. */
   cxrEligible: number;
   tnEligible: number;
+  /** Sample collection, distinct from `sputum` (tests done). Null when the API does not send it. */
+  sputumCollected: number | null;
+  /** People reporting symptoms, distinct from presumptive (which includes X-ray only). Null when not sent. */
+  symptomatic: number | null;
+  /** People with an abnormal chest X-ray, distinct from `abnormalXray` (X-ray only). Null when not sent. */
+  abnormalCxr: number | null;
+  /** Percentage change against the previous period; null where the API sends none. */
+  change: Record<OutcomeChangeKey, number | null>;
+  /** TB detected, by how it was found; null where the API has no rule for it yet. */
+  tbFound: Record<TbFoundKey, number | null>;
 }
+
+export const OUTCOME_CHANGE_KEYS = ["screened", "cxr", "presumptive", "tbDetected", "treated"] as const;
+export type OutcomeChangeKey = (typeof OUTCOME_CHANGE_KEYS)[number];
+export const TB_FOUND_KEYS = ["bacteriologicallyConfirmed", "rifampicinResistant", "clinicallyDiagnosed"] as const;
+export type TbFoundKey = (typeof TB_FOUND_KEYS)[number];
 
 export type LiveStatus =
   | { state: "live"; fetchedAt: string }
   | { state: "demo"; reason: string; detail?: string };
 
+/** Required whole-number counts; the extras above are optional and handled leniently. */
 export const OUTCOME_KEYS: (keyof OutcomesResponse)[] = [
   "screened", "cxr", "presumptive", "abnormalXray", "sputum", "truenat",
   "tbDetected", "asymptomaticTb", "conf", "tbDx", "treated",

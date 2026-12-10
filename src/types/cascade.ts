@@ -10,7 +10,8 @@ export interface CascadeBenchmarkRow {
   result: string;
   numerator: string;
   denominator: string;
-  status: StatusBand;
+  /** Null when the result cannot be worked out (a count is missing), shown as "—". */
+  status: StatusBand | null;
 }
 
 /** One demographic group's path through the cascade. */
@@ -33,11 +34,13 @@ export interface CascadeSummaryRow {
   district: string;
   enumerated: number;
   screened: number;
-  coverage: number;
-  cxrDone: number;
-  abnormalCxr: number;
-  sputum: number;
-  naatTested: number;
+  /** Null when the API has no registered population for the area. */
+  coverage: number | null;
+  /** Null when the API does not send these columns. */
+  cxrDone: number | null;
+  abnormalCxr: number | null;
+  sputum: number | null;
+  naatTested: number | null;
   detected: number;
   treated: number;
 }

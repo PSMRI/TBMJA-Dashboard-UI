@@ -1,16 +1,30 @@
-import { OUTCOME_KEYS, type OutcomesResponse } from "@/types/live";
+import { OUTCOME_CHANGE_KEYS, OUTCOME_KEYS, TB_FOUND_KEYS, type OutcomesResponse } from "@/types/live";
 import type { MatrixRow } from "@/types/matrix";
 import type {
-  AnalysisData, CoverageData, HouseholdsData, IndicatorsData, RegistrationsData,
+  AnalysisData, BreakdownData, CoverageData, HouseholdsData, IndicatorsData, RegistrationsData,
   ScreenedMatrixData, UnscreenedData, WeeklyData,
 } from "../contracts/dashboard";
-import { calendarDate, count, list, optionalText, percentage, record, reportingPeriod, text } from "./validation";
+import { calendarDate, count, identifier, list, optionalCount, optionalText, percentage, record, reportingPeriod, text } from "./validation";
 
 const ratio = (n: number, d: number) => d > 0 ? n / d * 100 : null;
 
+/** Optional extras must never break the Overview: anything invalid or absent becomes null. */
+const optionalNumber = (value: unknown) => typeof value === "number" && Number.isFinite(value) ? value : null;
+const optionalGroup = <K extends string>(keys: readonly K[], value: unknown, read: (v: unknown) => number | null) => {
+  const group = value !== null && typeof value === "object" ? value as Record<string, unknown> : {};
+  return Object.fromEntries(keys.map((key) => [key, read(group[key])])) as Record<K, number | null>;
+};
+
 export function parseOutcomes(raw: unknown): OutcomesResponse {
   const data = record(raw, "outcomes");
-  return Object.fromEntries(OUTCOME_KEYS.map((key) => [key, count(data[key], key)])) as unknown as OutcomesResponse;
+  return {
+    ...Object.fromEntries(OUTCOME_KEYS.map((key) => [key, count(data[key], key)])),
+    sputumCollected: optionalCount(data.sputumCollected),
+    symptomatic: optionalCount(data.symptomatic),
+    abnormalCxr: optionalCount(data.abnormalCxr),
+    change: optionalGroup(OUTCOME_CHANGE_KEYS, data.change, optionalNumber),
+    tbFound: optionalGroup(TB_FOUND_KEYS, data.tbFound, optionalCount),
+  } as unknown as OutcomesResponse;
 }
 
 export function parseIndicators(raw: unknown): IndicatorsData {
@@ -40,7 +54,8 @@ export function parseMatrix(raw: unknown): ScreenedMatrixData {
   const parsed = list(data.matrix, "matrix").map((value) => {
     const row = record(value, "matrix row");
     const id = text(row.k, "matrix.k");
-    const group = text(row.grp, "matrix.grp").toLowerCase();
+    // The Total row legitimately has no group (`grp: null`); it is recognised by its id below.
+    const group = (optionalText(row.grp) ?? "").toLowerCase();
     if (ids.has(id)) throw new Error("Invalid API response: duplicate matrix row ID.");
     ids.add(id);
     const category: MatrixRow["group"] = row.sub === true || id === "PW" ? "overlap"
@@ -138,4 +153,26 @@ export function parseAnalysis(raw: unknown): AnalysisData {
       };
     }),
   };
+}
+
+export function parseBreakdown(raw: unknown): BreakdownData {
+  const data = record(raw, "breakdown");
+  const ids = new Set<string>();
+  const rows = list(data.rows, "breakdown.rows").map((value) => {
+    const row = record(value, "breakdown row");
+    const id = identifier(row.id, "breakdown.id");
+    if (!id) throw new Error("Invalid API response: breakdown row needs an ID.");
+    if (ids.has(id)) throw new Error("Invalid API response: duplicate breakdown row ID.");
+    ids.add(id);
+    return {
+      id, name: text(row.name, "breakdown.name"),
+      screened: count(row.screened, "screened"), enumerated: count(row.enumerated, "enumerated"),
+      presumptive: count(row.presumptive, "presumptive"), detected: count(row.detected, "detected"), treated: count(row.treated, "treated"),
+      coverage: percentage(row.coverage, "coverage"), yieldPerLakh: percentage(row.yieldPerLakh, "yieldPerLakh"),
+      cxr: optionalCount(row.cxr), abnormalCxr: optionalCount(row.abnormalCxr),
+      sputum: optionalCount(row.sputum), truenat: optionalCount(row.truenat),
+      parentId: identifier(row.parentId, "breakdown.parentId"), parentName: optionalText(row.parentName),
+    };
+  });
+  return { level: optionalText(data.level) ?? "", rows };
 }

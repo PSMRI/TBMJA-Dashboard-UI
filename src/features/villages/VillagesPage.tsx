@@ -6,6 +6,7 @@ import { useAppDispatch } from "@/lib/hooks/redux";
 import { useProgrammeCamps } from "./useProgrammeCamps";
 import { setVillage } from "@/store/slices/filtersSlice";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { Input } from "@/components/ui/Input";
 import { CampSummary, StatusPill } from "./CampSummary";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
@@ -52,6 +53,7 @@ export function VillagesPage() {
       <Panel>
         <PanelHeader
           title={`Villages · ${data.scopeLabel}`}
+          info={<ChartInfo source="camps" />}
           helper={`${formatIndianNumber(data.totals.villages)} ${data.totals.villages === 1 ? "village" : "villages"} · ${formatIndianNumber(data.totals.screened)} screened · ${formatPercent(data.totals.coverage)} coverage`}
           action={<button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
         />
