@@ -19,14 +19,17 @@ export function PanelHeader({
   title,
   helper,
   action,
+  info,
 }: {
   title: string;
   helper?: string;
   action?: ReactNode;
+  /** Optional ⓘ button (see ChartInfo); rendered inside the title so the header layout is unchanged. */
+  info?: ReactNode;
 }) {
   return (
     <header className="flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5">
-      <h2 className="text-[13px] font-semibold text-ink">{title}</h2>
+      <h2 className="text-[13px] font-semibold text-ink">{title}{info}</h2>
       {(helper || action) && (
         <div className="text-xs text-ink-3">
           {helper}

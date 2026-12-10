@@ -1,6 +1,7 @@
 "use client";
 
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 import type { MatrixData } from "@/types/matrix";
 
@@ -21,6 +22,7 @@ export function UnscreenedPanel({ data }: { data: MatrixData }) {
     <Panel>
       <PanelHeader
         title="Unscreened population"
+        info={<ChartInfo source="unscreened" />}
         helper={`${formatIndianNumber(unscreened.total)} people · enumerated minus screened`}
       />
       <PanelBody>

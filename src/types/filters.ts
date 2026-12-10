@@ -8,18 +8,16 @@ export const ALL_VILLAGES = "All villages";
 export const ALL_TEAMS = "All camp teams";
 export const ALL_CAMP_STATUS = "All camp statuses";
 
-/** DB-01: six geography levels, each populated from the one above it. */
-export interface Filters {
+export type GeographyField = "state" | "district" | "block" | "phi" | "village" | "team";
+export type GeographyLevel = "state" | "district" | "tu" | "facility" | "village" | "team";
+export type SelectedGeography = Record<GeographyField, string>;
+
+/** DB-01: six geography levels with dependent selections. */
+export interface Filters extends SelectedGeography {
   period: Period;
   /** Only used when period is "Custom" (DB-03). */
   from?: string;
   to?: string;
-  state: string;
-  district: string;
-  block: string;
-  phi: string;
-  village: string;
-  team: string;
   /** DB-03: Conducted / Ongoing / Not conducted, plus Planned and Postponed. */
   campStatus: string;
 }

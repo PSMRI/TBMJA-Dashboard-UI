@@ -9,12 +9,12 @@ export interface VillageListRow {
   district: string;
   state: string;
   team: string;
-  status: CampStatus;
+  status: CampStatus | "—";
   campStart: string | null;
   campEnd: string | null;
-  screened: number;
-  coverage: number;
-  mopUpRequired: boolean;
+  screened: number | null;
+  coverage: number | null;
+  mopUpRequired: boolean | null;
 }
 
 /** DB-11 to DB-18: the camp summary for one village. */
@@ -23,20 +23,20 @@ export interface VillageSummary {
   name: string;
   path: string;
   team: string;
-  status: CampStatus;
+  status: CampStatus | "—";
   /** DB-11 — mandatory when Not conducted or Postponed. */
   reason?: string;
-  households: number;
-  estimatedPopulation: number;
+  households: number | null;
+  estimatedPopulation: number | null;
   enumeratedPopulation: number;
   campStart: string | null;
   campEnd: string | null;
-  estimatedCampDays: number;
-  actualCampDays: number;
+  estimatedCampDays: number | null;
+  actualCampDays: number | null;
   screened: number;
   unscreened: number;
-  coverage: number;
-  mopUpRequired: boolean;
+  coverage: number | null;
+  mopUpRequired: boolean | null;
 }
 
 export interface VillagesData {
@@ -45,9 +45,9 @@ export interface VillagesData {
   rows: VillageListRow[];
   totals: {
     villages: number;
-    screened: number;
-    enumerated: number;
-    coverage: number;
+    screened: number | null;
+    enumerated: number | null;
+    coverage: number | null;
   };
   /** Present when a single village is selected (DB-11 to DB-18). */
   summary: VillageSummary | null;

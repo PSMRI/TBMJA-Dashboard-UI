@@ -1,10 +1,11 @@
 /**
- * Shared fetch wrapper. Not used by any fetcher yet (everything returns mock
- * data today) — wired up so swapping a fetcher to a real call later is just
- * `apiGet<T>("/overview/kpis", params)` instead of `Promise.resolve(mock)`.
+ * @deprecated Legacy GET helper, retained for compatibility. New Java integrations use
+ * the shared RTK Query baseApi/baseQuery; mock domain fetchers below continue
+ * to use mockDelay until their endpoints are integrated.
  */
 
-const BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL ?? "";
+import { API_BASE_URL } from "./config";
+import { apiHeaders } from "./headers";
 
 export async function apiGet<T>(
   path: string,
@@ -18,8 +19,9 @@ export async function apiGet<T>(
         .join("&")
     : "";
 
-  const res = await fetch(`${BASE_URL}${path}${query}`, {
+  const res = await fetch(`${API_BASE_URL}${path}${query}`, {
     credentials: "include",
+    headers: apiHeaders(),
   });
 
   if (!res.ok) {

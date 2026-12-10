@@ -1,26 +1,15 @@
-import { OUTCOME_KEYS, type OutcomesResponse, type LiveStatus } from "@/types/live";
+import type { OutcomesResponse, LiveStatus } from "@/types/live";
+import { parseOutcomes } from "./adapters/dashboardAdapter";
+import { API_BASE_URL } from "./config";
+import { apiHeaders } from "./headers";
 
 /**
- * Base URL of the programme API. Set NEXT_PUBLIC_API_BASE_URL to switch the
- * dashboard from derived demo figures to live data; leave it unset and every
- * screen keeps working on the local dataset.
+ * Legacy, optional Overview outcome overlay. It is independent of the filters
+ * endpoint; NEXT_PUBLIC_LIVE_OUTCOMES_ENABLED=false keeps it disabled while
+ * filters are integrated. Other dashboard domains still use sample data.
  */
-export const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL?.replace(/\/$/, "") ?? "";
-export const LIVE_ENABLED = API_BASE.length > 0;
-
-/**
- * Validates the payload before anything renders it. A contract change must
- * fail loudly here rather than quietly producing NaN in a KPI card.
- */
-function parseOutcomes(raw: unknown): OutcomesResponse {
-  if (!raw || typeof raw !== "object") throw new Error("Response was not an object");
-  const obj = raw as Record<string, unknown>;
-  const missing = OUTCOME_KEYS.filter((k) => typeof obj[k] !== "number" || !Number.isFinite(obj[k]));
-  if (missing.length) {
-    throw new Error(`Missing or non-numeric field(s): ${missing.join(", ")}`);
-  }
-  return Object.fromEntries(OUTCOME_KEYS.map((k) => [k, obj[k]])) as unknown as OutcomesResponse;
-}
+export const API_BASE = API_BASE_URL;
+export const LIVE_ENABLED = API_BASE.length > 0 && process.env.NEXT_PUBLIC_LIVE_OUTCOMES_ENABLED !== "false";
 
 export interface LiveResult {
   outcomes: OutcomesResponse | null;
@@ -28,23 +17,22 @@ export interface LiveResult {
 }
 
 /**
- * Fetches the live outcomes. Auth is the session cookie the browser already
- * holds for the API's domain, so this must run in the browser with
- * credentials included — the server has no access to that cookie.
+ * Fetches outcomes with the same token/header policy as the other Java requests.
+ * Existing browser cookies are also included.
  *
  * The three failure modes are reported separately because they need different
  * fixes: not signed in, blocked by CORS, or the server is unreachable.
  */
 export async function fetchLiveOutcomes(signal?: AbortSignal): Promise<LiveResult> {
   if (!LIVE_ENABLED) {
-    return { outcomes: null, status: { state: "demo", reason: "Live API not configured" } };
+    return { outcomes: null, status: { state: "demo", reason: API_BASE ? "Live outcomes are disabled" : "Live API not configured" } };
   }
 
   let res: Response;
   try {
     res = await fetch(`${API_BASE}/api/dashboard/outcomes`, {
       credentials: "include",
-      headers: { Accept: "application/json", "ngrok-skip-browser-warning": "true" },
+      headers: apiHeaders(),
       signal,
     });
   } catch (err) {

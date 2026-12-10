@@ -10,10 +10,12 @@ import teamsReducer from "./slices/teamsSlice";
 import villagesReducer from "./slices/villagesSlice";
 import matrixReducer from "./slices/matrixSlice";
 import profileReducer from "./slices/profileSlice";
+import { baseApi } from "@/lib/api/baseApi";
 
 export function makeStore() {
   return configureStore({
     reducer: {
+      [baseApi.reducerPath]: baseApi.reducer,
       auth: authReducer,
       filters: filtersReducer,
       overview: overviewReducer,
@@ -26,6 +28,7 @@ export function makeStore() {
       matrix: matrixReducer,
       profile: profileReducer,
     },
+    middleware: (getDefaultMiddleware) => getDefaultMiddleware().concat(baseApi.middleware),
   });
 }
 

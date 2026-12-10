@@ -43,7 +43,7 @@ export interface QuarterAchievement {
   id: string;
   label: string;
   /** Actual as a percentage of the full-quarter target. */
-  pctOfTarget: number;
+  pctOfTarget: number | null;
 }
 
 export interface MonthlyVolumePoint {
@@ -63,12 +63,12 @@ export interface MonthlyCasePoint {
 export interface FcsdsData {
   quarterAchievement: QuarterAchievement[];
   /** Where an even pace would be today, as a percentage of the quarter. */
-  expectedTodayPct: number;
-  daysElapsed: number;
+  expectedTodayPct: number | null;
+  daysElapsed: number | null;
   daysInQuarter: number;
   monthlyVolumes: MonthlyVolumePoint[];
   monthlyCases: MonthlyCasePoint[];
   sections: FcsdsSection[];
-  indicatorsOnPace: number;
-  indicatorsWithTarget: number;
+  indicatorsOnPace: number | null;
+  indicatorsWithTarget: number | null;
 }

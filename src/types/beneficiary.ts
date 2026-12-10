@@ -54,13 +54,15 @@ export interface XrayStudy {
 export interface BeneficiaryProfile {
   id: string;
   maskedName: string;
-  age: number;
+  /** Null when the API does not send it, shown as "—". */
+  age: number | null;
   sex: string;
   village: string;
   path: string;
   caseStatus: string;
   caseTone: "ok" | "warn" | "bad" | "neutral";
-  consent: { given: boolean; label: string; capturedAt: string };
+  /** Null when the programme sends no consent record, so none is shown. */
+  consent: { given: boolean; label: string; capturedAt: string } | null;
   groups: ProfileGroup[];
   provenance: Provenance;
   xray: XrayStudy | null;

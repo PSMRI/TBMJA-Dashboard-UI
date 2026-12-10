@@ -83,7 +83,7 @@ export function deriveVillages(filters: Filters, scope: Scope): VillagesData {
 
   return {
     scopeLabel,
-    rows: rows.map(toRow).sort((a, b) => b.screened - a.screened),
+    rows: rows.map(toRow).sort((a, b) => (b.screened ?? -1) - (a.screened ?? -1)),
     totals: {
       villages: rows.length,
       screened,

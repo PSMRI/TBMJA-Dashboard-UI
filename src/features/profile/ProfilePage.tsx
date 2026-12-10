@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { clsx } from "clsx";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadProfile } from "@/store/slices/profileSlice";
+import { useProgrammeProfile } from "./useProgrammeProfile";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { XrayViewer } from "@/components/xray/XrayViewer";
 import type { ProfileGroup } from "@/types/beneficiary";
@@ -17,19 +15,16 @@ const TONE = {
 };
 
 export function ProfilePage({ id }: { id: string }) {
-  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { data, status } = useAppSelector((s) => s.profile);
-  const filters = useAppSelector((s) => s.filters);
-  const session = useAppSelector((s) => s.auth.session);
-
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadProfile({ id, filters, scope: session.scope }));
-  }, [dispatch, id, filters, session]);
+  const { data, status, error } = useProgrammeProfile(id);
 
   if (status === "failed") {
-    return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load this beneficiary.</div>;
+    return (
+      <div className="flex h-64 flex-col items-center justify-center gap-1 text-sm text-bad">
+        <span>Could not load this beneficiary.</span>
+        {error && <span className="text-xs text-ink-3">{error}</span>}
+      </div>
+    );
   }
   if (!data) {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading beneficiary…</div>;
@@ -46,17 +41,19 @@ export function ProfilePage({ id }: { id: string }) {
           <div className="text-[15px] font-semibold text-ink">{data.maskedName}</div>
           <div className="font-mono text-[11px] text-ink-3">{data.id}</div>
         </div>
-        <div className="text-[12.5px] text-ink-2">{data.age} · {data.sex}</div>
+        <div className="text-[12.5px] text-ink-2">{data.age ?? "—"} · {data.sex}</div>
         <div className="text-[12.5px] text-ink-2">{data.village}</div>
         <span className={clsx("rounded-md px-2 py-0.5 text-[11.5px] font-medium", TONE[data.caseTone])}>
           {data.caseStatus}
         </span>
-        <span className="ml-auto flex items-center gap-1.5 text-[11.5px] text-ok">
-          ✓ Consent captured {data.consent.capturedAt}
-        </span>
+        {data.consent && (
+          <span className="ml-auto flex items-center gap-1.5 text-[11.5px] text-ok">
+            ✓ Consent captured {data.consent.capturedAt}
+          </span>
+        )}
       </div>
 
-      <p className="text-[11px] text-ink-3">{data.path} · {data.consent.label}</p>
+      {(data.path || data.consent) && <p className="text-[11px] text-ink-3">{[data.path, data.consent?.label].filter(Boolean).join(" · ")}</p>}
 
       {/* DB-25: the X-ray viewer sits with the rest of the record. */}
       {data.xray && (

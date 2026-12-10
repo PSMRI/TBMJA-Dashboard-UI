@@ -1,0 +1,1136 @@
+{
+  "source": "Captured from the original HEAD UI before API integration; static markup, no browser.",
+  "filters": [
+    {
+      "name": "national",
+      "html": "<div class=\"border-b border-line bg-panel\"><div class=\"mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2.5 md:px-6\"><div class=\"flex items-center gap-1 rounded-md bg-base p-1\"><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Last 7 days</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">This month</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors bg-primary text-white\">This cycle</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Since launch</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Custom</button></div><span class=\"relative inline-flex items-center\"><select aria-label=\"State\" title=\"State\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All states\" selected=\"\">All states</option><option value=\"MH\">Maharashtra</option><option value=\"RJ\">Rajasthan</option><option value=\"BR\">Bihar</option></select></span><select aria-label=\"Camp status\" title=\"Camp status\" class=\"rounded-md border border-line bg-white px-2 py-1 text-[12px] text-ink-2\"><option value=\"All camp statuses\" selected=\"\">All camp statuses</option><option value=\"Planned\">Planned</option><option value=\"Ongoing\">Ongoing</option><option value=\"Conducted\">Conducted</option><option value=\"Postponed\">Postponed</option><option value=\"Not conducted\">Not conducted</option></select><button class=\"ml-auto text-[11.5px] font-medium text-primary hover:underline\">Reset filters</button></div><div class=\"mx-auto flex max-w-7xl items-center gap-1 px-4 pb-2 text-xs md:px-6\"><p class=\"text-[11px] text-ink-3\"><span><span class=\"font-semibold text-ink\">All states</span></span></p></div></div>",
+      "props": {
+        "controls": [
+          {
+            "field": "state",
+            "label": "State",
+            "all": "All states",
+            "value": "All states",
+            "options": [
+              {
+                "id": "MH",
+                "name": "Maharashtra"
+              },
+              {
+                "id": "RJ",
+                "name": "Rajasthan"
+              },
+              {
+                "id": "BR",
+                "name": "Bihar"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "district",
+            "label": "District",
+            "all": "All districts",
+            "value": "All districts",
+            "options": [
+              {
+                "id": "NDB",
+                "name": "Nandurbar"
+              },
+              {
+                "id": "GDC",
+                "name": "Gadchiroli"
+              },
+              {
+                "id": "BSW",
+                "name": "Banswara"
+              },
+              {
+                "id": "DGP",
+                "name": "Dungarpur"
+              },
+              {
+                "id": "GYA",
+                "name": "Gaya"
+              },
+              {
+                "id": "PRN",
+                "name": "Purnia"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "block",
+            "label": "TB unit",
+            "all": "All TB units",
+            "value": "All TB units",
+            "options": [
+              {
+                "id": "NDB-B1",
+                "name": "Navapur TU"
+              },
+              {
+                "id": "NDB-B2",
+                "name": "Shahada TU"
+              },
+              {
+                "id": "GDC-B1",
+                "name": "Aheri TU"
+              },
+              {
+                "id": "GDC-B2",
+                "name": "Etapalli TU"
+              },
+              {
+                "id": "BSW-B1",
+                "name": "Ghatol TU"
+              },
+              {
+                "id": "BSW-B2",
+                "name": "Kushalgarh TU"
+              },
+              {
+                "id": "DGP-B1",
+                "name": "Sagwara TU"
+              },
+              {
+                "id": "DGP-B2",
+                "name": "Aspur TU"
+              },
+              {
+                "id": "GYA-B1",
+                "name": "Sherghati TU"
+              },
+              {
+                "id": "GYA-B2",
+                "name": "Bodhgaya TU"
+              },
+              {
+                "id": "PRN-B1",
+                "name": "Dhamdaha TU"
+              },
+              {
+                "id": "PRN-B2",
+                "name": "Banmankhi TU"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "phi",
+            "label": "PHI",
+            "all": "All PHIs",
+            "value": "All PHIs",
+            "options": [
+              {
+                "id": "NDB-B1-P1",
+                "name": "PHC Khandbara"
+              },
+              {
+                "id": "NDB-B1-P2",
+                "name": "PHC Visarwadi"
+              },
+              {
+                "id": "NDB-B2-P1",
+                "name": "PHC Mhasawad"
+              },
+              {
+                "id": "NDB-B2-P2",
+                "name": "PHC Prakasha"
+              },
+              {
+                "id": "GDC-B1-P1",
+                "name": "PHC Kamlapur"
+              },
+              {
+                "id": "GDC-B1-P2",
+                "name": "PHC Jimalgatta"
+              },
+              {
+                "id": "GDC-B2-P1",
+                "name": "PHC Gatta"
+              },
+              {
+                "id": "GDC-B2-P2",
+                "name": "PHC Kasansur"
+              },
+              {
+                "id": "BSW-B1-P1",
+                "name": "PHC Chhinch"
+              },
+              {
+                "id": "BSW-B1-P2",
+                "name": "PHC Ganoda"
+              },
+              {
+                "id": "BSW-B2-P1",
+                "name": "PHC Sajjangarh"
+              },
+              {
+                "id": "BSW-B2-P2",
+                "name": "PHC Mohkampura"
+              },
+              {
+                "id": "DGP-B1-P1",
+                "name": "PHC Jetana"
+              },
+              {
+                "id": "DGP-B1-P2",
+                "name": "PHC Obri"
+              },
+              {
+                "id": "DGP-B2-P1",
+                "name": "PHC Bhiluda"
+              },
+              {
+                "id": "DGP-B2-P2",
+                "name": "PHC Punali"
+              },
+              {
+                "id": "GYA-B1-P1",
+                "name": "PHC Amas"
+              },
+              {
+                "id": "GYA-B1-P2",
+                "name": "PHC Dumaria"
+              },
+              {
+                "id": "GYA-B2-P1",
+                "name": "PHC Mastipur"
+              },
+              {
+                "id": "GYA-B2-P2",
+                "name": "PHC Barachatti"
+              },
+              {
+                "id": "PRN-B1-P1",
+                "name": "PHC Bhawanipur"
+              },
+              {
+                "id": "PRN-B1-P2",
+                "name": "PHC Rupauli"
+              },
+              {
+                "id": "PRN-B2-P1",
+                "name": "PHC Sarsi"
+              },
+              {
+                "id": "PRN-B2-P2",
+                "name": "PHC Kajha"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "village",
+            "label": "Village",
+            "all": "All villages",
+            "value": "All villages",
+            "options": [
+              {
+                "id": "NDB-B1-P1-V1",
+                "name": "Borpada"
+              },
+              {
+                "id": "NDB-B1-P1-V2",
+                "name": "Kharpada"
+              },
+              {
+                "id": "NDB-B1-P1-V3",
+                "name": "Pimpada"
+              },
+              {
+                "id": "NDB-B1-P1-V4",
+                "name": "Kelpada"
+              },
+              {
+                "id": "NDB-B1-P2-V1",
+                "name": "Ambpada"
+              },
+              {
+                "id": "NDB-B1-P2-V2",
+                "name": "Savpada"
+              },
+              {
+                "id": "NDB-B1-P2-V3",
+                "name": "Devpada"
+              },
+              {
+                "id": "NDB-B1-P2-V4",
+                "name": "Ranpada"
+              },
+              {
+                "id": "NDB-B2-P1-V1",
+                "name": "Malpada"
+              },
+              {
+                "id": "NDB-B2-P1-V2",
+                "name": "Jampada"
+              },
+              {
+                "id": "NDB-B2-P1-V3",
+                "name": "Sirpada"
+              },
+              {
+                "id": "NDB-B2-P1-V4",
+                "name": "Nagpada"
+              },
+              {
+                "id": "NDB-B2-P2-V1",
+                "name": "Kuspada"
+              },
+              {
+                "id": "NDB-B2-P2-V2",
+                "name": "Belpada"
+              },
+              {
+                "id": "NDB-B2-P2-V3",
+                "name": "Hatpada"
+              },
+              {
+                "id": "NDB-B2-P2-V4",
+                "name": "Gorpada"
+              },
+              {
+                "id": "GDC-B1-P1-V1",
+                "name": "Tempada"
+              },
+              {
+                "id": "GDC-B1-P1-V2",
+                "name": "Dhanpada"
+              },
+              {
+                "id": "GDC-B1-P1-V3",
+                "name": "Salpada"
+              },
+              {
+                "id": "GDC-B1-P1-V4",
+                "name": "Morpada"
+              },
+              {
+                "id": "GDC-B1-P2-V1",
+                "name": "Borwadi"
+              },
+              {
+                "id": "GDC-B1-P2-V2",
+                "name": "Kharwadi"
+              },
+              {
+                "id": "GDC-B1-P2-V3",
+                "name": "Pimwadi"
+              },
+              {
+                "id": "GDC-B1-P2-V4",
+                "name": "Kelwadi"
+              },
+              {
+                "id": "GDC-B2-P1-V1",
+                "name": "Ambwadi"
+              },
+              {
+                "id": "GDC-B2-P1-V2",
+                "name": "Savwadi"
+              },
+              {
+                "id": "GDC-B2-P1-V3",
+                "name": "Devwadi"
+              },
+              {
+                "id": "GDC-B2-P1-V4",
+                "name": "Ranwadi"
+              },
+              {
+                "id": "GDC-B2-P2-V1",
+                "name": "Malwadi"
+              },
+              {
+                "id": "GDC-B2-P2-V2",
+                "name": "Jamwadi"
+              },
+              {
+                "id": "GDC-B2-P2-V3",
+                "name": "Sirwadi"
+              },
+              {
+                "id": "GDC-B2-P2-V4",
+                "name": "Nagwadi"
+              },
+              {
+                "id": "BSW-B1-P1-V1",
+                "name": "Kuswadi"
+              },
+              {
+                "id": "BSW-B1-P1-V2",
+                "name": "Belwadi"
+              },
+              {
+                "id": "BSW-B1-P1-V3",
+                "name": "Hatwadi"
+              },
+              {
+                "id": "BSW-B1-P1-V4",
+                "name": "Gorwadi"
+              },
+              {
+                "id": "BSW-B1-P2-V1",
+                "name": "Temwadi"
+              },
+              {
+                "id": "BSW-B1-P2-V2",
+                "name": "Dhanwadi"
+              },
+              {
+                "id": "BSW-B1-P2-V3",
+                "name": "Salwadi"
+              },
+              {
+                "id": "BSW-B1-P2-V4",
+                "name": "Morwadi"
+              },
+              {
+                "id": "BSW-B2-P1-V1",
+                "name": "Borgaon"
+              },
+              {
+                "id": "BSW-B2-P1-V2",
+                "name": "Khargaon"
+              },
+              {
+                "id": "BSW-B2-P1-V3",
+                "name": "Pimgaon"
+              },
+              {
+                "id": "BSW-B2-P1-V4",
+                "name": "Kelgaon"
+              },
+              {
+                "id": "BSW-B2-P2-V1",
+                "name": "Ambgaon"
+              },
+              {
+                "id": "BSW-B2-P2-V2",
+                "name": "Savgaon"
+              },
+              {
+                "id": "BSW-B2-P2-V3",
+                "name": "Devgaon"
+              },
+              {
+                "id": "BSW-B2-P2-V4",
+                "name": "Rangaon"
+              },
+              {
+                "id": "DGP-B1-P1-V1",
+                "name": "Malgaon"
+              },
+              {
+                "id": "DGP-B1-P1-V2",
+                "name": "Jamgaon"
+              },
+              {
+                "id": "DGP-B1-P1-V3",
+                "name": "Sirgaon"
+              },
+              {
+                "id": "DGP-B1-P1-V4",
+                "name": "Naggaon"
+              },
+              {
+                "id": "DGP-B1-P2-V1",
+                "name": "Kusgaon"
+              },
+              {
+                "id": "DGP-B1-P2-V2",
+                "name": "Belgaon"
+              },
+              {
+                "id": "DGP-B1-P2-V3",
+                "name": "Hatgaon"
+              },
+              {
+                "id": "DGP-B1-P2-V4",
+                "name": "Gorgaon"
+              },
+              {
+                "id": "DGP-B2-P1-V1",
+                "name": "Temgaon"
+              },
+              {
+                "id": "DGP-B2-P1-V2",
+                "name": "Dhangaon"
+              },
+              {
+                "id": "DGP-B2-P1-V3",
+                "name": "Salgaon"
+              },
+              {
+                "id": "DGP-B2-P1-V4",
+                "name": "Morgaon"
+              },
+              {
+                "id": "DGP-B2-P2-V1",
+                "name": "Borkhed"
+              },
+              {
+                "id": "DGP-B2-P2-V2",
+                "name": "Kharkhed"
+              },
+              {
+                "id": "DGP-B2-P2-V3",
+                "name": "Pimkhed"
+              },
+              {
+                "id": "DGP-B2-P2-V4",
+                "name": "Kelkhed"
+              },
+              {
+                "id": "GYA-B1-P1-V1",
+                "name": "Ambkhed"
+              },
+              {
+                "id": "GYA-B1-P1-V2",
+                "name": "Savkhed"
+              },
+              {
+                "id": "GYA-B1-P1-V3",
+                "name": "Devkhed"
+              },
+              {
+                "id": "GYA-B1-P1-V4",
+                "name": "Rankhed"
+              },
+              {
+                "id": "GYA-B1-P2-V1",
+                "name": "Malkhed"
+              },
+              {
+                "id": "GYA-B1-P2-V2",
+                "name": "Jamkhed"
+              },
+              {
+                "id": "GYA-B1-P2-V3",
+                "name": "Sirkhed"
+              },
+              {
+                "id": "GYA-B1-P2-V4",
+                "name": "Nagkhed"
+              },
+              {
+                "id": "GYA-B2-P1-V1",
+                "name": "Kuskhed"
+              },
+              {
+                "id": "GYA-B2-P1-V2",
+                "name": "Belkhed"
+              },
+              {
+                "id": "GYA-B2-P1-V3",
+                "name": "Hatkhed"
+              },
+              {
+                "id": "GYA-B2-P1-V4",
+                "name": "Gorkhed"
+              },
+              {
+                "id": "GYA-B2-P2-V1",
+                "name": "Temkhed"
+              },
+              {
+                "id": "GYA-B2-P2-V2",
+                "name": "Dhankhed"
+              },
+              {
+                "id": "GYA-B2-P2-V3",
+                "name": "Salkhed"
+              },
+              {
+                "id": "GYA-B2-P2-V4",
+                "name": "Morkhed"
+              },
+              {
+                "id": "PRN-B1-P1-V1",
+                "name": "Borpur"
+              },
+              {
+                "id": "PRN-B1-P1-V2",
+                "name": "Kharpur"
+              },
+              {
+                "id": "PRN-B1-P1-V3",
+                "name": "Pimpur"
+              },
+              {
+                "id": "PRN-B1-P1-V4",
+                "name": "Kelpur"
+              },
+              {
+                "id": "PRN-B1-P2-V1",
+                "name": "Ambpur"
+              },
+              {
+                "id": "PRN-B1-P2-V2",
+                "name": "Savpur"
+              },
+              {
+                "id": "PRN-B1-P2-V3",
+                "name": "Devpur"
+              },
+              {
+                "id": "PRN-B1-P2-V4",
+                "name": "Ranpur"
+              },
+              {
+                "id": "PRN-B2-P1-V1",
+                "name": "Malpur"
+              },
+              {
+                "id": "PRN-B2-P1-V2",
+                "name": "Jampur"
+              },
+              {
+                "id": "PRN-B2-P1-V3",
+                "name": "Sirpur"
+              },
+              {
+                "id": "PRN-B2-P1-V4",
+                "name": "Nagpur"
+              },
+              {
+                "id": "PRN-B2-P2-V1",
+                "name": "Kuspur"
+              },
+              {
+                "id": "PRN-B2-P2-V2",
+                "name": "Belpur"
+              },
+              {
+                "id": "PRN-B2-P2-V3",
+                "name": "Hatpur"
+              },
+              {
+                "id": "PRN-B2-P2-V4",
+                "name": "Gorpur"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "team",
+            "label": "Camp team",
+            "all": "All camp teams",
+            "value": "All camp teams",
+            "options": [
+              {
+                "id": "CT-NDB-01",
+                "name": "CT-NDB-01"
+              },
+              {
+                "id": "CT-NDB-02",
+                "name": "CT-NDB-02"
+              },
+              {
+                "id": "CT-GDC-01",
+                "name": "CT-GDC-01"
+              },
+              {
+                "id": "CT-GDC-02",
+                "name": "CT-GDC-02"
+              },
+              {
+                "id": "CT-BSW-01",
+                "name": "CT-BSW-01"
+              },
+              {
+                "id": "CT-BSW-02",
+                "name": "CT-BSW-02"
+              },
+              {
+                "id": "CT-DGP-01",
+                "name": "CT-DGP-01"
+              },
+              {
+                "id": "CT-DGP-02",
+                "name": "CT-DGP-02"
+              },
+              {
+                "id": "CT-GYA-01",
+                "name": "CT-GYA-01"
+              },
+              {
+                "id": "CT-GYA-02",
+                "name": "CT-GYA-02"
+              },
+              {
+                "id": "CT-PRN-01",
+                "name": "CT-PRN-01"
+              },
+              {
+                "id": "CT-PRN-02",
+                "name": "CT-PRN-02"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          }
+        ],
+        "period": "This cycle",
+        "campStatus": "All camp statuses",
+        "campStatuses": [
+          {
+            "id": "Planned",
+            "name": "Planned"
+          },
+          {
+            "id": "Ongoing",
+            "name": "Ongoing"
+          },
+          {
+            "id": "Conducted",
+            "name": "Conducted"
+          },
+          {
+            "id": "Postponed",
+            "name": "Postponed"
+          },
+          {
+            "id": "Not conducted",
+            "name": "Not conducted"
+          }
+        ],
+        "allCampStatuses": "All camp statuses",
+        "range": {
+          "visible": false,
+          "from": "2026-10-01",
+          "to": "2026-11-25"
+        },
+        "breadcrumb": [
+          "All states"
+        ],
+        "loading": false,
+        "error": null
+      }
+    },
+    {
+      "name": "district",
+      "html": "<div class=\"border-b border-line bg-panel\"><div class=\"mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2.5 md:px-6\"><div class=\"flex items-center gap-1 rounded-md bg-base p-1\"><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Last 7 days</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">This month</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors bg-primary text-white\">This cycle</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Since launch</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Custom</button></div><span class=\"relative inline-flex items-center\"><span class=\"pointer-events-none absolute left-2 text-[10px] text-ink-3\">🔒</span><select disabled=\"\" aria-label=\"State — set by your role\" title=\"Set by your role\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 cursor-not-allowed pl-6 opacity-70\"><option value=\"All states\">All states</option><option value=\"MH\" selected=\"\">Maharashtra</option></select></span><span class=\"relative inline-flex items-center\"><span class=\"pointer-events-none absolute left-2 text-[10px] text-ink-3\">🔒</span><select disabled=\"\" aria-label=\"District — set by your role\" title=\"Set by your role\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 cursor-not-allowed pl-6 opacity-70\"><option value=\"All districts\">All districts</option><option value=\"NDB\" selected=\"\">Nandurbar</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"TB unit\" title=\"TB unit\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All TB units\" selected=\"\">All TB units</option><option value=\"NDB-B1\">Navapur TU</option><option value=\"NDB-B2\">Shahada TU</option></select></span><select aria-label=\"Camp status\" title=\"Camp status\" class=\"rounded-md border border-line bg-white px-2 py-1 text-[12px] text-ink-2\"><option value=\"All camp statuses\" selected=\"\">All camp statuses</option><option value=\"Planned\">Planned</option><option value=\"Ongoing\">Ongoing</option><option value=\"Conducted\">Conducted</option><option value=\"Postponed\">Postponed</option><option value=\"Not conducted\">Not conducted</option></select><button class=\"ml-auto text-[11.5px] font-medium text-primary hover:underline\">Reset filters</button></div><div class=\"mx-auto flex max-w-7xl items-center gap-1 px-4 pb-2 text-xs md:px-6\"><p class=\"text-[11px] text-ink-3\"><span><span class=\"\">Maharashtra</span></span><span> › <span class=\"font-semibold text-ink\">Nandurbar</span></span></p><span class=\"ml-2 text-[11px] text-ink-3\">· locked filters are set by your role</span></div></div>",
+      "props": {
+        "controls": [
+          {
+            "field": "state",
+            "label": "State",
+            "all": "All states",
+            "value": "MH",
+            "options": [
+              {
+                "id": "MH",
+                "name": "Maharashtra"
+              }
+            ],
+            "locked": true,
+            "visible": true
+          },
+          {
+            "field": "district",
+            "label": "District",
+            "all": "All districts",
+            "value": "NDB",
+            "options": [
+              {
+                "id": "NDB",
+                "name": "Nandurbar"
+              }
+            ],
+            "locked": true,
+            "visible": true
+          },
+          {
+            "field": "block",
+            "label": "TB unit",
+            "all": "All TB units",
+            "value": "All TB units",
+            "options": [
+              {
+                "id": "NDB-B1",
+                "name": "Navapur TU"
+              },
+              {
+                "id": "NDB-B2",
+                "name": "Shahada TU"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "phi",
+            "label": "PHI",
+            "all": "All PHIs",
+            "value": "All PHIs",
+            "options": [
+              {
+                "id": "NDB-B1-P1",
+                "name": "PHC Khandbara"
+              },
+              {
+                "id": "NDB-B1-P2",
+                "name": "PHC Visarwadi"
+              },
+              {
+                "id": "NDB-B2-P1",
+                "name": "PHC Mhasawad"
+              },
+              {
+                "id": "NDB-B2-P2",
+                "name": "PHC Prakasha"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "village",
+            "label": "Village",
+            "all": "All villages",
+            "value": "All villages",
+            "options": [
+              {
+                "id": "NDB-B1-P1-V1",
+                "name": "Borpada"
+              },
+              {
+                "id": "NDB-B1-P1-V2",
+                "name": "Kharpada"
+              },
+              {
+                "id": "NDB-B1-P1-V3",
+                "name": "Pimpada"
+              },
+              {
+                "id": "NDB-B1-P1-V4",
+                "name": "Kelpada"
+              },
+              {
+                "id": "NDB-B1-P2-V1",
+                "name": "Ambpada"
+              },
+              {
+                "id": "NDB-B1-P2-V2",
+                "name": "Savpada"
+              },
+              {
+                "id": "NDB-B1-P2-V3",
+                "name": "Devpada"
+              },
+              {
+                "id": "NDB-B1-P2-V4",
+                "name": "Ranpada"
+              },
+              {
+                "id": "NDB-B2-P1-V1",
+                "name": "Malpada"
+              },
+              {
+                "id": "NDB-B2-P1-V2",
+                "name": "Jampada"
+              },
+              {
+                "id": "NDB-B2-P1-V3",
+                "name": "Sirpada"
+              },
+              {
+                "id": "NDB-B2-P1-V4",
+                "name": "Nagpada"
+              },
+              {
+                "id": "NDB-B2-P2-V1",
+                "name": "Kuspada"
+              },
+              {
+                "id": "NDB-B2-P2-V2",
+                "name": "Belpada"
+              },
+              {
+                "id": "NDB-B2-P2-V3",
+                "name": "Hatpada"
+              },
+              {
+                "id": "NDB-B2-P2-V4",
+                "name": "Gorpada"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          },
+          {
+            "field": "team",
+            "label": "Camp team",
+            "all": "All camp teams",
+            "value": "All camp teams",
+            "options": [
+              {
+                "id": "CT-NDB-01",
+                "name": "CT-NDB-01"
+              },
+              {
+                "id": "CT-NDB-02",
+                "name": "CT-NDB-02"
+              }
+            ],
+            "locked": false,
+            "visible": false
+          }
+        ],
+        "period": "This cycle",
+        "campStatus": "All camp statuses",
+        "campStatuses": [
+          {
+            "id": "Planned",
+            "name": "Planned"
+          },
+          {
+            "id": "Ongoing",
+            "name": "Ongoing"
+          },
+          {
+            "id": "Conducted",
+            "name": "Conducted"
+          },
+          {
+            "id": "Postponed",
+            "name": "Postponed"
+          },
+          {
+            "id": "Not conducted",
+            "name": "Not conducted"
+          }
+        ],
+        "allCampStatuses": "All camp statuses",
+        "range": {
+          "visible": false,
+          "from": "2026-10-01",
+          "to": "2026-11-25"
+        },
+        "breadcrumb": [
+          "Maharashtra",
+          "Nandurbar"
+        ],
+        "loading": false,
+        "error": null
+      }
+    },
+    {
+      "name": "selected-village",
+      "html": "<div class=\"border-b border-line bg-panel\"><div class=\"mx-auto flex max-w-7xl flex-wrap items-center gap-2 px-4 py-2.5 md:px-6\"><div class=\"flex items-center gap-1 rounded-md bg-base p-1\"><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Last 7 days</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">This month</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors bg-primary text-white\">This cycle</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Since launch</button><button class=\"rounded px-2.5 py-1 text-[12px] font-medium transition-colors text-ink-2 hover:bg-white\">Custom</button></div><span class=\"relative inline-flex items-center\"><select aria-label=\"State\" title=\"State\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All states\">All states</option><option value=\"MH\" selected=\"\">Maharashtra</option><option value=\"RJ\">Rajasthan</option><option value=\"BR\">Bihar</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"District\" title=\"District\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All districts\">All districts</option><option value=\"NDB\" selected=\"\">Nandurbar</option><option value=\"GDC\">Gadchiroli</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"TB unit\" title=\"TB unit\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All TB units\">All TB units</option><option value=\"NDB-B1\" selected=\"\">Navapur TU</option><option value=\"NDB-B2\">Shahada TU</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"PHI\" title=\"PHI\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All PHIs\">All PHIs</option><option value=\"NDB-B1-P1\" selected=\"\">PHC Khandbara</option><option value=\"NDB-B1-P2\">PHC Visarwadi</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"Village\" title=\"Village\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All villages\">All villages</option><option value=\"NDB-B1-P1-V1\" selected=\"\">Borpada</option><option value=\"NDB-B1-P1-V2\">Kharpada</option><option value=\"NDB-B1-P1-V3\">Pimpada</option><option value=\"NDB-B1-P1-V4\">Kelpada</option></select></span><span class=\"relative inline-flex items-center\"><select aria-label=\"Camp team\" title=\"Camp team\" class=\"max-w-[150px] rounded-md border border-line bg-white py-1 pr-2 text-[12px] text-ink-2 pl-2\"><option value=\"All camp teams\">All camp teams</option><option value=\"CT-NDB-01\" selected=\"\">CT-NDB-01</option></select></span><select aria-label=\"Camp status\" title=\"Camp status\" class=\"rounded-md border border-line bg-white px-2 py-1 text-[12px] text-ink-2\"><option value=\"All camp statuses\" selected=\"\">All camp statuses</option><option value=\"Planned\">Planned</option><option value=\"Ongoing\">Ongoing</option><option value=\"Conducted\">Conducted</option><option value=\"Postponed\">Postponed</option><option value=\"Not conducted\">Not conducted</option></select><button class=\"ml-auto text-[11.5px] font-medium text-primary hover:underline\">Reset filters</button></div><div class=\"mx-auto flex max-w-7xl items-center gap-1 px-4 pb-2 text-xs md:px-6\"><p class=\"text-[11px] text-ink-3\"><span><span class=\"\">Maharashtra</span></span><span> › <span class=\"\">Nandurbar</span></span><span> › <span class=\"\">Navapur TU</span></span><span> › <span class=\"\">PHC Khandbara</span></span><span> › <span class=\"font-semibold text-ink\">Borpada</span></span></p></div></div>",
+      "props": {
+        "controls": [
+          {
+            "field": "state",
+            "label": "State",
+            "all": "All states",
+            "value": "MH",
+            "options": [
+              {
+                "id": "MH",
+                "name": "Maharashtra"
+              },
+              {
+                "id": "RJ",
+                "name": "Rajasthan"
+              },
+              {
+                "id": "BR",
+                "name": "Bihar"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "district",
+            "label": "District",
+            "all": "All districts",
+            "value": "NDB",
+            "options": [
+              {
+                "id": "NDB",
+                "name": "Nandurbar"
+              },
+              {
+                "id": "GDC",
+                "name": "Gadchiroli"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "block",
+            "label": "TB unit",
+            "all": "All TB units",
+            "value": "NDB-B1",
+            "options": [
+              {
+                "id": "NDB-B1",
+                "name": "Navapur TU"
+              },
+              {
+                "id": "NDB-B2",
+                "name": "Shahada TU"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "phi",
+            "label": "PHI",
+            "all": "All PHIs",
+            "value": "NDB-B1-P1",
+            "options": [
+              {
+                "id": "NDB-B1-P1",
+                "name": "PHC Khandbara"
+              },
+              {
+                "id": "NDB-B1-P2",
+                "name": "PHC Visarwadi"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "village",
+            "label": "Village",
+            "all": "All villages",
+            "value": "NDB-B1-P1-V1",
+            "options": [
+              {
+                "id": "NDB-B1-P1-V1",
+                "name": "Borpada"
+              },
+              {
+                "id": "NDB-B1-P1-V2",
+                "name": "Kharpada"
+              },
+              {
+                "id": "NDB-B1-P1-V3",
+                "name": "Pimpada"
+              },
+              {
+                "id": "NDB-B1-P1-V4",
+                "name": "Kelpada"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          },
+          {
+            "field": "team",
+            "label": "Camp team",
+            "all": "All camp teams",
+            "value": "CT-NDB-01",
+            "options": [
+              {
+                "id": "CT-NDB-01",
+                "name": "CT-NDB-01"
+              }
+            ],
+            "locked": false,
+            "visible": true
+          }
+        ],
+        "period": "This cycle",
+        "campStatus": "All camp statuses",
+        "campStatuses": [
+          {
+            "id": "Planned",
+            "name": "Planned"
+          },
+          {
+            "id": "Ongoing",
+            "name": "Ongoing"
+          },
+          {
+            "id": "Conducted",
+            "name": "Conducted"
+          },
+          {
+            "id": "Postponed",
+            "name": "Postponed"
+          },
+          {
+            "id": "Not conducted",
+            "name": "Not conducted"
+          }
+        ],
+        "allCampStatuses": "All camp statuses",
+        "range": {
+          "visible": false,
+          "from": "2026-10-01",
+          "to": "2026-11-25"
+        },
+        "breadcrumb": [
+          "Maharashtra",
+          "Nandurbar",
+          "Navapur TU",
+          "PHC Khandbara",
+          "Borpada"
+        ],
+        "loading": false,
+        "error": null
+      }
+    }
+  ],
+  "reach": {
+    "props": {
+      "reach": [
+        {
+          "label": "States",
+          "total": 3,
+          "active": 3,
+          "inactive": 0
+        },
+        {
+          "label": "Districts",
+          "total": 6,
+          "active": 6,
+          "inactive": 0
+        },
+        {
+          "label": "TB units",
+          "total": 12,
+          "active": 12,
+          "inactive": 0
+        },
+        {
+          "label": "PHIs",
+          "total": 24,
+          "active": 24,
+          "inactive": 0
+        },
+        {
+          "label": "Villages",
+          "total": 96,
+          "active": 65,
+          "inactive": 31
+        },
+        {
+          "label": "Camp teams",
+          "total": 12,
+          "active": 12,
+          "inactive": 0
+        }
+      ],
+      "dataAsOf": "3 h ago",
+      "staleTeams": 0
+    },
+    "html": "<div class=\"flex flex-wrap items-center gap-x-6 gap-y-2 rounded-xl border border-line bg-panel px-4 py-2.5 text-[12.5px] shadow-[var(--shadow)]\"><span class=\"font-semibold text-ink\">Programme reach</span><span class=\"flex items-baseline gap-1.5 text-ink-3\">States<b class=\"text-[14px] text-ink tnum\">3</b><span class=\"text-[11px] text-ok tnum\">3 active</span></span><span class=\"flex items-baseline gap-1.5 text-ink-3\">Districts<b class=\"text-[14px] text-ink tnum\">6</b><span class=\"text-[11px] text-ok tnum\">6 active</span></span><span class=\"flex items-baseline gap-1.5 text-ink-3\">TB units<b class=\"text-[14px] text-ink tnum\">12</b><span class=\"text-[11px] text-ok tnum\">12 active</span></span><span class=\"flex items-baseline gap-1.5 text-ink-3\">PHIs<b class=\"text-[14px] text-ink tnum\">24</b><span class=\"text-[11px] text-ok tnum\">24 active</span></span><span class=\"flex items-baseline gap-1.5 text-ink-3 cursor-pointer hover:text-primary\">Villages<b class=\"text-[14px] text-ink tnum\">96</b><span class=\"text-[11px] text-ok tnum\">65 active</span><span class=\"text-[11px] text-ink-3 tnum\">31 inactive</span></span><span class=\"flex items-baseline gap-1.5 text-ink-3\">Camp teams<b class=\"text-[14px] text-ink tnum\">12</b><span class=\"text-[11px] text-ok tnum\">12 active</span></span><span class=\"ml-auto text-[11.5px] text-ink-3\">Data as of 3 h ago</span></div>"
+  }
+}

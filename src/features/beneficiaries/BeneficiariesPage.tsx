@@ -1,10 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { clsx } from "clsx";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadBeneficiaries } from "@/store/slices/beneficiariesSlice";
+import { useProgrammeBeneficiaries } from "./useProgrammeBeneficiaries";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { Input } from "@/components/ui/Input";
 import { formatIndianNumber } from "@/lib/utils/format";
@@ -18,18 +16,8 @@ const TONE: Record<BeneficiaryRow["statusTone"], string> = {
 };
 
 export function BeneficiariesPage() {
-  const dispatch = useAppDispatch();
   const router = useRouter();
-  const { data, status } = useAppSelector((s) => s.beneficiaries);
-  const filters = useAppSelector((s) => s.filters);
-  const session = useAppSelector((s) => s.auth.session);
-  const [activeChip, setActiveChip] = useState("all");
-  const [query, setQuery] = useState("");
-
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadBeneficiaries({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
+  const { data, status, fetching, search, setSearch, view, setView, page, pages, setPage, exportCsv, exporting, exportError } = useProgrammeBeneficiaries();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load beneficiaries.</div>;
@@ -38,29 +26,27 @@ export function BeneficiariesPage() {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading beneficiaries…</div>;
   }
 
-  const term = query.trim().toLowerCase();
-  const rows = term
-    ? data.rows.filter(
-        (r) =>
-          r.beneficiaryId.includes(term) ||
-          r.village.toLowerCase().includes(term) ||
-          r.tu.toLowerCase().includes(term)
-      )
-    : data.rows;
+  const rows = data.rows;
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" aria-busy={fetching || undefined}>
       <Panel>
         <PanelHeader
           title="Beneficiaries referred for TB work-up"
           helper={`${formatIndianNumber(data.total)} people`}
-          action={<button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
+          action={
+            <>
+              {exportError && <span className="ml-3 text-[11px] text-bad">{exportError}</span>}
+              <button onClick={exportCsv ? () => void exportCsv().catch(() => undefined) : undefined} disabled={exporting}
+                className="ml-3 font-medium text-primary hover:underline disabled:opacity-60">Download CSV</button>
+            </>
+          }
         />
 
         <div className="border-b border-line-soft px-4 py-3">
           <Input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by beneficiary ID, village or TB unit"
             className="max-w-md"
           />
@@ -72,16 +58,16 @@ export function BeneficiariesPage() {
             {data.chips.map((chip) => (
               <button
                 key={chip.id}
-                onClick={() => setActiveChip(chip.id)}
+                onClick={() => setView(chip.id)}
                 className={clsx(
                   "rounded-full border px-2.5 py-1 text-[11.5px] transition-colors",
-                  activeChip === chip.id
+                  view === chip.id
                     ? "border-primary bg-primary text-white"
                     : "border-line bg-panel text-ink-2 hover:border-primary/50"
                 )}
               >
                 {chip.label}
-                <span className={clsx("ml-1.5 tnum", activeChip === chip.id ? "text-white/80" : "text-ink-3")}>
+                <span className={clsx("ml-1.5 tnum", view === chip.id ? "text-white/80" : "text-ink-3")}>
                   {formatIndianNumber(chip.count)}
                 </span>
               </button>
@@ -111,7 +97,7 @@ export function BeneficiariesPage() {
                       <div className="font-medium">{row.maskedName}</div>
                       <div className="font-mono text-[11px] text-ink-3">{row.beneficiaryId}</div>
                     </td>
-                    <td className="px-4 py-2 whitespace-nowrap">{row.age} · {row.sex}</td>
+                    <td className="px-4 py-2 whitespace-nowrap">{row.age ?? "—"} · {row.sex ?? "—"}</td>
                     <td className="px-4 py-2">
                       <div>{row.village}</div>
                       <div className="text-[11px] text-ink-3">{row.tu}</div>
@@ -137,7 +123,7 @@ export function BeneficiariesPage() {
                 {rows.length === 0 && (
                   <tr>
                     <td colSpan={8} className="px-4 py-8 text-center text-ink-3">
-                      No beneficiaries match “{query}”.
+                      {search.trim() ? <>No beneficiaries match “{search}”.</> : "No beneficiaries to show."}
                     </td>
                   </tr>
                 )}
@@ -145,6 +131,13 @@ export function BeneficiariesPage() {
             </table>
           </div>
         </PanelBody>
+        {pages !== null && pages > 1 && (
+          <div className="flex items-center justify-end gap-3 border-t border-line-soft px-4 py-2 text-[12px] text-ink-2">
+            <span>Page {page + 1} of {formatIndianNumber(pages)}</span>
+            <button onClick={() => setPage(page - 1)} disabled={page === 0} className="font-medium text-primary hover:underline disabled:opacity-40">Previous</button>
+            <button onClick={() => setPage(page + 1)} disabled={page + 1 >= pages} className="font-medium text-primary hover:underline disabled:opacity-40">Next</button>
+          </div>
+        )}
         <PanelFooter sources={["TBMJA_Beneficiary_Profile"]} />
       </Panel>
 

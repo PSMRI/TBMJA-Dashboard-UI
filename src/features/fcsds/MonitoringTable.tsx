@@ -43,7 +43,7 @@ export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
 
               {section.indicators.map((ind) => (
                 <Fragment key={ind.id}>
-                  <tr className="border-b border-line-soft">
+                  <tr className={clsx(!(ind.splits && open[ind.id]) && "border-b border-line-soft")}>
                     <td className="px-3 py-2 font-mono text-[11px] text-ink-3">{ind.id}</td>
                     <td className="px-3 py-2 text-center font-mono text-[11px] text-ink-3">{ind.guide}</td>
                     <td className="px-3 py-2">
@@ -89,19 +89,30 @@ export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
                   </tr>
 
                   {ind.splits && open[ind.id] &&
-                    ind.splits.map((split) => (
-                      <tr key={split.id} className="border-b border-line-soft bg-base/40">
-                        <td className="px-3 py-1.5 font-mono text-[10.5px] text-ink-3">{split.id}</td>
-                        <td className="px-3 py-1.5" />
-                        <td className="px-3 py-1.5 pl-6 text-ink-2">{split.label}</td>
-                        <td className="px-3 py-1.5" />
-                        <td className="px-3 py-1.5 text-right tnum">{formatIndianNumber(split.actual)}</td>
-                        <td className="px-3 py-1.5" />
-                        <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.sep)}</td>
-                        <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.oct)}</td>
-                        <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.nov)}</td>
-                      </tr>
-                    ))}
+                    ind.splits.map((split, i, all) => {
+                      const last = i === all.length - 1;
+                      return (
+                        <tr key={split.id} className={clsx("bg-base/40", last && "border-b border-line-soft")}>
+                          <td className="px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80">{split.id}</td>
+                          <td className="px-3 py-1.5" />
+                          <td className={clsx(
+                            // Tree connector: a vertical line from the parent (├), ending in └ on the last split.
+                            "relative px-3 py-1.5 pl-9 text-ink-2",
+                            "before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-['']",
+                            last ? "before:h-1/2" : "before:h-full",
+                            "after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-['']",
+                          )}>
+                            {split.label}
+                          </td>
+                          <td className="px-3 py-1.5" />
+                          <td className="px-3 py-1.5 text-right tnum">{formatIndianNumber(split.actual)}</td>
+                          <td className="px-3 py-1.5" />
+                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.sep)}</td>
+                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.oct)}</td>
+                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.nov)}</td>
+                        </tr>
+                      );
+                    })}
                 </Fragment>
               ))}
             </Fragment>
