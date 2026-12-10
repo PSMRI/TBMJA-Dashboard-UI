@@ -7,6 +7,7 @@ import { loadTeams } from "@/store/slices/teamsSlice";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { SyncBars } from "@/components/charts/SyncBars";
 import { formatIndianNumber } from "@/lib/utils/format";
+import { useProgrammeUsers } from "./useProgrammeUsers";
 
 function syncPill(days: number) {
   if (days >= 2) return { cls: "bg-bad-bg text-bad", label: `${days.toFixed(1)} days ago` };
@@ -20,35 +21,36 @@ export function TeamsDataPage() {
   const filters = useAppSelector((s) => s.filters);
   const session = useAppSelector((s) => s.auth.session);
   const [role, setRole] = useState("All roles");
+  const people = useProgrammeUsers(data);
 
   useEffect(() => {
-    if (!session) return;
+    if (!session || people.live) return;
     dispatch(loadTeams({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
+  }, [dispatch, filters, session, people.live]);
 
-  if (status === "failed") {
+  if (!people.live && status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load team data.</div>;
   }
-  if (!data) {
+  if (!people.live && !data) {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading team data…</div>;
   }
 
-  const matching = role === "All roles" ? data.users : data.users.filter((u) => u.role === role);
-  // A page of users, as the real list endpoint will return (brief 12.2, item 19).
+  const matching = role === "All roles" ? people.users : people.users.filter((u) => u.role === role);
+  // Sample mode shows one page of users; live mode shows every page loaded so far.
   const PAGE_SIZE = 25;
-  const users = matching.slice(0, PAGE_SIZE);
+  const users = people.live ? matching : matching.slice(0, PAGE_SIZE);
 
   return (
     <div className="space-y-4">
       <Panel>
         <PanelHeader
           title="Users & roles · Stop TB service"
-          helper={`${data.totalUsers} users · ${data.inactiveUsers} inactive`}
-          action={<button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
+          helper={people.error ? undefined : `${people.total} users${people.inactive === null ? "" : ` · ${people.inactive} inactive`}`}
+          action={people.live ? undefined : <button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
         />
 
         <div className="flex flex-wrap gap-1.5 border-b border-line-soft px-4 py-3">
-          {["All roles", ...data.roles].map((r) => (
+          {(people.roles.length ? ["All roles", ...people.roles] : []).map((r) => (
             <button
               key={r}
               onClick={() => setRole(r)}
@@ -80,7 +82,7 @@ export function TeamsDataPage() {
               </thead>
               <tbody>
                 {users.map((user) => (
-                  <tr key={user.employeeId} className="border-b border-line-soft last:border-0">
+                  <tr key={user.id ?? user.employeeId} className="border-b border-line-soft last:border-0">
                     <td className="px-4 py-1.5 font-medium">{user.name}</td>
                     <td className="px-4 py-1.5 font-mono text-[11px] text-ink-3">{user.employeeId}</td>
                     <td className="px-4 py-1.5 font-mono text-[11px] text-ink-2">{user.username}</td>
@@ -100,7 +102,16 @@ export function TeamsDataPage() {
               </tbody>
             </table>
           </div>
-          {matching.length > users.length && (
+          {people.error && <div className="border-t border-line-soft px-4 py-3 text-sm text-bad">Could not load users. {people.error}</div>}
+          {people.loading && <div className="border-t border-line-soft px-4 py-3 text-sm text-ink-3">Loading users…</div>}
+          {people.live ? people.hasMore && (
+            <div className="border-t border-line-soft px-4 py-2 text-[11.5px] text-ink-3">
+              Showing {people.users.length} of {people.total} users.
+              <button onClick={people.loadMore} disabled={people.loadingMore} className="ml-2 font-medium text-primary hover:underline disabled:opacity-50">
+                {people.loadingMore ? "Loading…" : "Load more"}
+              </button>
+            </div>
+          ) : matching.length > users.length && (
             <div className="border-t border-line-soft px-4 py-2 text-[11.5px] text-ink-3">
               Showing {users.length} of {matching.length} users.
               <button className="ml-2 font-medium text-primary hover:underline">Load more</button>
@@ -110,6 +121,12 @@ export function TeamsDataPage() {
         <PanelFooter sources={["Admin & User info"]} />
       </Panel>
 
+      {people.live || !data ? (
+        <Panel>
+          <PanelHeader title="Block team status: last sync, activity and data checks" />
+          <PanelBody><div className="py-6 text-center text-sm text-ink-3">Not available yet: the API does not report team sync status.</div></PanelBody>
+        </Panel>
+      ) : (
       <Panel>
         <PanelHeader
           title="Block team status: last sync, activity and data checks"
@@ -163,6 +180,7 @@ export function TeamsDataPage() {
         </PanelBody>
         <PanelFooter sources={["TBMJA_Lastsyncdate", "TBMJA_data"]} />
       </Panel>
+      )}
 
       <p className="text-[11px] text-ink-3">
         These are field job roles from the Employee Master, not the dashboard access roles that

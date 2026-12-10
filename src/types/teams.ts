@@ -16,6 +16,8 @@ export interface TeamStatusRow {
 }
 
 export interface UserRow {
+  /** Present on live rows; sample rows are keyed by employee ID. */
+  id?: string;
   name: string;
   employeeId: string;
   username: string;
