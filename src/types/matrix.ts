@@ -4,7 +4,10 @@ export interface MatrixRow {
   label: string;
   /** Which block the row belongs to — used for grouping and the overlap rule. */
   group: "sex" | "age" | "overlap" | "total";
+  /** People who completed TB symptom screening (the API's `sym`). */
   screened: number;
+  /** Share of the group's screening visits that included symptom screening; absent in sample data. */
+  screenedPct?: number | null;
   cxrDone: number;
   truenatDone: number;
   /** DB-21: coverage as a percentage of the eligible group. */
@@ -29,6 +32,8 @@ export interface MatrixData {
     total: number;
     groups: UnscreenedRow[];
     reasons: UnscreenedRow[];
+    /** Why there are no reasons, as the API explains it. */
+    note?: string | null;
   };
   /**
    * DB-20 reconciliation. If a check fails the UI shows a data-quality flag

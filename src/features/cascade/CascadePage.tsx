@@ -8,6 +8,7 @@ import { StatusPill } from "@/components/panels/StatusPill";
 import { GroupCascadeTable } from "./GroupCascadeTable";
 import { MonthlyProgress } from "@/components/charts/MonthlyProgress";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
+import { useChartExplanation } from "@/lib/hooks/useChartExplanation";
 
 /** Coverage colours: green >=90%, amber 70-90%, red <70%. */
 function coverageClass(coverage: number | null) {
@@ -24,6 +25,10 @@ function NotAvailable() {
 
 export function CascadePage() {
   const { data, status, partialError } = useProgrammeCascade();
+  // The API names the source of each panel's numbers; the typed names stay as the demo-mode fallback.
+  const outcomesSource = useChartExplanation("outcomes")?.source;
+  const indicatorsSource = useChartExplanation("indicators")?.source;
+  const breakdownSource = useChartExplanation("breakdown")?.source;
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load cascade data.</div>;
@@ -72,7 +77,7 @@ export function CascadePage() {
             </table>
           </div>
         </PanelBody>
-        <PanelFooter sources={["TBMJA_Cascade_KPI"]} />
+        <PanelFooter sources={[outcomesSource ?? "TBMJA_Cascade_KPI"]} />
       </Panel>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -80,22 +85,24 @@ export function CascadePage() {
           <PanelHeader
             title="Cascade by sex"
             helper="A group whose share shrinks along the cascade is being lost"
+            info={<ChartInfo source="indicators" />}
           />
           <PanelBody>
             {data.bySex.length ? <GroupCascadeTable rows={data.bySex} /> : <NotAvailable />}
           </PanelBody>
-          <PanelFooter sources={["TBMJA_Cascade_Long"]} />
+          <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade_Long"]} />
         </Panel>
 
         <Panel>
           <PanelHeader
             title="Cascade by age group"
             helper="A group whose share shrinks along the cascade is being lost"
+            info={<ChartInfo source="indicators" />}
           />
           <PanelBody>
             {data.byAge.length ? <GroupCascadeTable rows={data.byAge} /> : <NotAvailable />}
           </PanelBody>
-          <PanelFooter sources={["TBMJA_Cascade_Long"]} />
+          <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade_Long"]} />
         </Panel>
       </div>
 
@@ -151,22 +158,28 @@ export function CascadePage() {
             </table>
           </div>
         </PanelBody>
-        <PanelFooter sources={["TBMJA_Cascade"]} />
+        <PanelFooter sources={[breakdownSource ?? "TBMJA_Cascade"]} />
       </Panel>
 
       <Panel>
-        <PanelHeader title="Monthly progress through the cascade" helper="Sep – Nov 2026, all dates" />
+        <PanelHeader
+          title="Monthly progress through the cascade"
+          helper={data.monthlyPeriod ?? "Sep – Nov 2026, all dates"}
+          info={<ChartInfo source="indicators" />}
+        />
         <PanelBody>
           {data.monthlyProgress.length ? (
             <>
               <MonthlyProgress data={data.monthlyProgress} />
-              <p className="text-[11px] text-ink-3">
-                Sputum collected is about 1% of screened, so its bars are small. Exact values show on hover.
-              </p>
+              {data.monthlyProgress.some((row) => row.sputumCollected !== null) && (
+                <p className="text-[11px] text-ink-3">
+                  Sputum collected is about 1% of screened, so its bars are small. Exact values show on hover.
+                </p>
+              )}
             </>
           ) : <NotAvailable />}
         </PanelBody>
-        <PanelFooter sources={["TBMJA_Cascade"]} />
+        <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade"]} />
       </Panel>
     </div>
   );

@@ -31,7 +31,7 @@ export function MonthlyProgress({ data }: { data: MonthlyProgressRow[] }) {
             contentStyle={{ fontSize: 12, borderRadius: 8, border: "1px solid var(--line)" }}
           />
           <Legend wrapperStyle={{ fontSize: 11 }} iconType="circle" />
-          {SERIES.map((s) => (
+          {SERIES.filter((s) => data.some((row) => row[s.key] != null)).map((s) => (
             <Bar key={s.key} dataKey={s.key} name={s.name} fill={s.color} radius={[3, 3, 0, 0]} isAnimationActive={false} />
           ))}
         </BarChart>

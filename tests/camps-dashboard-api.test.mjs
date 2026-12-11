@@ -207,17 +207,19 @@ test("cascade benchmarks come from outcomes and unscreened; missing counts stay 
   const outcomes = parseOutcomes({ ...fixture.outcomes, sputumCollected: 40, symptomatic: 500, abnormalCxr: 30 });
   const rows = cascadeModel(outcomes, { unscreened: parseUnscreened(fixture.unscreened) }).benchmarkTable;
   const row = (name) => rows.find((r) => r.indicator === name);
-  assert.equal(rows.length, 11);
+  assert.equal(rows.length, 12);
   assert.equal(row("Screening coverage").result, `${(7970 / 10184 * 100).toFixed(1)}%`);
   assert.equal(row("Screening coverage").numerator, "7,970");
   assert.equal(row("NAAT completion").result, "82.5%");
-  assert.equal(row("Symptomatic % of screened").numerator, "500");
+  assert.equal(row("Presumptive % of screened").numerator, "7,931");
+  assert.equal(row("Treatment initiation").denominator, "22");
+  assert.deepEqual([row("RR/MDR-TB treatment initiation").numerator, row("RR/MDR-TB treatment initiation").denominator], ["0", "8"]);
   assert.equal(row("Number needed to screen").result, "362");
   assert.equal(row("Diagnosed, not yet on treatment").result, "20");
   assert.equal(row("Diagnosed, not yet on treatment").status, "red");
   // Without the optional counts, those rows show "—" and no status instead of a made-up 0.
   const bare = cascadeModel(parseOutcomes(fixture.outcomes)).benchmarkTable;
-  for (const name of ["Symptomatic % of screened", "Abnormal CXR %", "NAAT completion", "Screening coverage"]) {
+  for (const name of ["Abnormal CXR %", "NAAT completion", "Screening coverage"]) {
     const missing = bare.find((r) => r.indicator === name);
     assert.equal(missing.result, "—", name);
     assert.equal(missing.status, null, name);
@@ -260,8 +262,9 @@ test("indicators join by stable code without invented quarterly targets, monthly
   assert.equal(rows.find((row) => row.id === "1.0").target, null);
   assert.equal(rows.find((row) => row.id === "1.0").splits, undefined);
   assert.equal(report.monthlyVolumes.length, 0);
-  const outsideQuarter = indicatorsModel(parseIndicators(fixture.indicators));
-  assert.equal(outsideQuarter.sections[0].indicators[0].actual, null);
+  // The report asks the API for the quarter itself, so an actual is never hidden because of the period buttons.
+  assert.deepEqual([report.quarterName, report.monthLabels], ["Q4", ["Oct", "Nov", "Dec"]]);
+  assert.equal(indicatorsModel(parseIndicators(fixture.indicators)).sections[0].indicators[0].actual, 7970);
 });
 
 test("empty results remain real empties and malformed counts/IDs are rejected", () => {
@@ -352,4 +355,112 @@ test("secondary API failure keeps outcome cards live and leaves that chart unava
     assert.deepEqual(result.data.weekly, []);
     assert.match(result.partialError, /500/);
   });
+});
+
+test("village rows use screened, enumerated and mopUpRequired when the camps list sends them", () => {
+  const camp = { ...fixture.camps.camps[0] };
+  const rowOf = (extra) => campsModel(parseCamps({ ...fixture.camps, camps: [{ ...camp, ...extra }] }), INITIAL_FILTERS).rows[0];
+  const sent = rowOf({ screened: 800, enumerated: 1000, mopUpRequired: true });
+  assert.deepEqual([sent.screened, sent.coverage, sent.mopUpRequired], [800, 80, true]);
+  const derived = rowOf({ status: "CONDUCTED", screened: 900, enumerated: 1000 });
+  assert.deepEqual([derived.coverage, derived.mopUpRequired], [90, false]);
+  const none = rowOf({});
+  assert.deepEqual([none.screened, none.coverage, none.mopUpRequired], [null, null, null]);
+});
+
+test("matrix shows symptom screening (sym) with its percentage, and the unscreened note reaches the panel", () => {
+  const row = (k, grp, scr, sym) => ({ k, l: k, grp, scr, sym, symPct: 95.1, cxr: 0, tn: 0, cxrEligible: sym, tnEligible: 0, cxrPct: null, tnPct: null });
+  const matrix = parseMatrix({ matrix: [row("F", "By sex", 4209, 3897), row("ALL", "Total", 10601, 10081)] });
+  assert.deepEqual([matrix.rows[0].screened, matrix.rows[0].screenedPct, matrix.total.screened], [3897, 95.1, 10081]);
+  const unscreened = parseUnscreened({ enumerated: 1019424, reached: 10081, total: 1009343, male: 0, female: 0, trans: 0, unknown: 0, noId: 0, pregnant: 0, children15: 0, reasons: [], note: "Not recorded in AMRIT" });
+  const model = matrixModel(matrix, unscreened, "All states");
+  assert.equal(model.unscreened.note, "Not recorded in AMRIT");
+  assert.ok(!model.checks.some((c) => c.label === "Matrix matches screened population"));
+});
+
+test("cascade sex, age and monthly panels come from the indicator breakdowns; district columns read cxrDone and naatTested", () => {
+  const part = (code, values) => values.map((value, i) => ({ code: `${code}.${i + 1}`, name: "x", group: i < 2 ? "sex" : "age", value, monthly: { "2026-11": value } }));
+  const indicator = (code, value, parts, monthly) => ({ code, name: code, available: true, value, monthly, breakdown: part(code, parts) });
+  const indicators = parseIndicators({
+    people: 10601, period: { from: "2026-11-12", to: "2026-12-11" },
+    indicators: [
+      indicator("1.0", 10081, [6132, 3897, 1506, 8575], { "2026-11": 10081, "2026-12": 0, unknown: 5 }),
+      indicator("1.1", 6392, [3899, 2441, 780, 5612], { "2026-11": 6392, "2026-12": 0 }),
+      indicator("1.2", 6602, [3743, 2807, 1195, 5407]),
+      indicator("3.0", 416, [260, 156, 104, 312]),
+    ],
+  });
+  const unscreened = parseUnscreened({ enumerated: 1019424, reached: 10081, total: 1009343, male: 551549, female: 456240, trans: 879, unknown: 675, noId: 0, pregnant: 0, children15: 0, reasons: [], note: null });
+  const model = cascadeModel(parseOutcomes(fixture.outcomes), { unscreened, indicators });
+  const [male, female] = model.bySex;
+  assert.deepEqual([male.group, male.enumerated, male.screened, male.presumptive, male.startedTreatment], ["Male", 557681, 6132, 3743, 260]);
+  assert.equal(male.enumerated + female.enumerated + 931 + 675, 1019424);
+  assert.deepEqual(model.byAge.map((row) => [row.group, row.screened, row.enumerated, row.coverage]), [["0–15 years", 1506, null, null], ["16 years and above", 8575, null, null]]);
+  assert.ok(model.byAge[0].stageShares.every((stage) => stage.stage !== "Enumerated"));
+  assert.deepEqual(model.monthlyProgress.map((row) => [row.month, row.screened, row.cxrDone, row.enumerated, row.sputumCollected]), [["Nov 2026", 10081, 6392, null, null], ["Dec 2026", 0, 0, null, null]]);
+  assert.equal(model.monthlyPeriod, "12 Nov – 11 Dec 2026");
+  assert.deepEqual(cascadeModel(parseOutcomes(fixture.outcomes)).bySex, []);
+  const rows = parseBreakdown({ rows: [{ id: "1", name: "Koraput", screened: 1, enumerated: 2, presumptive: 1, detected: 1, treated: 0, coverage: 50, yieldPerLakh: null, cxrDone: 513, naatTested: 389 }] }).rows;
+  assert.deepEqual([rows[0].cxr, rows[0].truenat], [513, 389]);
+});
+
+test("FCSDS report shows split rows, quarter months and monthly charts from the indicators response", () => {
+  const part = (code, values, monthly) => values.map((value, i) => ({ code: `${code}.${i + 1}`, name: "x", group: i < 2 ? "sex" : "age", value, monthly }));
+  const months = (nov, dec) => ({ "2026-10": 0, "2026-11": nov, "2026-12": dec, unknown: 9 });
+  const indicator = (code, value, parts, extra = {}) => ({ code, name: code, available: true, value, monthly: months(value, 0), breakdown: part(code, parts, months(value, 0)), ...extra });
+  const data = parseIndicators({
+    people: 100, period: { from: "2026-10-01", to: "2026-12-11" }, quarter: { from: "2026-10-01", to: "2026-12-31", daysElapsed: 72, daysInQuarter: 92 },
+    indicators: [
+      indicator("1.0", 10081, [6132, 3897, 1506, 8575]), indicator("1.1", 6392, [3899, 2441, 780, 5612]),
+      indicator("1.2", 6602, [3743, 2807, 1195, 5407]), indicator("2.0", 4055, [2547, 1508, 519, 3536]),
+      indicator("3.3", 416, [260, 156, 104, 312], { partial: true, note: "3.1 and 3.2 have no logic yet, so this is 3.0 only" }),
+      indicator("4.1", 1872, [1248, 624, 364, 1508]),
+      { code: "3.1", name: "x", available: false, value: null, note: "No logic defined in the sheet", monthly: null, breakdown: null },
+    ],
+  });
+  const report = indicatorsModel(data);
+  assert.deepEqual([report.quarterLabel, report.monthLabels, report.daysElapsed, report.daysInQuarter], ["Q4 2026 (Oct – Dec)", ["Oct", "Nov", "Dec*"], 72, 92]);
+  assert.match(report.footnote, /^\* Dec to date \(11 Dec\)/);
+  const rows = report.sections.flatMap((section) => section.indicators);
+  const screened = rows.find((row) => row.id === "1.0");
+  assert.deepEqual([screened.actual, screened.months], [10081, [0, 10081, 0]]);
+  assert.deepEqual(screened.splits.map((split) => [split.label, split.actual]), [["Male", 6132], ["Female", 3897], ["≤15 years", 1506], [">15 years", 8575]]);
+  assert.equal(rows.find((row) => row.id === "3.3").note, "3.1 and 3.2 have no logic yet, so this is 3.0 only");
+  assert.equal(rows.find((row) => row.id === "3.1").unavailableReason, "No logic defined in the sheet");
+  assert.deepEqual(report.monthlyVolumes.map((point) => [point.month, point.screened, point.cxr, point.presumptive]), [["Oct", 0, 0, 0], ["Nov", 10081, 6392, 6602], ["Dec (to date)", 0, 0, 0]]);
+  assert.deepEqual(report.monthlyCases[1], { month: "Nov", detected: 4055, treated: 416, drTb: 1872 });
+});
+
+test("FCSDS headings say which dates the actuals cover when the period is shorter than the quarter", () => {
+  const indicators = (period) => parseIndicators({
+    people: 1, period, quarter: { from: "2026-10-01", to: "2026-12-31", daysElapsed: 72, daysInQuarter: 92 },
+    indicators: [{ code: "1.0", name: "x", available: true, value: 10081, monthly: { "2026-11": 10081, "2026-12": 0 }, breakdown: [] }],
+  });
+  const range = indicatorsModel(indicators({ from: "2026-11-12", to: "2026-12-11" }));
+  assert.equal(range.actualLabel, "Actual (12 Nov – 11 Dec)");
+  assert.match(range.footnote, /Actuals cover 12 Nov – 11 Dec, not the whole quarter/);
+  assert.doesNotMatch(range.footnote, /quarter actual is the sum/);
+  // Periods that are not the quarter so far get a range heading: before it, ending early, or across years.
+  assert.equal(indicatorsModel(indicators({ from: "2026-09-01", to: "2026-12-11" })).actualLabel, "Actual (1 Sep – 11 Dec)");
+  assert.equal(indicatorsModel(indicators({ from: "2026-10-01", to: "2026-10-31" })).actualLabel, "Actual (1 Oct – 31 Oct)");
+  assert.equal(indicatorsModel(indicators({ from: "2026-12-01", to: "2027-01-11" })).actualLabel, "Actual (1 Dec 2026 – 11 Jan 2027)");
+  // A period that starts with the quarter keeps the "Q4 actual" heading and the original footnote.
+  const whole = indicatorsModel(indicators({ from: "2026-10-01", to: "2026-12-11" }));
+  assert.equal(whole.actualLabel, undefined);
+  assert.match(whole.footnote, /The quarter actual is the sum of its months/);
+});
+
+test("FCSDS requests follow the period buttons like every other page", async () => {
+  const respond = async () => Response.json(fixture.indicators);
+  await withRequests(respond, async (_request, store) => {
+    assert.deepEqual(hookResult(useProgrammeIndicators, store).context.params, {});
+  });
+  await withRequests(respond, async (_request, store) => {
+    const { params } = hookResult(useProgrammeIndicators, store).context;
+    assert.deepEqual(Object.keys(params).sort(), ["from", "to"]);
+    assert.ok(params.from <= params.to);
+  }, { ...INITIAL_FILTERS, period: "Last 7 days" });
+  await withRequests(respond, async (_request, store) => {
+    assert.deepEqual(hookResult(useProgrammeIndicators, store).context.params, { from: "2026-10-01", to: "2026-11-30" });
+  }, { ...INITIAL_FILTERS, period: "Custom", from: "2026-10-01", to: "2026-11-30" });
 });

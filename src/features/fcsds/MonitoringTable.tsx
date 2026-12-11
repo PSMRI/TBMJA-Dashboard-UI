@@ -13,7 +13,7 @@ function paceClass(pace: number) {
 
 const num = (v: number | null) => (v === null ? "—" : formatIndianNumber(v));
 
-export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
+export function MonitoringTable({ sections, monthLabels, quarterName, actualLabel }: { sections: FcsdsSection[]; monthLabels: string[]; quarterName: string; actualLabel?: string }) {
   const [open, setOpen] = useState<Record<string, boolean>>({ "1.0": true });
 
   return (
@@ -24,19 +24,17 @@ export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
             <th className="px-3 py-2 font-medium">id no</th>
             <th className="px-3 py-2 font-medium">guide</th>
             <th className="px-3 py-2 font-medium">Performance indicator</th>
-            <th className="px-3 py-2 text-right font-medium">Q4 target</th>
-            <th className="px-3 py-2 text-right font-medium">Q4 actual</th>
+            <th className="px-3 py-2 text-right font-medium">{quarterName} target</th>
+            <th className="px-3 py-2 text-right font-medium">{actualLabel ?? `${quarterName} actual`}</th>
             <th className="px-3 py-2 font-medium">Progress vs pace</th>
-            <th className="px-3 py-2 text-right font-medium">Sep</th>
-            <th className="px-3 py-2 text-right font-medium">Oct</th>
-            <th className="px-3 py-2 text-right font-medium">Nov*</th>
+            {monthLabels.map((month) => <th key={month} className="px-3 py-2 text-right font-medium">{month}</th>)}
           </tr>
         </thead>
         <tbody>
           {sections.map((section) => (
             <Fragment key={section.title}>
               <tr className="bg-base">
-                <td colSpan={9} className="px-3 py-1.5 text-[11px] font-semibold text-ink-2">
+                <td colSpan={6 + monthLabels.length} className="px-3 py-1.5 text-[11px] font-semibold text-ink-2">
                   {section.title}
                 </td>
               </tr>
@@ -64,6 +62,7 @@ export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
                       {ind.splits && (
                         <button
                           onClick={() => setOpen((o) => ({ ...o, [ind.id]: !o[ind.id] }))}
+                          aria-expanded={Boolean(open[ind.id])}
                           className="mt-0.5 text-[11px] font-medium text-primary hover:underline"
                         >
                           {open[ind.id] ? "▾ hide split" : "▸ M/F · age"}
@@ -83,33 +82,36 @@ export function MonitoringTable({ sections }: { sections: FcsdsSection[] }) {
                         </span>
                       )}
                     </td>
-                    <td className="px-3 py-2 text-right tnum text-ink-2">{num(ind.sep)}</td>
-                    <td className="px-3 py-2 text-right tnum text-ink-2">{num(ind.oct)}</td>
-                    <td className="px-3 py-2 text-right tnum text-ink-2">{num(ind.nov)}</td>
+                    {monthLabels.map((month, i) => <td key={month} className="px-3 py-2 text-right tnum text-ink-2">{num(ind.months[i] ?? null)}</td>)}
                   </tr>
 
                   {ind.splits && open[ind.id] &&
                     ind.splits.map((split, i, all) => {
                       const last = i === all.length - 1;
                       return (
-                        <tr key={split.id} className={clsx("bg-base/40", last && "border-b border-line-soft")}>
-                          <td className="px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80">{split.id}</td>
-                          <td className="px-3 py-1.5" />
+                        <tr key={split.id} className={clsx("border-t border-line-soft bg-base/40", last && "border-b")}>
+                          <td className="px-3 py-2" />
+                          <td className="px-3 py-2" />
                           <td className={clsx(
-                            // Tree connector: a vertical line from the parent (├), ending in └ on the last split.
-                            "relative px-3 py-1.5 pl-9 text-ink-2",
-                            "before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-['']",
-                            last ? "before:h-1/2" : "before:h-full",
-                            "after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-['']",
+                            // Tree connector: a vertical line from the parent, curving into an arrow at each split.
+                            // Every measurement derives from the two variables, so the line and arrow stay aligned.
+                            "relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem]",
+                            "pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)]",
+                            "before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-['']",
+                            last ? "before:h-1/2 after:rounded-bl-md after:border-l" : "before:h-full",
+                            "after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-['']",
                           )}>
-                            {split.label}
+                            <span aria-hidden className="absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3">▶</span>
+                            <span className="sr-only">Split of {ind.id}: </span>
+                            <span className="flex items-center gap-2.5">
+                              <span className="rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3">{split.id}</span>
+                              {split.label}
+                            </span>
                           </td>
-                          <td className="px-3 py-1.5" />
-                          <td className="px-3 py-1.5 text-right tnum">{formatIndianNumber(split.actual)}</td>
-                          <td className="px-3 py-1.5" />
-                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.sep)}</td>
-                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.oct)}</td>
-                          <td className="px-3 py-1.5 text-right tnum text-ink-3">{formatIndianNumber(split.nov)}</td>
+                          <td className="px-3 py-2" />
+                          <td className="px-3 py-2 text-right font-semibold tnum">{formatIndianNumber(split.actual)}</td>
+                          <td className="px-3 py-2" />
+                          {monthLabels.map((month, i) => <td key={month} className="px-3 py-2 text-right tnum text-ink-2">{formatIndianNumber(split.months[i] ?? null)}</td>)}
                         </tr>
                       );
                     })}

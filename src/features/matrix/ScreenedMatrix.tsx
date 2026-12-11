@@ -8,49 +8,43 @@ import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 import type { MatrixData, MatrixRow } from "@/types/matrix";
 
 const COLUMNS = [
-  { key: "screened", label: "TB symptom screening done", pctKey: null },
+  { key: "screened", label: "TB symptom screening done", pctKey: "screenedPct" },
   { key: "cxrDone", label: "Chest X-ray done", pctKey: "cxrPct" },
   { key: "truenatDone", label: "Truenat test done", pctKey: "truenatPct" },
 ] as const;
 
-/** DB-19 to DB-22: the screened-population matrix. */
-export function ScreenedMatrix({ data }: { data: MatrixData }) {
-  const router = useRouter();
-  const failed = data.checks.filter((c) => !c.passed);
+function Cell({ row, col, onOpen }: { row: MatrixRow; col: (typeof COLUMNS)[number]; onOpen: (row: MatrixRow, column: string) => void }) {
+  const value = row[col.key];
+  const pctValue = col.pctKey ? row[col.pctKey] : null;
+  return (
+    <td className="px-4 py-2 text-right">
+      <button
+        onClick={() => onOpen(row, col.key)}
+        className="group inline-flex flex-col items-end rounded px-1 hover:bg-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+        title={`Open the beneficiary list for ${row.label}`}
+      >
+        <span className="font-medium tnum text-ink group-hover:text-primary">
+          {formatIndianNumber(value)}
+        </span>
+        {/* DB-21: coverage as a count AND as a percentage of the group. */}
+        {pctValue != null && (
+          <span className="text-[11px] text-ink-3 tnum">{formatPercent(pctValue)}</span>
+        )}
+      </button>
+    </td>
+  );
+}
 
-  // DB-22: every cell opens the beneficiary list for that group.
-  const openCell = (row: MatrixRow, column: string) =>
-    router.push(`/beneficiaries?group=${encodeURIComponent(row.label)}&outcome=${column}`);
-
-  const Cell = ({ row, col }: { row: MatrixRow; col: (typeof COLUMNS)[number] }) => {
-    const value = row[col.key];
-    const pctValue = col.pctKey ? row[col.pctKey] : null;
-    return (
-      <td className="px-4 py-2 text-right">
-        <button
-          onClick={() => openCell(row, col.key)}
-          className="group inline-flex flex-col items-end rounded px-1 hover:bg-base focus:outline-none focus-visible:ring-2 focus-visible:ring-primary"
-          title={`Open the beneficiary list for ${row.label}`}
-        >
-          <span className="font-medium tnum text-ink group-hover:text-primary">
-            {formatIndianNumber(value)}
-          </span>
-          {/* DB-21: coverage as a count AND as a percentage of the group. */}
-          {pctValue !== null && (
-            <span className="text-[11px] text-ink-3 tnum">{formatPercent(pctValue)}</span>
-          )}
-        </button>
-      </td>
-    );
-  };
-
-  const Section = ({ title }: { title: string }) => (
+function Section({ title }: { title: string }) {
+  return (
     <tr className="bg-base">
       <td colSpan={4} className="px-4 py-1.5 text-[11px] font-semibold text-ink-2">{title}</td>
     </tr>
   );
+}
 
-  const Row = ({ row }: { row: MatrixRow }) => (
+function Row({ row, onOpen }: { row: MatrixRow; onOpen: (row: MatrixRow, column: string) => void }) {
+  return (
     <tr
       className={clsx(
         "border-b border-line-soft",
@@ -66,9 +60,19 @@ export function ScreenedMatrix({ data }: { data: MatrixData }) {
           </span>
         )}
       </td>
-      {COLUMNS.map((col) => <Cell key={col.key} row={row} col={col} />)}
+      {COLUMNS.map((col) => <Cell key={col.key} row={row} col={col} onOpen={onOpen} />)}
     </tr>
   );
+}
+
+/** DB-19 to DB-22: the screened-population matrix. */
+export function ScreenedMatrix({ data }: { data: MatrixData }) {
+  const router = useRouter();
+  const failed = data.checks.filter((c) => !c.passed);
+
+  // DB-22: every cell opens the beneficiary list for that group.
+  const openCell = (row: MatrixRow, column: string) =>
+    router.push(`/beneficiaries?group=${encodeURIComponent(row.label)}&outcome=${column}`);
 
   const sexRows = data.rows.filter((r) => r.group === "sex");
   const overlapRows = data.rows.filter((r) => r.group === "overlap");
@@ -103,11 +107,11 @@ export function ScreenedMatrix({ data }: { data: MatrixData }) {
             </thead>
             <tbody>
               <Section title="By sex" />
-              {sexRows.map((r) => <Row key={r.label} row={r} />)}
-              {overlapRows.map((r) => <Row key={r.label} row={r} />)}
+              {sexRows.map((r) => <Row key={r.label} row={r} onOpen={openCell} />)}
+              {overlapRows.map((r) => <Row key={r.label} row={r} onOpen={openCell} />)}
               <Section title="By age band" />
-              {ageRows.map((r) => <Row key={r.label} row={r} />)}
-              <Row row={data.total} />
+              {ageRows.map((r) => <Row key={r.label} row={r} onOpen={openCell} />)}
+              <Row row={data.total} onOpen={openCell} />
             </tbody>
           </table>
         </div>

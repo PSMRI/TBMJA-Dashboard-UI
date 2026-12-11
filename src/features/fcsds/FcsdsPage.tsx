@@ -4,12 +4,16 @@ import { useProgrammeIndicators } from "./useProgrammeIndicators";
 import { formatIndianNumber } from "@/lib/utils/format";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { ChartInfo } from "@/components/ui/ChartInfo";
+import { useChartExplanation } from "@/lib/hooks/useChartExplanation";
 import { QuarterAchievementChart } from "@/components/charts/QuarterAchievement";
 import { DualAxisLines } from "@/components/charts/DualAxisLines";
 import { MonitoringTable } from "./MonitoringTable";
 
 export function FcsdsPage() {
-  const { data, status } = useProgrammeIndicators();
+  const { data, status, context } = useProgrammeIndicators();
+  // Live data names its own source; the typed names stay as the demo-mode fallback.
+  const apiSource = useChartExplanation("indicators", undefined, context)?.source;
+  const sources = (typed: string[]) => (apiSource ? [apiSource] : typed);
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load the FC-SDS report.</div>;
@@ -22,8 +26,8 @@ export function FcsdsPage() {
     <div className="space-y-4">
       <Panel>
         <PanelHeader
-          title="FCSDS monitoring tool · Q4 2026 (Oct – Dec)"
-          info={<ChartInfo source="indicators" />}
+          title={`FCSDS monitoring tool · ${data.quarterLabel}`}
+          info={<ChartInfo source="indicators" context={context} />}
           helper={`Day ${formatIndianNumber(data.daysElapsed)} of ${data.daysInQuarter}`}
           action={
             <button className="ml-3 font-medium text-primary hover:underline">
@@ -32,19 +36,21 @@ export function FcsdsPage() {
           }
         />
         <PanelBody className="p-0">
-          <MonitoringTable sections={data.sections} />
+          <MonitoringTable sections={data.sections} monthLabels={data.monthLabels} quarterName={data.quarterName} actualLabel={data.actualLabel} />
         </PanelBody>
-        <PanelFooter sources={["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"]} />
+        <PanelFooter sources={sources(["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"])} />
       </Panel>
 
       <p className="text-[11px] text-ink-3">
-        * November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ {data.daysInQuarter}).
-        Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only.
-        Indicators the programme cannot report yet show the reason instead of a zero.
+        {data.footnote ?? (<>
+          * November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ {data.daysInQuarter}).
+          Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only.
+          Indicators the programme cannot report yet show the reason instead of a zero.
+        </>)}
       </p>
       <Panel>
         <PanelHeader
-          title="Q4 achievement against FCSDS targets"
+          title={`${data.quarterName} achievement against FCSDS targets`}
           helper={`${formatIndianNumber(data.indicatorsOnPace)} of ${formatIndianNumber(data.indicatorsWithTarget)} indicators on pace · day ${formatIndianNumber(data.daysElapsed)} of ${data.daysInQuarter}`}
         />
         <PanelBody>
@@ -57,7 +63,7 @@ export function FcsdsPage() {
             today. Green ≥95% of pace · amber 80–95% · red below 80%.
           </p>
         </PanelBody>
-        <PanelFooter sources={["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"]} />
+        <PanelFooter sources={sources(["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"])} />
       </Panel>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -74,7 +80,7 @@ export function FcsdsPage() {
               ]}
             />
           </PanelBody>
-          <PanelFooter sources={["TBMJA_Datasetv1"]} />
+          <PanelFooter sources={sources(["TBMJA_Datasetv1"])} />
         </Panel>
 
         <Panel>
@@ -90,7 +96,7 @@ export function FcsdsPage() {
               ]}
             />
           </PanelBody>
-          <PanelFooter sources={["TBMJA_Datasetv1"]} />
+          <PanelFooter sources={sources(["TBMJA_Datasetv1"])} />
         </Panel>
       </div>
 

@@ -3857,50 +3857,62 @@
                   "target": 181842,
                   "actual": 95328,
                   "pacePct": 86.12437484975182,
-                  "sep": 43220,
-                  "oct": 53940,
-                  "nov": 41388,
                   "splits": [
                     {
                       "id": "1.0.1",
                       "label": "Male",
                       "actual": 47694,
-                      "sep": 21624,
-                      "oct": 26987,
-                      "nov": 20707
+                      "months": [
+                        21624,
+                        26987,
+                        20707
+                      ]
                     },
                     {
                       "id": "1.0.2",
                       "label": "Female",
                       "actual": 47634,
-                      "sep": 21596,
-                      "oct": 26953,
-                      "nov": 20681
+                      "months": [
+                        21596,
+                        26953,
+                        20681
+                      ]
                     },
                     {
                       "id": "1.0.3",
                       "label": "≤15 years",
                       "actual": 30104,
-                      "sep": 13649,
-                      "oct": 17034,
-                      "nov": 13070
+                      "months": [
+                        13649,
+                        17034,
+                        13070
+                      ]
                     },
                     {
                       "id": "1.0.4",
                       "label": ">15 years",
                       "actual": 65224,
-                      "sep": 29571,
-                      "oct": 36906,
-                      "nov": 28318
+                      "months": [
+                        29571,
+                        36906,
+                        28318
+                      ]
                     },
                     {
                       "id": "1.0.5",
                       "label": "At community level",
                       "actual": 95328,
-                      "sep": 43220,
-                      "oct": 53940,
-                      "nov": 41388
+                      "months": [
+                        43220,
+                        53940,
+                        41388
+                      ]
                     }
+                  ],
+                  "months": [
+                    43220,
+                    53940,
+                    41388
                   ]
                 },
                 {
@@ -3912,42 +3924,52 @@
                   "target": 176387,
                   "actual": 84451,
                   "pacePct": 78.65711677812342,
-                  "sep": 38289,
-                  "oct": 47786,
-                  "nov": 36665,
                   "splits": [
                     {
                       "id": "1.1.1",
                       "label": "Male",
                       "actual": 42252,
-                      "sep": 19156,
-                      "oct": 23908,
-                      "nov": 18344
+                      "months": [
+                        19156,
+                        23908,
+                        18344
+                      ]
                     },
                     {
                       "id": "1.1.2",
                       "label": "Female",
                       "actual": 42199,
-                      "sep": 19132,
-                      "oct": 23878,
-                      "nov": 18321
+                      "months": [
+                        19132,
+                        23878,
+                        18321
+                      ]
                     },
                     {
                       "id": "1.1.3",
                       "label": "≤15 years",
                       "actual": 26669,
-                      "sep": 12091,
-                      "oct": 15090,
-                      "nov": 11579
+                      "months": [
+                        12091,
+                        15090,
+                        11579
+                      ]
                     },
                     {
                       "id": "1.1.4",
                       "label": ">15 years",
                       "actual": 57782,
-                      "sep": 26197,
-                      "oct": 32695,
-                      "nov": 25087
+                      "months": [
+                        26197,
+                        32695,
+                        25087
+                      ]
                     }
+                  ],
+                  "months": [
+                    38289,
+                    47786,
+                    36665
                   ]
                 },
                 {
@@ -3959,42 +3981,52 @@
                   "target": 18184,
                   "actual": 8961,
                   "pacePct": 80.9593205958142,
-                  "sep": 4063,
-                  "oct": 5070,
-                  "nov": 3891,
                   "splits": [
                     {
                       "id": "1.2.1",
                       "label": "Male",
                       "actual": 4483,
-                      "sep": 2033,
-                      "oct": 2537,
-                      "nov": 1946
+                      "months": [
+                        2033,
+                        2537,
+                        1946
+                      ]
                     },
                     {
                       "id": "1.2.2",
                       "label": "Female",
                       "actual": 4478,
-                      "sep": 2030,
-                      "oct": 2534,
-                      "nov": 1944
+                      "months": [
+                        2030,
+                        2534,
+                        1944
+                      ]
                     },
                     {
                       "id": "1.2.3",
                       "label": "≤15 years",
                       "actual": 2830,
-                      "sep": 1283,
-                      "oct": 1601,
-                      "nov": 1229
+                      "months": [
+                        1283,
+                        1601,
+                        1229
+                      ]
                     },
                     {
                       "id": "1.2.4",
                       "label": ">15 years",
                       "actual": 6131,
-                      "sep": 2780,
-                      "oct": 3469,
-                      "nov": 2662
+                      "months": [
+                        2780,
+                        3469,
+                        2662
+                      ]
                     }
+                  ],
+                  "months": [
+                    4063,
+                    5070,
+                    3891
                   ]
                 },
                 {
@@ -4006,9 +4038,11 @@
                   "target": 9092,
                   "actual": 4211,
                   "pacePct": 76.08965495569102,
-                  "sep": 1909,
-                  "oct": 2383,
-                  "nov": 1828
+                  "months": [
+                    1909,
+                    2383,
+                    1828
+                  ]
                 },
                 {
                   "id": "1.4",
@@ -4019,9 +4053,11 @@
                   "target": 17275,
                   "actual": 8839,
                   "pacePct": 84.05912755840397,
-                  "sep": 4007,
-                  "oct": 5001,
-                  "nov": 3838
+                  "months": [
+                    4007,
+                    5001,
+                    3838
+                  ]
                 },
                 {
                   "id": "1.5",
@@ -4034,9 +4070,11 @@
                   "target": null,
                   "actual": 8839,
                   "pacePct": null,
-                  "sep": 4007,
-                  "oct": 5001,
-                  "nov": 3838
+                  "months": [
+                    4007,
+                    5001,
+                    3838
+                  ]
                 }
               ]
             },
@@ -4053,42 +4091,52 @@
                   "target": 727,
                   "actual": 505,
                   "pacePct": 114.11868736490469,
-                  "sep": 229,
-                  "oct": 286,
-                  "nov": 219,
                   "splits": [
                     {
                       "id": "2.0.1",
                       "label": "Male",
                       "actual": 253,
-                      "sep": 115,
-                      "oct": 143,
-                      "nov": 110
+                      "months": [
+                        115,
+                        143,
+                        110
+                      ]
                     },
                     {
                       "id": "2.0.2",
                       "label": "Female",
                       "actual": 252,
-                      "sep": 114,
-                      "oct": 143,
-                      "nov": 109
+                      "months": [
+                        114,
+                        143,
+                        109
+                      ]
                     },
                     {
                       "id": "2.0.3",
                       "label": "≤15 years",
                       "actual": 159,
-                      "sep": 72,
-                      "oct": 90,
-                      "nov": 69
+                      "months": [
+                        72,
+                        90,
+                        69
+                      ]
                     },
                     {
                       "id": "2.0.4",
                       "label": ">15 years",
                       "actual": 346,
-                      "sep": 157,
-                      "oct": 196,
-                      "nov": 150
+                      "months": [
+                        157,
+                        196,
+                        150
+                      ]
                     }
+                  ],
+                  "months": [
+                    229,
+                    286,
+                    219
                   ]
                 },
                 {
@@ -4100,9 +4148,11 @@
                   "target": 364,
                   "actual": 213,
                   "pacePct": 96.1342229199372,
-                  "sep": 97,
-                  "oct": 121,
-                  "nov": 92
+                  "months": [
+                    97,
+                    121,
+                    92
+                  ]
                 },
                 {
                   "id": "2.2",
@@ -4113,9 +4163,11 @@
                   "target": 509,
                   "actual": 389,
                   "pacePct": 125.55430816727477,
-                  "sep": 176,
-                  "oct": 220,
-                  "nov": 169
+                  "months": [
+                    176,
+                    220,
+                    169
+                  ]
                 }
               ]
             },
@@ -4131,42 +4183,52 @@
                   "target": null,
                   "actual": 342,
                   "pacePct": null,
-                  "sep": 155,
-                  "oct": 194,
-                  "nov": 148,
                   "splits": [
                     {
                       "id": "3.0.1",
                       "label": "Male",
                       "actual": 171,
-                      "sep": 78,
-                      "oct": 97,
-                      "nov": 74
+                      "months": [
+                        78,
+                        97,
+                        74
+                      ]
                     },
                     {
                       "id": "3.0.2",
                       "label": "Female",
                       "actual": 171,
-                      "sep": 78,
-                      "oct": 97,
-                      "nov": 74
+                      "months": [
+                        78,
+                        97,
+                        74
+                      ]
                     },
                     {
                       "id": "3.0.3",
                       "label": "≤15 years",
                       "actual": 108,
-                      "sep": 49,
-                      "oct": 61,
-                      "nov": 47
+                      "months": [
+                        49,
+                        61,
+                        47
+                      ]
                     },
                     {
                       "id": "3.0.4",
                       "label": ">15 years",
                       "actual": 234,
-                      "sep": 106,
-                      "oct": 132,
-                      "nov": 102
+                      "months": [
+                        106,
+                        132,
+                        102
+                      ]
                     }
+                  ],
+                  "months": [
+                    155,
+                    194,
+                    148
                   ]
                 },
                 {
@@ -4179,9 +4241,11 @@
                   "target": null,
                   "actual": 97,
                   "pacePct": null,
-                  "sep": 44,
-                  "oct": 55,
-                  "nov": 42
+                  "months": [
+                    44,
+                    55,
+                    42
+                  ]
                 },
                 {
                   "id": "3.2",
@@ -4194,9 +4258,11 @@
                   "target": null,
                   "actual": 0,
                   "pacePct": null,
-                  "sep": 0,
-                  "oct": 0,
-                  "nov": 0
+                  "months": [
+                    0,
+                    0,
+                    0
+                  ]
                 },
                 {
                   "id": "3.3",
@@ -4207,9 +4273,11 @@
                   "target": 691,
                   "actual": 439,
                   "pacePct": 104.37254496588795,
-                  "sep": 199,
-                  "oct": 248,
-                  "nov": 191
+                  "months": [
+                    199,
+                    248,
+                    191
+                  ]
                 },
                 {
                   "id": "3.4",
@@ -4221,9 +4289,11 @@
                   "target": 622,
                   "actual": 418,
                   "pacePct": 110.4042259990813,
-                  "sep": 190,
-                  "oct": 237,
-                  "nov": 181
+                  "months": [
+                    190,
+                    237,
+                    181
+                  ]
                 }
               ]
             },
@@ -4239,42 +4309,52 @@
                   "target": 484,
                   "actual": 363,
                   "pacePct": 123.2142857142857,
-                  "sep": 165,
-                  "oct": 205,
-                  "nov": 158,
                   "splits": [
                     {
                       "id": "4.0.1",
                       "label": "Male",
                       "actual": 182,
-                      "sep": 83,
-                      "oct": 103,
-                      "nov": 79
+                      "months": [
+                        83,
+                        103,
+                        79
+                      ]
                     },
                     {
                       "id": "4.0.2",
                       "label": "Female",
                       "actual": 181,
-                      "sep": 82,
-                      "oct": 102,
-                      "nov": 79
+                      "months": [
+                        82,
+                        102,
+                        79
+                      ]
                     },
                     {
                       "id": "4.0.3",
                       "label": "≤15 years",
                       "actual": 115,
-                      "sep": 52,
-                      "oct": 65,
-                      "nov": 50
+                      "months": [
+                        52,
+                        65,
+                        50
+                      ]
                     },
                     {
                       "id": "4.0.4",
                       "label": ">15 years",
                       "actual": 248,
-                      "sep": 112,
-                      "oct": 140,
-                      "nov": 108
+                      "months": [
+                        112,
+                        140,
+                        108
+                      ]
                     }
+                  ],
+                  "months": [
+                    165,
+                    205,
+                    158
                   ]
                 },
                 {
@@ -4286,42 +4366,52 @@
                   "target": 19,
                   "actual": 20,
                   "pacePct": 172.93233082706766,
-                  "sep": 9,
-                  "oct": 11,
-                  "nov": 9,
                   "splits": [
                     {
                       "id": "4.1.1",
                       "label": "Male",
                       "actual": 10,
-                      "sep": 5,
-                      "oct": 6,
-                      "nov": 4
+                      "months": [
+                        5,
+                        6,
+                        4
+                      ]
                     },
                     {
                       "id": "4.1.2",
                       "label": "Female",
                       "actual": 10,
-                      "sep": 5,
-                      "oct": 6,
-                      "nov": 4
+                      "months": [
+                        5,
+                        6,
+                        4
+                      ]
                     },
                     {
                       "id": "4.1.3",
                       "label": "≤15 years",
                       "actual": 6,
-                      "sep": 3,
-                      "oct": 3,
-                      "nov": 3
+                      "months": [
+                        3,
+                        3,
+                        3
+                      ]
                     },
                     {
                       "id": "4.1.4",
                       "label": ">15 years",
                       "actual": 14,
-                      "sep": 6,
-                      "oct": 8,
-                      "nov": 6
+                      "months": [
+                        6,
+                        8,
+                        6
+                      ]
                     }
+                  ],
+                  "months": [
+                    9,
+                    11,
+                    9
                   ]
                 },
                 {
@@ -4333,42 +4423,52 @@
                   "target": null,
                   "actual": 14,
                   "pacePct": null,
-                  "sep": 6,
-                  "oct": 8,
-                  "nov": 6,
                   "splits": [
                     {
                       "id": "5.0.1",
                       "label": "Male",
                       "actual": 7,
-                      "sep": 3,
-                      "oct": 4,
-                      "nov": 3
+                      "months": [
+                        3,
+                        4,
+                        3
+                      ]
                     },
                     {
                       "id": "5.0.2",
                       "label": "Female",
                       "actual": 7,
-                      "sep": 3,
-                      "oct": 4,
-                      "nov": 3
+                      "months": [
+                        3,
+                        4,
+                        3
+                      ]
                     },
                     {
                       "id": "5.0.3",
                       "label": "≤15 years",
                       "actual": 4,
-                      "sep": 2,
-                      "oct": 2,
-                      "nov": 2
+                      "months": [
+                        2,
+                        2,
+                        2
+                      ]
                     },
                     {
                       "id": "5.0.4",
                       "label": ">15 years",
                       "actual": 10,
-                      "sep": 5,
-                      "oct": 6,
-                      "nov": 4
+                      "months": [
+                        5,
+                        6,
+                        4
+                      ]
                     }
+                  ],
+                  "months": [
+                    6,
+                    8,
+                    6
                   ]
                 }
               ]
@@ -4385,10 +4485,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Cohort outcome — due roughly 6 months after treatment start"
+                  "unavailableReason": "Cohort outcome — due roughly 6 months after treatment start",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "7.0",
@@ -4399,10 +4501,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Cohort outcome — due after the DR-TB regimen ends"
+                  "unavailableReason": "Cohort outcome — due after the DR-TB regimen ends",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 }
               ]
             },
@@ -4418,10 +4522,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Contact investigation not captured by camp teams"
+                  "unavailableReason": "Contact investigation not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.1",
@@ -4432,10 +4538,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Contact investigation not captured by camp teams"
+                  "unavailableReason": "Contact investigation not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.2",
@@ -4446,10 +4554,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "PLHIV status not captured by camp teams"
+                  "unavailableReason": "PLHIV status not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.3",
@@ -4460,10 +4570,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Risk-group screening not captured by camp teams"
+                  "unavailableReason": "Risk-group screening not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.4",
@@ -4474,10 +4586,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Contact investigation not captured by camp teams"
+                  "unavailableReason": "Contact investigation not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.5",
@@ -4488,10 +4602,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "PLHIV status not captured by camp teams"
+                  "unavailableReason": "PLHIV status not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "8.6",
@@ -4502,10 +4618,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Risk-group screening not captured by camp teams"
+                  "unavailableReason": "Risk-group screening not captured by camp teams",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "9.0",
@@ -4516,10 +4634,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "TPT initiation not in the live datasets"
+                  "unavailableReason": "TPT initiation not in the live datasets",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "9.1",
@@ -4530,10 +4650,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "TPT initiation not in the live datasets"
+                  "unavailableReason": "TPT initiation not in the live datasets",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "9.2",
@@ -4544,10 +4666,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "TPT initiation not in the live datasets"
+                  "unavailableReason": "TPT initiation not in the live datasets",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "9.3",
@@ -4558,10 +4682,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "TPT initiation not in the live datasets"
+                  "unavailableReason": "TPT initiation not in the live datasets",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "10.0",
@@ -4572,10 +4698,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Completion is due after the TPT course ends"
+                  "unavailableReason": "Completion is due after the TPT course ends",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "10.1",
@@ -4586,10 +4714,12 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Completion is due after the TPT course ends"
+                  "unavailableReason": "Completion is due after the TPT course ends",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 },
                 {
                   "id": "10.2",
@@ -4600,16 +4730,25 @@
                   "target": null,
                   "actual": null,
                   "pacePct": null,
-                  "sep": null,
-                  "oct": null,
-                  "nov": null,
-                  "unavailableReason": "Completion is due after the TPT course ends"
+                  "unavailableReason": "Completion is due after the TPT course ends",
+                  "months": [
+                    null,
+                    null,
+                    null
+                  ]
                 }
               ]
             }
           ],
           "indicatorsOnPace": 7,
-          "indicatorsWithTarget": 12
+          "indicatorsWithTarget": 12,
+          "quarterLabel": "Q4 2026 (Oct – Dec)",
+          "quarterName": "Q4",
+          "monthLabels": [
+            "Sep",
+            "Oct",
+            "Nov*"
+          ]
         },
         "status": "succeeded",
         "live": {
@@ -4618,6 +4757,6 @@
         }
       }
     },
-    "html": "<div class=\"space-y-4\"><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">FCSDS monitoring tool · Q4 2026 (Oct – Dec)</h2><div class=\"text-xs text-ink-3\">Day 56 of 92<button class=\"ml-3 font-medium text-primary hover:underline\">Download in sheet layout (CSV)</button></div></header><div class=\"p-4 p-0\"><div class=\"overflow-x-auto\"><table class=\"w-full min-w-[1040px] text-[12.5px]\"><thead><tr class=\"border-b border-line text-left text-[11px] text-ink-3\"><th class=\"px-3 py-2 font-medium\">id no</th><th class=\"px-3 py-2 font-medium\">guide</th><th class=\"px-3 py-2 font-medium\">Performance indicator</th><th class=\"px-3 py-2 text-right font-medium\">Q4 target</th><th class=\"px-3 py-2 text-right font-medium\">Q4 actual</th><th class=\"px-3 py-2 font-medium\">Progress vs pace</th><th class=\"px-3 py-2 text-right font-medium\">Sep</th><th class=\"px-3 py-2 text-right font-medium\">Oct</th><th class=\"px-3 py-2 text-right font-medium\">Nov*</th></tr></thead><tbody><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 1 — Screening and testing</td></tr><tr class=\"\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">1</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people screened for TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▾ hide split</button></td><td class=\"px-3 py-2 text-right tnum\">1,81,842</td><td class=\"px-3 py-2 text-right font-semibold tnum\">95,328</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">86%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">43,220</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">53,940</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">41,388</td></tr><tr class=\"bg-base/40\"><td class=\"px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80\">1.0.1</td><td class=\"px-3 py-1.5\"></td><td class=\"relative px-3 py-1.5 pl-9 text-ink-2 before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-[&#x27;&#x27;]\">Male</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum\">47,694</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">21,624</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">26,987</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">20,707</td></tr><tr class=\"bg-base/40\"><td class=\"px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80\">1.0.2</td><td class=\"px-3 py-1.5\"></td><td class=\"relative px-3 py-1.5 pl-9 text-ink-2 before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-[&#x27;&#x27;]\">Female</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum\">47,634</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">21,596</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">26,953</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">20,681</td></tr><tr class=\"bg-base/40\"><td class=\"px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80\">1.0.3</td><td class=\"px-3 py-1.5\"></td><td class=\"relative px-3 py-1.5 pl-9 text-ink-2 before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-[&#x27;&#x27;]\">≤15 years</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum\">30,104</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">13,649</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">17,034</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">13,070</td></tr><tr class=\"bg-base/40\"><td class=\"px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80\">1.0.4</td><td class=\"px-3 py-1.5\"></td><td class=\"relative px-3 py-1.5 pl-9 text-ink-2 before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-[&#x27;&#x27;]\">&gt;15 years</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum\">65,224</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">29,571</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">36,906</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">28,318</td></tr><tr class=\"bg-base/40 border-b border-line-soft\"><td class=\"px-3 py-1.5 font-mono text-[10.5px] text-ink-3/80\">1.0.5</td><td class=\"px-3 py-1.5\"></td><td class=\"relative px-3 py-1.5 pl-9 text-ink-2 before:absolute before:left-4 before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-1/2 after:absolute after:left-4 after:top-1/2 after:h-px after:w-3 after:bg-line after:content-[&#x27;&#x27;]\">At community level</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum\">95,328</td><td class=\"px-3 py-1.5\"></td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">43,220</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">53,940</td><td class=\"px-3 py-1.5 text-right tnum text-ink-3\">41,388</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">2</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people screened with CXR</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">1,76,387</td><td class=\"px-3 py-2 text-right font-semibold tnum\">84,451</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-bad-bg text-bad\">79%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">38,289</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">47,786</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">36,665</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">3</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people with presumptive TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">18,184</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,961</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">81%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,063</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,070</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,891</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">4</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Presumptive TB identified on CXR abnormality without symptoms</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div></td><td class=\"px-3 py-2 text-right tnum\">9,092</td><td class=\"px-3 py-2 text-right font-semibold tnum\">4,211</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-bad-bg text-bad\">76%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">1,909</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">2,383</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">1,828</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">5</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Presumptive TB who received diagnostic testing</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">17,275</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,839</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">84%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,007</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,001</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,838</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.5</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">6</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Among those tested, number who received a rapid molecular test</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"text-[11px] text-ink-3\">TrueNat — all testing in camps is molecular</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D2 — the source logic is identical to 1.4, so this can never differ from it</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,839</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,007</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,001</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,838</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 2 — Diagnosis</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">7</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people detected with TB (all forms)</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D1 — the source logic counts only bacteriologically confirmed cases, which drops clinical and extrapulmonary TB and makes 2.0 equal 2.2. Shown here as all forms, per the guide definition</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">727</td><td class=\"px-3 py-2 text-right font-semibold tnum\">505</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">114%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">229</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">286</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">219</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">8</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TB diagnosed out of presumptive identified only on X-ray (asymptomatic TB)</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">364</td><td class=\"px-3 py-2 text-right font-semibold tnum\">213</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">96%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">97</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">121</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">92</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">9</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of bacteriologically confirmed pulmonary TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">509</td><td class=\"px-3 py-2 text-right font-semibold tnum\">389</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">126%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">176</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">220</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">169</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 3 — Treatment initiation</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">10</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bacteriologically confirmed TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">342</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">155</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">194</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">148</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">11</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bacteriologically negative (clinical TB) started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D3 — no logic is defined for this indicator. Derived here as 3.3 minus 3.0, which is an assumption, not a measurement</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">97</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">44</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">55</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">42</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">12</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Extrapulmonary TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"text-[11px] text-ink-3\">Not recorded by camp teams</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D3 — no logic is defined. Shown as zero because camps do not diagnose extrapulmonary TB, not because the true value is zero</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">0</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">13</td><td class=\"px-3 py-2\"><div class=\"font-medium\">All forms of TB cases started treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">691</td><td class=\"px-3 py-2 text-right font-semibold tnum\">439</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">104%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">199</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">248</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">191</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">14</td><td class=\"px-3 py-2\"><div class=\"font-medium\">New and relapse pulmonary TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">16 age-sex cells: M/F × 0–4, 5–14, 15–24, 25–34, 35–44, 45–54, 55–64, ≥65</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D8 — this indicator alone uses eight age bands; the split shown here is the standard one</div></td><td class=\"px-3 py-2 text-right tnum\">622</td><td class=\"px-3 py-2 text-right font-semibold tnum\">418</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">110%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">190</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">237</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">181</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 4 — Drug-resistant TB</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">4.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">15</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bact. positive TB that received rifampicin resistance testing</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">484</td><td class=\"px-3 py-2 text-right font-semibold tnum\">363</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">123%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">165</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">205</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">158</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">4.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">16</td><td class=\"px-3 py-2\"><div class=\"font-medium\">RR/MDR-TB diagnosed</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">19</td><td class=\"px-3 py-2 text-right font-semibold tnum\">20</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">173%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">9</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">11</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">9</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">5.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">17</td><td class=\"px-3 py-2\"><div class=\"font-medium\">RR/MDR-TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">14</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">6</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">8</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">6</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 5 — Treatment outcomes</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">6.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">18</td><td class=\"px-3 py-2\"><div class=\"font-medium\">DS-TB treatment success rate<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Cohort outcome — due roughly 6 months after treatment start</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">7.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">19</td><td class=\"px-3 py-2\"><div class=\"font-medium\">DR-TB treatment success rate<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Cohort outcome — due after the DR-TB regimen ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 6 — TPT screening, eligibility, initiation and completion</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">20</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">21</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Active TB diagnosed among contacts screened for TPT</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">22</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">PLHIV status not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">23</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Risk-group screening not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">24</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.5</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">25</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">PLHIV status not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.6</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">26</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Risk-group screening not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">27</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started on TPT (overall)</div><div class=\"text-[10.5px] text-ink-3\">Not routinely disaggregated</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">28</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">29</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">30</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">31</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among contacts<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">32</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among PLHIV<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">33</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among other risk groups<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr></tbody></table></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">FCSDS_report</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">5 FCSDS Monitoring 2026.xlsx (targets)</span></div></div></section><p class=\"text-[11px] text-ink-3\">* November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ 92). Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only. Indicators the programme cannot report yet show the reason instead of a zero.</p><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Q4 achievement against FCSDS targets</h2><div class=\"text-xs text-ink-3\">7 of 12 indicators on pace · day 56 of 92</div></header><div class=\"p-4\"><div class=\"w-full\" style=\"height:392px\" role=\"img\" aria-label=\"Q4 achievement against FCSDS targets\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div><p class=\"mt-2 text-[11px] text-ink-3\">Bar = actual as % of the full-quarter target. Dashed line = where an even pace would be today. Green ≥95% of pace · amber 80–95% · red below 80%.</p></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">FCSDS_report</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">5 FCSDS Monitoring 2026.xlsx (targets)</span></div></div></section><div class=\"grid gap-4 xl:grid-cols-2\"><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Monthly volumes · screening</h2><div class=\"text-xs text-ink-3\">Presumptive on the right axis</div></header><div class=\"p-4\"><div class=\"h-[260px] w-full\" role=\"img\" aria-label=\"Monthly screened, CXR and presumptive\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">TBMJA_Datasetv1</span></div></div></section><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Monthly cases · diagnosis &amp; treatment</h2><div class=\"text-xs text-ink-3\">DR-TB on the right axis</div></header><div class=\"p-4\"><div class=\"h-[260px] w-full\" role=\"img\" aria-label=\"Monthly TB detected, treated and DR-TB\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">TBMJA_Datasetv1</span></div></div></section></div></div>"
+    "html": "<div class=\"space-y-4\"><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">FCSDS monitoring tool · Q4 2026 (Oct – Dec)</h2><div class=\"text-xs text-ink-3\">Day 56 of 92<button class=\"ml-3 font-medium text-primary hover:underline\">Download in sheet layout (CSV)</button></div></header><div class=\"p-4 p-0\"><div class=\"overflow-x-auto\"><table class=\"w-full min-w-[1040px] text-[12.5px]\"><thead><tr class=\"border-b border-line text-left text-[11px] text-ink-3\"><th class=\"px-3 py-2 font-medium\">id no</th><th class=\"px-3 py-2 font-medium\">guide</th><th class=\"px-3 py-2 font-medium\">Performance indicator</th><th class=\"px-3 py-2 text-right font-medium\">Q4 target</th><th class=\"px-3 py-2 text-right font-medium\">Q4 actual</th><th class=\"px-3 py-2 font-medium\">Progress vs pace</th><th class=\"px-3 py-2 text-right font-medium\">Sep</th><th class=\"px-3 py-2 text-right font-medium\">Oct</th><th class=\"px-3 py-2 text-right font-medium\">Nov*</th></tr></thead><tbody><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 1 — Screening and testing</td></tr><tr class=\"\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">1</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people screened for TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button aria-expanded=\"true\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▾ hide split</button></td><td class=\"px-3 py-2 text-right tnum\">1,81,842</td><td class=\"px-3 py-2 text-right font-semibold tnum\">95,328</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">86%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">43,220</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">53,940</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">41,388</td></tr><tr class=\"border-t border-line-soft bg-base/40\"><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2\"></td><td class=\"relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem] pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)] before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-[&#x27;&#x27;]\"><span aria-hidden=\"true\" class=\"absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3\">▶</span><span class=\"sr-only\">Split of 1.0: </span><span class=\"flex items-center gap-2.5\"><span class=\"rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3\">1.0.1</span>Male</span></td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right font-semibold tnum\">47,694</td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">21,624</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">26,987</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">20,707</td></tr><tr class=\"border-t border-line-soft bg-base/40\"><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2\"></td><td class=\"relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem] pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)] before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-[&#x27;&#x27;]\"><span aria-hidden=\"true\" class=\"absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3\">▶</span><span class=\"sr-only\">Split of 1.0: </span><span class=\"flex items-center gap-2.5\"><span class=\"rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3\">1.0.2</span>Female</span></td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right font-semibold tnum\">47,634</td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">21,596</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">26,953</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">20,681</td></tr><tr class=\"border-t border-line-soft bg-base/40\"><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2\"></td><td class=\"relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem] pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)] before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-[&#x27;&#x27;]\"><span aria-hidden=\"true\" class=\"absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3\">▶</span><span class=\"sr-only\">Split of 1.0: </span><span class=\"flex items-center gap-2.5\"><span class=\"rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3\">1.0.3</span>≤15 years</span></td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right font-semibold tnum\">30,104</td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">13,649</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">17,034</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">13,070</td></tr><tr class=\"border-t border-line-soft bg-base/40\"><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2\"></td><td class=\"relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem] pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)] before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-full after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-[&#x27;&#x27;]\"><span aria-hidden=\"true\" class=\"absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3\">▶</span><span class=\"sr-only\">Split of 1.0: </span><span class=\"flex items-center gap-2.5\"><span class=\"rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3\">1.0.4</span>&gt;15 years</span></td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right font-semibold tnum\">65,224</td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">29,571</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">36,906</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">28,318</td></tr><tr class=\"border-t border-line-soft bg-base/40 border-b\"><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2\"></td><td class=\"relative py-2 pr-3 text-ink [--tree-arm:0.875rem] [--tree-x:1rem] pl-[calc(var(--tree-x)_+_var(--tree-arm)_+_1.125rem)] before:absolute before:left-[var(--tree-x)] before:top-0 before:w-px before:bg-line before:content-[&#x27;&#x27;] before:h-1/2 after:rounded-bl-md after:border-l after:absolute after:left-[var(--tree-x)] after:top-1/2 after:h-2 after:w-[var(--tree-arm)] after:-translate-y-full after:border-b after:border-line after:content-[&#x27;&#x27;]\"><span aria-hidden=\"true\" class=\"absolute left-[calc(var(--tree-x)_+_var(--tree-arm))] top-1/2 -translate-y-1/2 text-[8px] text-ink-3\">▶</span><span class=\"sr-only\">Split of 1.0: </span><span class=\"flex items-center gap-2.5\"><span class=\"rounded-md border border-line bg-panel px-1.5 py-0.5 font-mono text-[11px] text-ink-3\">1.0.5</span>At community level</span></td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right font-semibold tnum\">95,328</td><td class=\"px-3 py-2\"></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">43,220</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">53,940</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">41,388</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">2</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people screened with CXR</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">1,76,387</td><td class=\"px-3 py-2 text-right font-semibold tnum\">84,451</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-bad-bg text-bad\">79%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">38,289</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">47,786</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">36,665</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">3</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people with presumptive TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">18,184</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,961</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">81%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,063</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,070</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,891</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">4</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Presumptive TB identified on CXR abnormality without symptoms</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15; Facility/Community</div></td><td class=\"px-3 py-2 text-right tnum\">9,092</td><td class=\"px-3 py-2 text-right font-semibold tnum\">4,211</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-bad-bg text-bad\">76%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">1,909</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">2,383</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">1,828</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">5</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Presumptive TB who received diagnostic testing</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">17,275</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,839</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-warn-bg text-[#9a6210]\">84%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,007</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,001</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,838</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">1.5</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">6</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Among those tested, number who received a rapid molecular test</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"text-[11px] text-ink-3\">TrueNat — all testing in camps is molecular</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D2 — the source logic is identical to 1.4, so this can never differ from it</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">8,839</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">4,007</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">5,001</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">3,838</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 2 — Diagnosis</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">7</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of people detected with TB (all forms)</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D1 — the source logic counts only bacteriologically confirmed cases, which drops clinical and extrapulmonary TB and makes 2.0 equal 2.2. Shown here as all forms, per the guide definition</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">727</td><td class=\"px-3 py-2 text-right font-semibold tnum\">505</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">114%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">229</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">286</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">219</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">8</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TB diagnosed out of presumptive identified only on X-ray (asymptomatic TB)</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">364</td><td class=\"px-3 py-2 text-right font-semibold tnum\">213</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">96%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">97</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">121</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">92</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">2.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">9</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Number of bacteriologically confirmed pulmonary TB</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">509</td><td class=\"px-3 py-2 text-right font-semibold tnum\">389</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">126%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">176</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">220</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">169</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 3 — Treatment initiation</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">10</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bacteriologically confirmed TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">342</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">155</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">194</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">148</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">11</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bacteriologically negative (clinical TB) started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D3 — no logic is defined for this indicator. Derived here as 3.3 minus 3.0, which is an assumption, not a measurement</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">97</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">44</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">55</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">42</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">12</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Extrapulmonary TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><div class=\"text-[11px] text-ink-3\">Not recorded by camp teams</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D3 — no logic is defined. Shown as zero because camps do not diagnose extrapulmonary TB, not because the true value is zero</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">0</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">0</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">13</td><td class=\"px-3 py-2\"><div class=\"font-medium\">All forms of TB cases started treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">691</td><td class=\"px-3 py-2 text-right font-semibold tnum\">439</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">104%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">199</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">248</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">191</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">3.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">14</td><td class=\"px-3 py-2\"><div class=\"font-medium\">New and relapse pulmonary TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">16 age-sex cells: M/F × 0–4, 5–14, 15–24, 25–34, 35–44, 45–54, 55–64, ≥65</div><div class=\"mt-1 rounded border border-warn/30 bg-warn-bg px-1.5 py-0.5 text-[10.5px] text-[#9a6210]\">D8 — this indicator alone uses eight age bands; the split shown here is the standard one</div></td><td class=\"px-3 py-2 text-right tnum\">622</td><td class=\"px-3 py-2 text-right font-semibold tnum\">418</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">110%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">190</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">237</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">181</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 4 — Drug-resistant TB</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">4.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">15</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Bact. positive TB that received rifampicin resistance testing</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">484</td><td class=\"px-3 py-2 text-right font-semibold tnum\">363</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">123%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">165</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">205</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">158</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">4.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">16</td><td class=\"px-3 py-2\"><div class=\"font-medium\">RR/MDR-TB diagnosed</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">19</td><td class=\"px-3 py-2 text-right font-semibold tnum\">20</td><td class=\"px-3 py-2\"><span class=\"inline-block rounded-md px-1.5 py-0.5 text-[11px] font-semibold tnum bg-ok-bg text-ok\">173%</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">9</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">11</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">9</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">5.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">17</td><td class=\"px-3 py-2\"><div class=\"font-medium\">RR/MDR-TB started on treatment</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div><button aria-expanded=\"false\" class=\"mt-0.5 text-[11px] font-medium text-primary hover:underline\">▸ M/F · age</button></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">14</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">No quarterly target in sheet</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">6</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">8</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">6</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 5 — Treatment outcomes</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">6.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">18</td><td class=\"px-3 py-2\"><div class=\"font-medium\">DS-TB treatment success rate<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Cohort outcome — due roughly 6 months after treatment start</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">7.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">19</td><td class=\"px-3 py-2\"><div class=\"font-medium\">DR-TB treatment success rate<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Cohort outcome — due after the DR-TB regimen ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"bg-base\"><td colSpan=\"9\" class=\"px-3 py-1.5 text-[11px] font-semibold text-ink-2\">Section 6 — TPT screening, eligibility, initiation and completion</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">20</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">21</td><td class=\"px-3 py-2\"><div class=\"font-medium\">Active TB diagnosed among contacts screened for TPT</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">22</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">PLHIV status not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">23</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People screened for TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Risk-group screening not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.4</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">24</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Contact investigation not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.5</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">25</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤15, &gt;15</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">PLHIV status not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">8.6</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">26</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People eligible for TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Risk-group screening not captured by camp teams</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">27</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started on TPT (overall)</div><div class=\"text-[10.5px] text-ink-3\">Not routinely disaggregated</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">28</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among contacts</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">29</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among PLHIV</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">9.3</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">30</td><td class=\"px-3 py-2\"><div class=\"font-medium\">People started TPT among other risk groups</div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">TPT initiation not in the live datasets</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.0</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">31</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among contacts<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.1</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">32</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among PLHIV<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr><tr class=\"border-b border-line-soft\"><td class=\"px-3 py-2 font-mono text-[11px] text-ink-3\">10.2</td><td class=\"px-3 py-2 text-center font-mono text-[11px] text-ink-3\">33</td><td class=\"px-3 py-2\"><div class=\"font-medium\">TPT completion among other risk groups<span class=\"ml-1.5 rounded bg-base px-1 text-[9.5px] font-medium text-ink-3\">rate</span></div><div class=\"text-[10.5px] text-ink-3\">M/F; ≤5, &gt;5</div></td><td class=\"px-3 py-2 text-right tnum\">—</td><td class=\"px-3 py-2 text-right font-semibold tnum\">—</td><td class=\"px-3 py-2\"><span class=\"text-[11px] text-ink-3\">Completion is due after the TPT course ends</span></td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td><td class=\"px-3 py-2 text-right tnum text-ink-2\">—</td></tr></tbody></table></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">FCSDS_report</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">5 FCSDS Monitoring 2026.xlsx (targets)</span></div></div></section><p class=\"text-[11px] text-ink-3\">* November to date (25 Nov). Pace = actual ÷ (quarter target × days elapsed ÷ 92). Q4 runs Oct–Dec, so the quarter actual is Oct + Nov; September is shown for context only. Indicators the programme cannot report yet show the reason instead of a zero.</p><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Q4 achievement against FCSDS targets</h2><div class=\"text-xs text-ink-3\">7 of 12 indicators on pace · day 56 of 92</div></header><div class=\"p-4\"><div class=\"w-full\" style=\"height:392px\" role=\"img\" aria-label=\"Q4 achievement against FCSDS targets\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div><p class=\"mt-2 text-[11px] text-ink-3\">Bar = actual as % of the full-quarter target. Dashed line = where an even pace would be today. Green ≥95% of pace · amber 80–95% · red below 80%.</p></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">FCSDS_report</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">5 FCSDS Monitoring 2026.xlsx (targets)</span></div></div></section><div class=\"grid gap-4 xl:grid-cols-2\"><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Monthly volumes · screening</h2><div class=\"text-xs text-ink-3\">Presumptive on the right axis</div></header><div class=\"p-4\"><div class=\"h-[260px] w-full\" role=\"img\" aria-label=\"Monthly screened, CXR and presumptive\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">TBMJA_Datasetv1</span></div></div></section><section class=\"min-w-0 rounded-xl border border-line bg-panel shadow-[var(--shadow)]\"><header class=\"flex flex-wrap items-baseline justify-between gap-2 border-b border-line-soft px-4 py-2.5\"><h2 class=\"text-[13px] font-semibold text-ink\">Monthly cases · diagnosis &amp; treatment</h2><div class=\"text-xs text-ink-3\">DR-TB on the right axis</div></header><div class=\"p-4\"><div class=\"h-[260px] w-full\" role=\"img\" aria-label=\"Monthly TB detected, treated and DR-TB\"><div class=\"recharts-responsive-container\" style=\"width:100%;height:100%;min-width:0\"><div style=\"width:0;height:0;overflow:visible\"></div></div></div></div><div class=\"border-t border-line-soft px-4 py-2\"><div class=\"flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3\"><span>Source:</span><span class=\"rounded-sm border border-line bg-base px-1.5 py-px font-mono text-[10.5px] text-ink-2\">TBMJA_Datasetv1</span></div></div></section></div></div>"
   }
 ]
