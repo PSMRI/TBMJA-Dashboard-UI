@@ -44,7 +44,6 @@ export function deriveCascade(filters: Filters, scope: Scope): CascadeData {
   const screened = sum((r) => r.screened);
   const cxrDone = sum((r) => r.cxrDone);
   const abnormalCxr = sum((r) => r.abnormalCxr);
-  const symptomatic = sum((r) => r.symptomatic);
   const presumptive = sum((r) => r.presumptive);
   const sputum = sum((r) => r.sputumCollected);
   const naatTested = sum((r) => r.naatTested);
@@ -57,12 +56,12 @@ export function deriveCascade(filters: Filters, scope: Scope): CascadeData {
   const detected = dsConfirmed + drTb + clinical;
   const bacConfirmed = dsConfirmed + drTb;
 
-  const benchmarkTable = cascadeBenchmarkRows({
-    enumerated, screened, symptomatic, cxrDone, cxrBase: screened, abnormalCxr, sputumCollected: sputum,
-    naatTested, bacConfirmed, detected, rifTested, treated,
-  });
-
   const bactTreated = Math.round(treated * BACT_TREATED_OF_ALL);
+
+  const benchmarkTable = cascadeBenchmarkRows({
+    enumerated, screened, presumptive, cxrDone, cxrBase: screened, abnormalCxr, sputumCollected: sputum,
+    naatTested, bacConfirmed, detected, rifTested, treated: bactTreated,
+  });
 
   const group = (
     label: string,

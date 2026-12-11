@@ -1,6 +1,6 @@
 import { GEOGRAPHY_FIELDS } from "@/lib/programme/geography";
 import type { Camp, CampsData, VillageCampData } from "../contracts/camps";
-import { count, identifier, nullableCount, optionalText, record, reportingPeriod as period } from "./validation";
+import { count, identifier, nullableCount, optionalCount, optionalText, record, reportingPeriod as period } from "./validation";
 
 export function parseCamps(raw: unknown): CampsData {
   const data = record(raw, "camps");
@@ -28,6 +28,8 @@ export function parseCamps(raw: unknown): CampsData {
       startDate: optionalText(row.startDate), endDate: optionalText(row.endDate),
       days: nullableCount(row.days, "camp.days"), people: count(row.people, "camp.people"),
       lastSyncAt: optionalText(campSync.teamLastSyncAt),
+      screened: optionalCount(row.screened), enumerated: optionalCount(row.enumerated),
+      mopUpRequired: typeof row.mopUpRequired === "boolean" ? row.mopUpRequired : null,
     };
   });
   return {

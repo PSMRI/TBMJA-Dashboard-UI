@@ -47,6 +47,8 @@ export function UnscreenedPanel({ data }: { data: MatrixData }) {
             </table>
             <p className="mt-2 text-[11px] text-ink-3">
               Pregnant women are a sub-group of the female count, shown separately.
+              {/* `note` exists only on live data; demo markup is unchanged. */}
+              {unscreened.note !== undefined && " Children also overlap the sex rows, so the percentages add up to more than 100%."}
             </p>
           </div>
 
@@ -73,6 +75,7 @@ export function UnscreenedPanel({ data }: { data: MatrixData }) {
                 )}
               </tbody>
             </table>
+            {unscreened.note && <p className="mt-2 text-[11px] text-ink-3">{unscreened.note}</p>}
           </div>
         </div>
       </PanelBody>

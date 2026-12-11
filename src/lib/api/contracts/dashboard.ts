@@ -6,12 +6,21 @@ export interface Indicator {
   value: number | null;
   available: boolean;
   reason: string | null;
+  /** Sex / age / setting split, when the API sends one. Codes are `<indicator>.<n>` (.1 male, .2 female, .3 up to 15 years, .4 over 15). */
+  breakdown?: { code: string; group: string; value: number; monthly?: Record<string, number> }[];
+  /** People by month of first screening, keyed `YYYY-MM`. */
+  monthly?: Record<string, number>;
+  /** Set when the value covers only part of what its name says; `note` says which part. */
+  partial?: boolean;
+  note?: string;
 }
 export interface IndicatorsData {
   indicators: Indicator[];
   people: number;
   reportingAsOf: string | null;
   period: { from: string | null; to: string | null };
+  /** The calendar quarter holding the period end (or today), with the days gone and in total. */
+  quarter?: { from: string; to: string; daysElapsed: number; daysInQuarter: number };
 }
 export interface ScreenedMatrixData {
   rows: (MatrixRow & { id: string; cxrEligible: number; tnEligible: number })[];

@@ -17,13 +17,14 @@ export interface CascadeBenchmarkRow {
 /** One demographic group's path through the cascade. */
 export interface CascadeGroupRow {
   group: string;
-  enumerated: number;
-  enumeratedShare: number;
+  /** Null when the API has no registered population for the group. */
+  enumerated: number | null;
+  enumeratedShare: number | null;
   screened: number;
   screenedShare: number;
-  coverage: number;
+  coverage: number | null;
   presumptive: number;
-  presumptivePct: number;
+  presumptivePct: number | null;
   startedTreatment: number;
   /** This group's share of each stage, in percent — the chart above the table. */
   stageShares: { stage: string; share: number }[];
@@ -47,10 +48,11 @@ export interface CascadeSummaryRow {
 
 export interface MonthlyProgressRow {
   month: string;
-  enumerated: number;
+  /** Null where the API has no monthly figure; the chart leaves that series out. */
+  enumerated: number | null;
   screened: number;
   cxrDone: number;
-  sputumCollected: number;
+  sputumCollected: number | null;
 }
 
 export interface CascadeData {
@@ -59,4 +61,6 @@ export interface CascadeData {
   byAge: CascadeGroupRow[];
   summary: CascadeSummaryRow[];
   monthlyProgress: MonthlyProgressRow[];
+  /** The period the monthly panel covers, when it comes from the API. */
+  monthlyPeriod?: string;
 }

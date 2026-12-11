@@ -72,11 +72,11 @@ test("the CSV export keeps the same search and chip, drops paging, and refuses n
     assert.equal(request.headers.get("Accept"), "text/csv");
     return new Response("id,status\n1,No TB", { headers: { "Content-Type": "text/csv" } });
   }, async (initiate) => {
-    const { page: _page, ...exportArgs } = base;
+    const exportArgs = Object.fromEntries(Object.entries(base).filter(([key]) => key !== "page"));
     assert.match(await initiate(beneficiaryApi.endpoints.exportBeneficiaries, { ...exportArgs, q: "Penpur", view: "tb-detected" }).unwrap(), /^id,status/);
   });
   await withMockFetch(async () => new Response("<html></html>", { headers: { "Content-Type": "text/html" } }), async (initiate) => {
-    const { page: _page, ...exportArgs } = base;
+    const exportArgs = Object.fromEntries(Object.entries(base).filter(([key]) => key !== "page"));
     assert.equal((await initiate(beneficiaryApi.endpoints.exportBeneficiaries, exportArgs)).error.status, "CUSTOM_ERROR");
   });
 });

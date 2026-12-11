@@ -6,7 +6,8 @@ import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 export interface CascadeCounts {
   enumerated: number | null;
   screened: number | null;
-  symptomatic: number | null;
+  /** Presumptive TB (symptoms or a suggestive X-ray), indicator 1.2. */
+  presumptive: number | null;
   cxrDone: number | null;
   /** People eligible for a chest X-ray (every screened person). */
   cxrBase: number | null;
@@ -17,7 +18,11 @@ export interface CascadeCounts {
   bacConfirmed: number | null;
   detected: number | null;
   rifTested: number | null;
+  /** Confirmed TB started on treatment (indicator 3.0). */
   treated: number | null;
+  /** Drug-resistant TB diagnosed and on treatment; the last row shows only when the treated count is known. */
+  drTb?: number | null;
+  drTbTreated?: number | null;
 }
 
 const rate = (n: number | null, d: number | null) => n === null || d === null || d <= 0 ? null : n / d * 100;
@@ -34,22 +39,23 @@ const num = formatIndianNumber;
  */
 export function cascadeBenchmarkRows(c: CascadeCounts): CascadeBenchmarkRow[] {
   const coverage = rate(c.screened, c.enumerated);
-  const symptomaticPct = rate(c.symptomatic, c.screened);
+  const presumptivePct = rate(c.presumptive, c.screened);
   const cxrCoverage = rate(c.cxrDone, c.cxrBase);
   const abnormalPct = rate(c.abnormalCxr, c.cxrDone);
   const naatCompletion = rate(c.naatTested, c.sputumCollected);
   const naatPositivity = rate(c.bacConfirmed, c.naatTested);
   const rifCoverage = rate(c.rifTested, c.bacConfirmed);
-  const initiation = rate(c.treated, c.detected);
+  const initiation = rate(c.treated, c.bacConfirmed);
   const nns = c.screened !== null && c.detected !== null && c.detected > 0 ? Math.round(c.screened / c.detected) : null;
   const yieldPerLakh = c.screened !== null && c.detected !== null && c.screened > 0 ? c.detected * 100000 / c.screened : null;
-  const notOnTreatment = c.detected !== null && c.treated !== null ? Math.max(c.detected - c.treated, 0) : null;
+  const notOnTreatment = c.bacConfirmed !== null && c.treated !== null ? Math.max(c.bacConfirmed - c.treated, 0) : null;
+  const drTbInitiation = rate(c.drTbTreated ?? null, c.drTb ?? null);
 
   return [
     { step: "2 · Screening", indicator: "Screening coverage", definition: "Screened ÷ individuals enumerated", benchmark: "Programme aim ≥90%",
       result: formatPercent(coverage), numerator: num(c.screened), denominator: num(c.enumerated), status: band(coverage, 90) },
-    { step: "", indicator: "Symptomatic % of screened", definition: "Symptomatic ÷ screened", benchmark: "NTEP ACF: ≥5% presumptive",
-      result: formatPercent(symptomaticPct), numerator: num(c.symptomatic), denominator: num(c.screened), status: atLeast(symptomaticPct, 5) },
+    { step: "", indicator: "Presumptive % of screened", definition: "Presumptive TB ÷ screened", benchmark: "NTEP ACF: ≥5% presumptive",
+      result: formatPercent(presumptivePct), numerator: num(c.presumptive), denominator: num(c.screened), status: atLeast(presumptivePct, 5) },
     { step: "3 · Chest X-ray", indicator: "CXR coverage", definition: "CXR done ÷ screened", benchmark: "Programme aim ≥90%",
       result: formatPercent(cxrCoverage), numerator: num(c.cxrDone), denominator: num(c.cxrBase), status: band(cxrCoverage, 90) },
     { step: "", indicator: "Abnormal CXR %", definition: "Abnormal CXR ÷ CXR done", benchmark: "Monitor",
@@ -65,9 +71,11 @@ export function cascadeBenchmarkRows(c: CascadeCounts): CascadeBenchmarkRow[] {
       result: fixed(yieldPerLakh), numerator: num(c.detected), denominator: num(c.screened), status: yieldPerLakh === null ? null : "blue" },
     { step: "", indicator: "Rif-resistance tested", definition: "RIF result recorded ÷ bact-confirmed TB", benchmark: "NTEP: UDST for all diagnosed",
       result: formatPercent(rifCoverage), numerator: num(c.rifTested), denominator: num(c.bacConfirmed), status: band(rifCoverage, 95) },
-    { step: "5 · Treatment", indicator: "Treatment initiation", definition: "Treatment initiated ÷ TB detected", benchmark: "NTEP ACF: ≥95%",
-      result: formatPercent(initiation), numerator: num(c.treated), denominator: num(c.detected), status: band(initiation, 95) },
-    { step: "", indicator: "Diagnosed, not yet on treatment", definition: "TB detected − treatment initiated", benchmark: "Target 0",
+    { step: "5 · Treatment", indicator: "Treatment initiation", definition: "Treatment initiated ÷ TB confirmed", benchmark: "NTEP ACF: ≥95%",
+      result: formatPercent(initiation), numerator: num(c.treated), denominator: num(c.bacConfirmed), status: band(initiation, 95) },
+    { step: "", indicator: "Diagnosed, not yet on treatment", definition: "TB confirmed − treatment initiated", benchmark: "Target 0",
       result: num(notOnTreatment), numerator: "–", denominator: "–", status: notOnTreatment === null ? null : notOnTreatment === 0 ? "green" : "red" },
+    ...(c.drTbTreated != null ? [{ step: "", indicator: "RR/MDR-TB treatment initiation", definition: "RR/MDR-TB on treatment ÷ RR/MDR-TB diagnosed", benchmark: "NTEP: all diagnosed on treatment",
+      result: formatPercent(drTbInitiation), numerator: num(c.drTbTreated), denominator: num(c.drTb ?? null), status: band(drTbInitiation, 95) }] : []),
   ];
 }

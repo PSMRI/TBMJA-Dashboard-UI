@@ -18,6 +18,7 @@ export function matrixModel(matrix: ScreenedMatrixData, unscreened: UnscreenedDa
         ...(unscreened.noId ? [group("Identity not recorded", unscreened.noId)] : []),
       ],
       reasons: unscreened.reasons.map((reason) => group(reason.label, reason.count)),
+      note: unscreened.note,
     },
     checks: [
       { label: "Sex rows reconcile to the total", passed: sum("sex") === matrix.total.screened, detail: `${sum("sex")} vs ${matrix.total.screened}` },

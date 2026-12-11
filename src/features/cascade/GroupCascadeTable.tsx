@@ -27,7 +27,7 @@ export function GroupCascadeTable({ rows }: { rows: CascadeGroupRow[] }) {
               <td className="py-2 pr-2 font-medium">{row.group}</td>
               <td className="py-2 pr-2 text-right tnum">
                 {formatIndianNumber(row.enumerated)}
-                <span className="ml-1 text-[11px] text-ink-3">{Math.round(row.enumeratedShare)}%</span>
+                {row.enumeratedShare !== null && <span className="ml-1 text-[11px] text-ink-3">{Math.round(row.enumeratedShare)}%</span>}
               </td>
               <td className="py-2 pr-2 text-right tnum">
                 {formatIndianNumber(row.screened)}

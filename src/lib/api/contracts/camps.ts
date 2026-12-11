@@ -12,6 +12,10 @@ export interface Camp {
   selection: SelectedGeography;
   names: Partial<SelectedGeography>;
   lastSyncAt: string | null;
+  /** Village-level figures; optional until the camps list sends them. */
+  screened: number | null;
+  enumerated: number | null;
+  mopUpRequired: boolean | null;
 }
 
 export interface CampsData {

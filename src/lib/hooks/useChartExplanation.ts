@@ -30,11 +30,13 @@ export type ExplanationSource = keyof typeof SOURCES;
  * Reads the `explanation` the API sent with a chart's data, straight from the
  * RTK Query cache entry the feature hook already fetched (same filters, same
  * session). Returns undefined when nothing was fetched or the API sent none, so
- * demo/sample screens simply show no info button. `scope` limits a shared
+ * demo/sample screens simply show no info button. `context` overrides the shared filters. `scope` limits a shared
  * explanation to one chart's metrics (see pickExplanation).
  */
-export function useChartExplanation(source: ExplanationSource, scope?: string): ChartExplanation | undefined {
-  const { params, sessionKey } = useProgrammeQuery().context;
+export function useChartExplanation(source: ExplanationSource, scope?: string, context?: ApiQueryContext): ChartExplanation | undefined {
+  const base = useProgrammeQuery().context;
+  // A screen that asks the API for its own dates (the quarterly FCSDS report) passes the context it really used.
+  const { params, sessionKey } = context ?? base;
   const select = useMemo(
     () => (SOURCES[source] as unknown as CachedEndpoint).select({ params, sessionKey }),
     [source, params, sessionKey],

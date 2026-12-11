@@ -71,9 +71,7 @@ export function deriveFcsds(filters: Filters, scope: Scope): FcsdsData {
       id: `${id}.${suffix}`,
       label,
       actual: value,
-      sep: sep(value),
-      oct: oct(value),
-      nov: nov(value),
+      months: [sep(value), oct(value), nov(value)],
     });
     const splits = [
       make("1", "Male", Math.round(actual * MALE)),
@@ -105,9 +103,7 @@ export function deriveFcsds(filters: Filters, scope: Scope): FcsdsData {
       target,
       actual,
       pacePct: target && target > 0 ? (actual / (target * paceDenominator)) * 100 : null,
-      sep: sep(actual),
-      oct: oct(actual),
-      nov: nov(actual),
+      months: [sep(actual), oct(actual), nov(actual)],
       splits: opts.splits ? splitsFor(id, actual, opts.setting) : undefined,
     };
   }
@@ -124,7 +120,7 @@ export function deriveFcsds(filters: Filters, scope: Scope): FcsdsData {
     return {
       id, guide, label, disagg, type,
       target: null, actual: null, pacePct: null,
-      sep: null, oct: null, nov: null, unavailableReason: reason,
+      months: [null, null, null], unavailableReason: reason,
     };
   }
 
@@ -167,6 +163,7 @@ export function deriveFcsds(filters: Filters, scope: Scope): FcsdsData {
   const drTbByMonth = pick(drTb);
 
   return {
+    quarterLabel: "Q4 2026 (Oct – Dec)", quarterName: "Q4", monthLabels: ["Sep", "Oct", "Nov*"],
     quarterAchievement,
     expectedTodayPct,
     daysElapsed: QUARTER_DAYS_ELAPSED,
