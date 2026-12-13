@@ -22,12 +22,16 @@ export function AppHeader({
   teamsNotSynced,
   totalTeams,
   needsActionBadge,
+  onSignOut,
 }: {
   session: Session;
   dataRefreshedAt: string;
-  teamsNotSynced: number;
-  totalTeams: number;
+  /** Null when no source reports it (live data), so the line is left out rather than shown with a made-up figure. */
+  teamsNotSynced: number | null;
+  totalTeams: number | null;
   needsActionBadge: number;
+  /** Given only when sign-in is real; the demo has nothing to sign out of. */
+  onSignOut?: () => void;
 }) {
   const pathname = usePathname();
 
@@ -51,13 +55,20 @@ export function AppHeader({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">
           <span>Data refreshed {dataRefreshedAt}</span>
-          <button className="inline-flex items-center gap-1.5 hover:text-white">
-            <span className="h-2 w-2 rounded-full bg-[#f2b84b]" aria-hidden="true" />
-            {teamsNotSynced} of {totalTeams} block teams not synced in 24 h
-          </button>
+          {teamsNotSynced !== null && totalTeams !== null && (
+            <button className="inline-flex items-center gap-1.5 hover:text-white">
+              <span className="h-2 w-2 rounded-full bg-[#f2b84b]" aria-hidden="true" />
+              {teamsNotSynced} of {totalTeams} block teams not synced in 24 h
+            </button>
+          )}
           <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-medium text-white">
             {session.scopeLabel}
           </span>
+          {onSignOut && (
+            <button type="button" onClick={onSignOut} className="rounded-full border border-white/30 px-2.5 py-0.5 font-medium text-white hover:bg-white/10">
+              Sign out
+            </button>
+          )}
         </div>
       </div>
 

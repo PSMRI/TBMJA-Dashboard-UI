@@ -29,7 +29,8 @@ export interface Scope {
 export interface Session {
   userId: string;
   name: string;
-  role: Role;
+  /** Null when the sign-in source (the live login service) does not name a dashboard role. */
+  role: Role | null;
   scopeLabel: string;
   scope: Scope;
 }

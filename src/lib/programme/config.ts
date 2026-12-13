@@ -12,3 +12,6 @@ export const PROGRAMME_START_DATE = process.env.NEXT_PUBLIC_PROGRAMME_START_DATE
 export const USE_API_CAMPS = (process.env.NEXT_PUBLIC_CAMPS_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
 export const USE_API_DASHBOARD = (process.env.NEXT_PUBLIC_DASHBOARD_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
 
+
+/** Real sign-in against the login service. Demo (default) keeps the sample accounts. */
+export const USE_API_AUTH = process.env.NEXT_PUBLIC_AUTH_SOURCE === "api";

@@ -11,6 +11,10 @@ registerHooks({
     if (process.env.TBMJA_TEST_NAVIGATION === "true" && specifier === "next/navigation") {
       return { url: pathToFileURL(resolve(root, "tests/support/navigation.mjs")).href, shortCircuit: true };
     }
+    // `next/link` has no plain-Node entry; server-rendered tests only need it to render an anchor.
+    if (specifier === "next/link") {
+      return { url: pathToFileURL(resolve(root, "tests/support/link.mjs")).href, shortCircuit: true };
+    }
     let path;
     if (specifier.startsWith("@/")) path = resolve(root, "src", specifier.slice(2));
     else if (specifier.startsWith(".") && context.parentURL?.startsWith(pathToFileURL(root).href)) {

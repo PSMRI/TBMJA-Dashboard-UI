@@ -6,7 +6,7 @@ import { parseBeneficiaries } from "../src/lib/api/adapters/beneficiariesAdapter
 import { beneficiariesModel, statusTone } from "../src/features/beneficiaries/beneficiariesModel.ts";
 
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
-const { beneficiaryApi } = await import("../src/lib/api/endpoints/beneficiaryApi.ts");
+const { beneficiaryApi, beneficiaryParams } = await import("../src/lib/api/endpoints/beneficiaryApi.ts");
 
 // The documented list rows (names already masked by the server), plus the optional extras the backend will add.
 const documented = { rows: [
@@ -22,8 +22,25 @@ test("the documented list parses; columns the API does not send read as dashes, 
   assert.deepEqual(model.chips, []);
   const row = model.rows[0];
   assert.deepEqual([row.beneficiaryId, row.maskedName, row.age, row.sex, row.tu, row.blockTeam, row.workupDate, row.screeningResult, row.status],
-    ["31582", "ON•• TE••", 41, "Female", "—", "—", "—", "—", "No TB"]);
+    ["31582", "ON•• TE••", 41, "Female", "—", "—", "30 Nov", "—", "No TB"]);
   assert.equal(row.statusTone, "neutral");
+  // The date comes from `screeningDate`; a person with none reads as a dash.
+  assert.equal(model.rows[1].workupDate, "—");
+});
+
+test("the TB unit and screening date use the API's current names, and the earlier names still work", () => {
+  const read = (extra) => beneficiariesModel(parseBeneficiaries({ rows: [{ id: 1, village: "A", status: "x", ...extra }] })).rows[0];
+  assert.deepEqual([read({ tbUnit: "Unit A", blockTeam: "Van 1", screeningDate: "2026-11-30" })].map((r) => [r.tu, r.blockTeam, r.workupDate]), [["Unit A", "Van 1", "30 Nov"]]);
+  assert.deepEqual([read({ tu: "Unit B", workupDate: "2026-11-25" })].map((r) => [r.tu, r.workupDate]), [["Unit B", "25 Nov"]]);
+  assert.equal(read({ tbUnit: "Unit A", tu: "Old", screeningDate: "2026-11-30", workupDate: "2026-11-25" }).tu, "Unit A");
+  assert.equal(read({ tbUnit: "Unit A", screeningDate: "2026-11-30", workupDate: "2026-11-25" }).workupDate, "30 Nov");
+});
+
+test("a follow-up list is requested with its outcome, and the export carries the same one", () => {
+  const query = { params: { state: "5" }, sessionKey: "u", q: "", view: null };
+  assert.deepEqual(beneficiaryParams({ ...query, outcome: "noTx" }), { state: "5", outcome: "noTx" });
+  assert.deepEqual(beneficiaryParams({ ...query, outcome: null }), { state: "5" });
+  assert.deepEqual(beneficiaryParams(query), { state: "5" });
 });
 
 test("the extended list brings total, paging, chips and the missing columns; malformed chips are dropped", () => {
@@ -93,7 +110,7 @@ test("long IDs stay exact through the list request, and paging comes from the li
     assert.deepEqual(list.rows.map((r) => r.id), ["105100000000031582", "105000000000031582"]);
     assert.deepEqual([list.total, list.pages, list.page], [1019424, 50972, 0]);
     const model = beneficiariesModel(list);
-    assert.deepEqual([model.total, model.rows[1].village, model.rows[1].workupDate], [1019424, "Gompalli (Z)", "—"]);
+    assert.deepEqual([model.total, model.rows[1].village, model.rows[1].workupDate], [1019424, "Gompalli (Z)", "30 Nov"]);
   });
 });
 

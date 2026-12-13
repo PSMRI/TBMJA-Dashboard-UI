@@ -1,11 +1,13 @@
 "use client";
 
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { clsx } from "clsx";
 import { useProgrammeBeneficiaries } from "./useProgrammeBeneficiaries";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { Input } from "@/components/ui/Input";
 import { formatIndianNumber } from "@/lib/utils/format";
+import { FOLLOWUP_OUTCOME_LABELS } from "@/lib/programme/followupOutcomes";
 import type { BeneficiaryRow } from "@/types/beneficiaries";
 
 const TONE: Record<BeneficiaryRow["statusTone"], string> = {
@@ -17,7 +19,7 @@ const TONE: Record<BeneficiaryRow["statusTone"], string> = {
 
 export function BeneficiariesPage() {
   const router = useRouter();
-  const { data, status, fetching, search, setSearch, view, setView, page, pages, setPage, exportCsv, exporting, exportError } = useProgrammeBeneficiaries();
+  const { data, status, fetching, search, setSearch, view, setView, page, pages, setPage, exportCsv, exporting, exportError, outcome } = useProgrammeBeneficiaries();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load beneficiaries.</div>;
@@ -53,6 +55,12 @@ export function BeneficiariesPage() {
           <p className="mt-1.5 text-[11px] text-ink-3">
             Names are masked for every dashboard user, on screen and in exports.
           </p>
+          {outcome && (
+            <p className="mt-2 text-[12px] text-ink-2">
+              Showing only: <b>{FOLLOWUP_OUTCOME_LABELS[outcome] ?? outcome}</b>
+              <Link href="/beneficiaries" className="ml-2 font-medium text-primary hover:underline">Show everyone</Link>
+            </p>
+          )}
 
           <div className="mt-3 flex flex-wrap gap-1.5">
             {data.chips.map((chip) => (

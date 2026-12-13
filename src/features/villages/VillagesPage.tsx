@@ -17,7 +17,7 @@ type SortKey = "name" | "status" | "screened" | "coverage";
 
 export function VillagesPage() {
   const dispatch = useAppDispatch();
-  const { data, status, filters } = useProgrammeCamps();
+  const { data, status, filters, partialError } = useProgrammeCamps();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("screened");
   const [asc, setAsc] = useState(false);
@@ -46,7 +46,7 @@ export function VillagesPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-4" title={partialError ?? undefined}>
       {/* DB-11 to DB-18 — shown once the drill reaches a single village. */}
       {data.summary && <CampSummary summary={data.summary} />}
 

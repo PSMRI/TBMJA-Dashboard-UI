@@ -71,6 +71,7 @@ export function CampSummary({ summary }: { summary: VillageSummary }) {
           <Field
             label="Camp end"
             value={summary.campEnd ?? (summary.status === "Ongoing" ? "In progress" : "—")}
+            hint={summary.campEnd === null && summary.status === "Ongoing" && summary.lastVisitDate ? `Last visit ${summary.lastVisitDate}` : undefined}
           />
           <Field label="Estimated camp days" value={summary.estimatedCampDays === null ? "—" : String(summary.estimatedCampDays)} />
           <Field

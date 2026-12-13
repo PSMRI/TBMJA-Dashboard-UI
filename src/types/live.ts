@@ -32,7 +32,7 @@ export interface OutcomesResponse {
 
 export const OUTCOME_CHANGE_KEYS = ["screened", "cxr", "presumptive", "tbDetected", "treated"] as const;
 export type OutcomeChangeKey = (typeof OUTCOME_CHANGE_KEYS)[number];
-export const TB_FOUND_KEYS = ["bacteriologicallyConfirmed", "rifampicinResistant", "clinicallyDiagnosed"] as const;
+export const TB_FOUND_KEYS = ["bacteriologicallyConfirmed", "rifampicinResistant", "drugSensitive", "clinicallyDiagnosed"] as const;
 export type TbFoundKey = (typeof TB_FOUND_KEYS)[number];
 
 export type LiveStatus =

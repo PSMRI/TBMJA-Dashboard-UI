@@ -63,3 +63,12 @@ export const analysis = { pies: [
     { l: "Truenat, not TB", n: 11, tone: "warn" }, { l: "TB detected", n: 25, tone: "crit" },
   ] },
 ] };
+export const followup = {
+  lists: [
+    { key: "noSputum", label: "Presumptive TB, sputum not collected", count: 104, rule: "Presumptive TB (1.2) with no record of a sputum sample: sputum collected, a sputum submission or collection date, or a sputum / Truenat result.", listOutcome: "noSputum" },
+    { key: "noCxr", label: "Presumptive TB, chest X-ray not done", count: 624, rule: "Presumptive TB (1.2) with no record of a chest X-ray: X-ray done or an X-ray result.", listOutcome: "noCxr" },
+    { key: "noNaat", label: "Sputum collected, NAAT result not recorded", count: 2847, rule: "People with a record of a sputum sample but no sputum / Truenat (NAAT) result.", listOutcome: "noNaat" },
+    { key: "noDrtbTx", label: "RR/MDR-TB not started on DR-TB treatment", count: 1612, rule: "RR/MDR-TB diagnosed (4.1) with no treatment start date: 4.1 less 5.0.", listOutcome: "noDrtbTx" },
+  ],
+  reportingAsOf: "2026-12-10 17:01:00",
+};

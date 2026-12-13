@@ -1,26 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
-import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
-import { loadNeedsAction } from "@/store/slices/needsActionSlice";
+import { useProgrammeNeedsAction } from "./useProgrammeNeedsAction";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { QueueCard } from "@/components/panels/QueueCard";
 import { TeamBacklogBar } from "@/components/charts/TeamBacklogBar";
 import { clsx } from "clsx";
 
 export function NeedsActionPage() {
-  const dispatch = useAppDispatch();
-  const { data, status } = useAppSelector((s) => s.needsAction);
-  const filters = useAppSelector((s) => s.filters);
-  const session = useAppSelector((s) => s.auth.session);
-
-  useEffect(() => {
-    if (!session) return;
-    dispatch(loadNeedsAction({ filters, scope: session.scope }));
-  }, [dispatch, filters, session]);
+  const { data, status, error } = useProgrammeNeedsAction();
 
   if (status === "failed") {
-    return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load work queues.</div>;
+    return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load work queues.{error ? ` ${error}` : ""}</div>;
   }
   if (!data) {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading work queues…</div>;
@@ -44,7 +34,7 @@ export function NeedsActionPage() {
           <Panel key={list.id}>
             <PanelHeader title={list.title} helper={list.subtitle} />
             <PanelBody className="p-0">
-              {list.id === "block-team-followup" && (
+              {list.id === "block-team-followup" && data.teamBacklog.length > 0 && (
                 <div className="px-4 pt-3">
                   <div className="mb-1 text-[11.5px] text-ink-3">
                     People diagnosed but not on treatment, by block team (top 10)
@@ -52,6 +42,9 @@ export function NeedsActionPage() {
                   <TeamBacklogBar rows={data.teamBacklog} />
                 </div>
               )}
+              {list.unavailable ? (
+                <p className="px-4 py-6 text-center text-[12px] text-ink-3">{list.unavailable}</p>
+              ) : (
               <div className="overflow-x-auto">
                 <table className="w-full text-[12.5px]">
                   <thead>
@@ -79,6 +72,7 @@ export function NeedsActionPage() {
                   </tbody>
                 </table>
               </div>
+              )}
             </PanelBody>
             <PanelFooter sources={list.sources} />
           </Panel>

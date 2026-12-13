@@ -17,8 +17,9 @@ export function parseBeneficiaries(raw: unknown): BeneficiaryListData {
     return {
       id, name: optionalText(row.name) ?? "—", age: optionalCount(row.age), sex: sex(row.sex),
       village: text(row.village, "beneficiary.village"),
-      tu: optionalText(row.tu), blockTeam: optionalText(row.blockTeam),
-      workupDate: optionalText(row.workupDate), screeningResult: optionalText(row.screeningResult),
+      // `tbUnit` and `screeningDate` are the API's names; `tu` and `workupDate` were the earlier ones.
+      tu: optionalText(row.tbUnit) ?? optionalText(row.tu), blockTeam: optionalText(row.blockTeam),
+      workupDate: optionalText(row.screeningDate) ?? optionalText(row.workupDate), screeningResult: optionalText(row.screeningResult),
       status: optionalText(row.status) ?? "—",
     };
   });

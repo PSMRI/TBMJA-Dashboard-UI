@@ -12,6 +12,10 @@ const BUCKET_COLOR = [
   "var(--bad)",
 ];
 
+/** The palette runs fresh to old across however many bands there are (five in the original design). */
+const bucketColor = (index: number, total: number) =>
+  BUCKET_COLOR[total < 2 ? 0 : Math.round(index * (BUCKET_COLOR.length - 1) / (total - 1))];
+
 export function AgeingHistogram({ buckets }: { buckets: AgeingBucket[] }) {
   return (
     <div className="h-[92px] w-full" role="img" aria-label="How long people have been waiting">
@@ -29,7 +33,7 @@ export function AgeingHistogram({ buckets }: { buckets: AgeingBucket[] }) {
           />
           <Bar dataKey="count" radius={[3, 3, 0, 0]} maxBarSize={46} isAnimationActive={false}>
             {buckets.map((b, i) => (
-              <Cell key={b.label} fill={BUCKET_COLOR[i] ?? "var(--wait)"} />
+              <Cell key={b.label} fill={bucketColor(i, buckets.length) ?? "var(--wait)"} />
             ))}
             <LabelList
               dataKey="count"

@@ -2,7 +2,7 @@
 
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
 import { useGetGeographyQuery } from "@/lib/api/endpoints/geographyApi";
-import { USE_API_FILTERS } from "@/lib/programme/config";
+import { USE_API_CAMPS, USE_API_DASHBOARD, USE_API_FILTERS } from "@/lib/programme/config";
 import { apiErrorMessage } from "@/lib/api/errors";
 import type { OverviewData } from "@/types/overview";
 import type { GeographyPanelProps } from "./GeographyPanel";
@@ -23,8 +23,8 @@ export function useProgrammeGeography(sample: SampleReach): GeographyPanelProps 
       return { level: row.level, label: row.label, total: live?.total ?? null, active: live?.active ?? null, inactive: live?.inactive ?? null };
     }),
     dataAsOf: data?.dataAsOf?.replace("T", " ") ?? (error ? "Unavailable" : "—"),
-    // The geo endpoint reports never-synced teams, not the original stale-team metric.
-    staleTeams: null,
+    // The geo endpoint reports never-synced teams, not the stale-team metric; the camps list does, when it is live.
+    staleTeams: USE_API_DASHBOARD && USE_API_CAMPS ? sample.staleTeams : null,
     loading: result.isFetching,
     error,
   };

@@ -20,7 +20,10 @@ function groupRows(
   const total = (code: string) => find(code)?.value ?? null;
   const part = (code: string, n: number) => find(code)?.breakdown?.find((row) => row.code === `${code}.${n}`)?.value ?? null;
   const screenedTotal = total("1.0"), presumptiveTotal = total("1.2"), treatedTotal = total("3.0");
-  return groups.flatMap(({ label, part: n, enumerated }): CascadeGroupRow[] => {
+  // Registered people per group come with the screened split (indicator 1.0); the caller's figure is the fallback.
+  const registeredIn = (n: number, fallback: number | null) => find("1.0")?.breakdown?.find((row) => row.code === `1.0.${n}`)?.enumerated ?? fallback;
+  return groups.flatMap(({ label, part: n, enumerated: fallback }): CascadeGroupRow[] => {
+    const enumerated = registeredIn(n, fallback);
     const screened = part("1.0", n), presumptive = part("1.2", n), treated = part("3.0", n);
     if (screened === null || presumptive === null || treated === null) return [];
     const stages = [
@@ -45,7 +48,8 @@ function monthlyRows(indicators: IndicatorsData): MonthlyProgressRow[] {
   if (!screened) return [];
   return Object.keys(screened).sort().map((key) => ({
     month: `${MONTHS[Number(key.slice(5)) - 1]} ${key.slice(0, 4)}`,
-    enumerated: null, screened: screened[key], cxrDone: cxr?.[key] ?? 0, sputumCollected: null,
+    enumerated: indicators.enumerated?.monthly[key] ?? null, screened: screened[key], cxrDone: cxr?.[key] ?? 0,
+    sputumCollected: indicators.sputumCollectedMonthly?.[key] ?? null,
   }));
 }
 
@@ -64,7 +68,7 @@ export function cascadeModel(
   // Registered people by sex = screened + not yet screened (the two add up to the registered total).
   const registered = (n: number, notScreened: number | undefined) =>
     unscreened && notScreened !== undefined && screenedBySex(n) !== undefined ? screenedBySex(n)! + notScreened : null;
-  const enumeratedTotal = unscreened?.enumerated ?? null;
+  const enumeratedTotal = indicators?.enumerated?.total ?? unscreened?.enumerated ?? null;
   const rows = (sources.districts?.rows ?? []).map((row, index) => {
     const state = row.parentName ?? "";
     if (!states.has(state)) states.set(state, index);
@@ -81,7 +85,7 @@ export function cascadeModel(
       { label: "Male", part: 1, enumerated: registered(1, unscreened?.male) },
       { label: "Female", part: 2, enumerated: registered(2, unscreened?.female) },
     ]) : [],
-    // Registered people by age are not available, so the age panel shows no enumerated or coverage.
+    // Registered people by age come with the screened split when the API sends them; otherwise the panel shows none.
     byAge: indicators ? groupRows(indicators, enumeratedTotal, [
       { label: "0–15 years", part: 3, enumerated: null },
       { label: "16 years and above", part: 4, enumerated: null },
