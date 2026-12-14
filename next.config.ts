@@ -1,9 +1,10 @@
+﻿
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   basePath: "/tbmja-dashboard",
-  output: "standalone",
-
+  output: "export",
+  trailingSlash: true,
   turbopack: {
     rules: {
       "*.css": {

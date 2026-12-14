@@ -112,7 +112,7 @@ export function BeneficiariesPage() {
                     </td>
                     <td className="px-4 py-2 text-right">
                       <button
-                        onClick={() => router.push(`/beneficiaries/${row.beneficiaryId}`)}
+                        onClick={() => router.push(`/beneficiaries/profile?id=${encodeURIComponent(row.beneficiaryId)}`)}
                         className="text-[11.5px] font-medium text-primary hover:underline"
                       >
                         Profile →
