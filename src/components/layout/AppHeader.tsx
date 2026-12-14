@@ -79,7 +79,8 @@ export function AppHeader({
         aria-label="Dashboard views"
       >
         {TABS.filter((tab) => canAccess(session, tab.screen)).map((tab) => {
-          const active = pathname === tab.href;
+          // A static export serves pages with a trailing slash (/overview/); the tab list has none.
+          const active = pathname.replace(/\/+$/, "") === tab.href;
           return (
             <Link
               key={tab.href}

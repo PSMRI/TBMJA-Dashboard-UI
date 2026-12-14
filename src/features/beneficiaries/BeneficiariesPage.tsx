@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/Input";
 import { formatIndianNumber } from "@/lib/utils/format";
 import { FOLLOWUP_OUTCOME_LABELS } from "@/lib/programme/followupOutcomes";
 import type { BeneficiaryRow } from "@/types/beneficiaries";
+import { profileHref } from "@/lib/programme/routes";
 
 const TONE: Record<BeneficiaryRow["statusTone"], string> = {
   neutral: "bg-base text-ink-2",
@@ -120,7 +121,7 @@ export function BeneficiariesPage() {
                     </td>
                     <td className="px-4 py-2 text-right">
                       <button
-                        onClick={() => router.push(`/beneficiaries/${row.beneficiaryId}`)}
+                        onClick={() => router.push(profileHref(row.beneficiaryId))}
                         className="text-[11.5px] font-medium text-primary hover:underline"
                       >
                         Profile →

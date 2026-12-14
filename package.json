@@ -5,6 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
+    "build:export": "NEXT_OUTPUT=export next build",
     "start": "next start",
     "lint": "eslint",
     "test:api": "node --require recharts --import ./scripts/register-typescript.mjs --test tests/*.test.mjs"
