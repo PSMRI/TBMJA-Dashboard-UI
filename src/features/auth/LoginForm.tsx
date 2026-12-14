@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
 import { Card } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
@@ -15,8 +15,12 @@ export function LoginForm() {
   const dispatch = useAppDispatch();
   const status = useAppSelector((state) => state.auth.status);
   const error = useAppSelector((state) => state.auth.error);
+  const session = useAppSelector((state) => state.auth.session);
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+
+  // A session resumed from the cookie (e.g. after a refresh) skips the form.
+  useEffect(() => { if (USE_API_AUTH && session) router.replace("/overview"); }, [session, router]);
 
   async function handleSubmit(e: FormEvent) {
     e.preventDefault();

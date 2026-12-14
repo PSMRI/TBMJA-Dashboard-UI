@@ -1,5 +1,10 @@
-/** Temporary bootstrap for browser requests until Java login is integrated. */
-const bootstrapToken = process.env.NEXT_PUBLIC_API_JWT_TOKEN?.trim() || null;
+import { USE_API_AUTH } from "@/lib/programme/config";
+
+/**
+ * Temporary shared token for development. It is readable in the browser bundle, so it is ignored
+ * whenever real sign-in is on: the only token then is the one the login service returned.
+ */
+const bootstrapToken = USE_API_AUTH ? null : process.env.NEXT_PUBLIC_API_JWT_TOKEN?.trim() || null;
 let clientToken: string | null | undefined;
 
 /** Tokens set after login take precedence; clearing one never restores the bootstrap. */

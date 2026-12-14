@@ -4,17 +4,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import type { Session } from "@/types/session";
+import { canAccess, type Screen } from "@/lib/access/access";
 
-const TABS = [
-  { href: "/overview", name: "Overview", purpose: "Where we stand" },
-  { href: "/villages", name: "Villages", purpose: "Camps and coverage" },
-  { href: "/screening", name: "Screening", purpose: "Who was screened, who was not" },
-  { href: "/needs-action", name: "Needs action", purpose: "Who to follow up today" },
-  { href: "/cascade", name: "Cascade analysis", purpose: "Benchmarks & breakdowns" },
-  { href: "/fcsds", name: "FCSDS report", purpose: "Monthly reporting tool" },
-  { href: "/beneficiaries", name: "Beneficiaries", purpose: "Search & full profile" },
-  { href: "/teams-data", name: "Teams & data", purpose: "Freshness & user admin" },
-] as const;
+const TABS: readonly { href: string; screen: Screen; name: string; purpose: string }[] = [
+  { href: "/overview", screen: "overview", name: "Overview", purpose: "Where we stand" },
+  { href: "/villages", screen: "villages", name: "Villages", purpose: "Camps and coverage" },
+  { href: "/screening", screen: "screening", name: "Screening", purpose: "Who was screened, who was not" },
+  { href: "/needs-action", screen: "needs-action", name: "Needs action", purpose: "Who to follow up today" },
+  { href: "/cascade", screen: "cascade", name: "Cascade analysis", purpose: "Benchmarks & breakdowns" },
+  { href: "/fcsds", screen: "fcsds", name: "FCSDS report", purpose: "Monthly reporting tool" },
+  { href: "/beneficiaries", screen: "beneficiaries", name: "Beneficiaries", purpose: "Search & full profile" },
+  { href: "/teams-data", screen: "teams-data", name: "Teams & data", purpose: "Freshness & user admin" },
+];
 
 export function AppHeader({
   session,
@@ -77,7 +78,7 @@ export function AppHeader({
         role="tablist"
         aria-label="Dashboard views"
       >
-        {TABS.map((tab) => {
+        {TABS.filter((tab) => canAccess(session, tab.screen)).map((tab) => {
           const active = pathname === tab.href;
           return (
             <Link

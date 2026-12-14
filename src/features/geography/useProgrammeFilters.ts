@@ -4,7 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useAppDispatch } from "@/lib/hooks/redux";
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
 import { useGetFiltersQuery } from "@/lib/api/endpoints/filtersApi";
-import { USE_API_FILTERS } from "@/lib/programme/config";
+import { APPLY_SESSION_SCOPE, USE_API_FILTERS } from "@/lib/programme/config";
 import { GEOGRAPHY_FIELDS } from "@/lib/programme/geography";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { geographyOptions } from "@/lib/data/select";
@@ -27,7 +27,7 @@ export function useProgrammeFilters(): FilterBarProps {
 
   const result = useGetFiltersQuery(query.context, { skip: query.skip });
   const data = query.validationError ? undefined : result.currentData;
-  const scope = USE_API_FILTERS ? NATIONAL : session?.scope ?? NATIONAL;
+  const scope = APPLY_SESSION_SCOPE ? session?.scope ?? NATIONAL : NATIONAL;
   const sampleOptions = useMemo(() => USE_API_FILTERS ? EMPTY_OPTIONS : geographyOptions(scope, filters), [scope, filters]);
   const options = USE_API_FILTERS ? data?.options ?? EMPTY_OPTIONS : sampleOptions;
   const error = USE_API_FILTERS ? query.validationError ?? (result.isError ? apiErrorMessage(result.error) : null) : null;
@@ -61,6 +61,6 @@ export function useProgrammeFilters(): FilterBarProps {
     onCampStatusChange: (status) => { dispatch(setCampStatus(status)); },
     onRangeChange: (range) => { dispatch(setCustomRange(range)); },
     onToggleRange: () => setShowRange((value) => !value),
-    onReset: () => { dispatch(resetFilters()); if (!USE_API_FILTERS) dispatch(applyScope(scope)); },
+    onReset: () => { dispatch(resetFilters()); if (APPLY_SESSION_SCOPE) dispatch(applyScope(scope)); },
   };
 }

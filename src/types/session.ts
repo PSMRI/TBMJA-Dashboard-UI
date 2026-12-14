@@ -1,3 +1,5 @@
+import type { Screen } from "@/lib/access/screens";
+
 export type Role =
   | "NATIONAL_ADMIN"
   | "STATE_ADMIN"
@@ -31,6 +33,8 @@ export interface Session {
   name: string;
   /** Null when the sign-in source (the live login service) does not name a dashboard role. */
   role: Role | null;
+  /** Screens the user may open. Left out when nothing narrows them (see lib/access). */
+  permissions?: Screen[];
   scopeLabel: string;
   scope: Scope;
 }

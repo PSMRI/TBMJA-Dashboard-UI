@@ -1,3 +1,4 @@
+import { resolveAccess } from "@/lib/access/access";
 import type { LoginData } from "../contracts/auth";
 import { identifier, optionalText, record, text } from "./validation";
 
@@ -33,9 +34,9 @@ export function parseLogin(raw: unknown): LoginData {
   const designation = data.designation && typeof data.designation === "object"
     ? optionalText((data.designation as Record<string, unknown>).designationName) : null;
   return {
-    userId, username, token: text(data.jwtToken, "jwtToken").trim(),
+    userId, username, token: optionalText(data.jwtToken)?.trim() || null, key: optionalText(data.key)?.trim() || null,
     name: tidy(optionalText(data.fullName) ?? "") || username,
     designation: designation ? tidy(designation) || null : null,
-    roles: serviceRoles(data.previlegeObj),
+    roles: serviceRoles(data.previlegeObj), access: resolveAccess(data),
   };
 }
