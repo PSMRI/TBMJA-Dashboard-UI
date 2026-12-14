@@ -38,10 +38,12 @@ export function parseCamps(raw: unknown): CampsData {
       total: count(summary.total, "summary.total"), conducted: count(summary.conducted, "summary.conducted"),
       ongoing: count(summary.ongoing, "summary.ongoing"), villages: count(summary.villages, "summary.villages"),
       teams: count(summary.teams, "summary.teams"), people: count(summary.people, "summary.people"),
+      mopUp: optionalCount(summary.mopUp), mopUpThreshold: optionalCount(summary.mopUpThreshold),
     },
     sync: {
       lastSyncAt: optionalText(sync.lastSyncAt), oldestTeamSyncAt: optionalText(sync.oldestTeamSyncAt),
       teamsNeverSynced: nullableCount(sync.teamsNeverSynced, "teamsNeverSynced"), staleCamps: nullableCount(sync.staleCamps, "staleCamps"),
+      staleTeams: optionalCount(sync.staleTeams),
     },
   };
 }
@@ -67,7 +69,7 @@ export function parseVillageCamp(raw: unknown): VillageCampData {
     }),
     camp: {
       status: camp.status, statusLabel: camp.statusLabel,
-      startDate: optionalText(camp.startDate), endDate: optionalText(camp.endDate),
+      startDate: optionalText(camp.startDate), endDate: optionalText(camp.endDate), lastVisitDate: optionalText(camp.lastVisitDate),
       actualDays: nullableCount(camp.actualDays, "actualDays"), estimatedDays: nullableCount(camp.estimatedDays, "estimatedDays"),
       reason: optionalText(camp.reasonNotConducted), peopleSeen: count(camp.peopleSeen, "peopleSeen"),
     },

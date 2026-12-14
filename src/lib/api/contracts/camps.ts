@@ -20,9 +20,17 @@ export interface Camp {
 
 export interface CampsData {
   camps: Camp[];
-  summary: { total: number; conducted: number; ongoing: number; villages: number; teams: number; people: number };
+  summary: {
+    total: number; conducted: number; ongoing: number; villages: number; teams: number; people: number;
+    /** Villages whose finished camp closed below the threshold. Null until the API sends it. */
+    mopUp: number | null; mopUpThreshold: number | null;
+  };
   period: { from: string | null; to: string | null };
-  sync: { lastSyncAt: string | null; oldestTeamSyncAt: string | null; teamsNeverSynced: number | null; staleCamps: number | null };
+  sync: {
+    lastSyncAt: string | null; oldestTeamSyncAt: string | null; teamsNeverSynced: number | null; staleCamps: number | null;
+    /** Distinct camp teams with a stale camp. Null until the API sends it. */
+    staleTeams: number | null;
+  };
 }
 
 export interface VillageCampData {
@@ -33,6 +41,8 @@ export interface VillageCampData {
   period: { from: string | null; to: string | null };
   camp: {
     status: string; statusLabel: string; startDate: string | null; endDate: string | null;
+    /** The last day a team visited so far; the end date stays blank while the camp is ongoing. */
+    lastVisitDate: string | null;
     actualDays: number | null; estimatedDays: number | null; reason: string | null; peopleSeen: number;
   };
   households: number | null;

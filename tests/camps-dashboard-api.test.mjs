@@ -6,10 +6,12 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as fixture from "./fixtures/camps-dashboard.mjs";
 import { INITIAL_FILTERS } from "../src/types/filters.ts";
 import { parseCamps, parseVillageCamp } from "../src/lib/api/adapters/campsAdapter.ts";
-import { parseAnalysis, parseBreakdown, parseCoverage, parseIndicators, parseMatrix, parseOutcomes, parseUnscreened, parseWeekly } from "../src/lib/api/adapters/dashboardAdapter.ts";
+import { parseAnalysis, parseBreakdown, parseCoverage, parseFollowup, parseIndicators, parseMatrix, parseOutcomes, parseUnscreened, parseWeekly } from "../src/lib/api/adapters/dashboardAdapter.ts";
 import { campsModel } from "../src/features/villages/campsModel.ts";
 import { matrixModel } from "../src/features/matrix/matrixModel.ts";
 import { dashboardModel } from "../src/features/overview/dashboardModel.ts";
+import { needsActionModel } from "../src/features/needs-action/needsActionModel.ts";
+import { QueueCard } from "../src/components/panels/QueueCard.tsx";
 import { cascadeModel } from "../src/features/cascade/cascadeModel.ts";
 import { indicatorsModel } from "../src/features/fcsds/indicatorsModel.ts";
 import { CampSummary } from "../src/features/villages/CampSummary.tsx";
@@ -43,6 +45,7 @@ const cases = [
   ["getCoverage", "/api/dashboard/coverage", fixture.coverage],
   ["getWeekly", "/api/dashboard/weekly", fixture.weekly],
   ["getAnalysis", "/api/dashboard/analysis", fixture.analysis],
+  ["getFollowup", "/api/dashboard/followup", fixture.followup],
 ];
 const context = { params: { state: "5", district: "151", tu: "1352", facility: "165126", village: "6677", team: "403", from: "2026-09-01", to: "2026-11-30", campStatus: "CONDUCTED" }, sessionKey: "user-a" };
 const endpoint = (name) => campsApi.endpoints[name] ?? dashboardApi.endpoints[name];
@@ -170,7 +173,7 @@ test("weekly uses structured dates/counts and discards server SVG; unknown serie
 
 test("outcomes extras feed the Overview, and stay null when the API omits or malforms them", () => {
   const extras = { sputumCollected: 8213, change: { screened: -96.7, cxr: 9.1, presumptive: 6.8, tbDetected: -2.1, treated: 3.5 },
-    tbFound: { bacteriologicallyConfirmed: 4263, rifampicinResistant: 1872, clinicallyDiagnosed: null } };
+    tbFound: { bacteriologicallyConfirmed: 4263, rifampicinResistant: 1872, drugSensitive: 2391, clinicallyDiagnosed: null } };
   const outcomes = parseOutcomes({ ...fixture.outcomes, ...extras });
   assert.deepEqual(outcomes.change, extras.change);
   assert.deepEqual(outcomes.tbFound, extras.tbFound);
@@ -463,4 +466,61 @@ test("FCSDS requests follow the period buttons like every other page", async () 
   await withRequests(respond, async (_request, store) => {
     assert.deepEqual(hookResult(useProgrammeIndicators, store).context.params, { from: "2026-10-01", to: "2026-11-30" });
   }, { ...INITIAL_FILTERS, period: "Custom", from: "2026-10-01", to: "2026-11-30" });
+});
+
+test("Needs action shows the live counts and marks everything the follow-up API does not send as unavailable", () => {
+  const model = needsActionModel(parseFollowup(fixture.followup));
+  const byId = Object.fromEntries(model.queues.map((queue) => [queue.id, queue]));
+  assert.deepEqual(model.queues.map((queue) => [queue.id, queue.count]), [
+    ["diagnosed-not-on-treatment", null], ["rr-mdr-not-started", 1612], ["naat-pending", 2847], ["followup-overdue", null],
+  ]);
+  assert.equal(byId["naat-pending"].over14Days, null);
+  assert.deepEqual([byId["naat-pending"].ageing, byId["naat-pending"].rows], [[], []]);
+  assert.match(byId["naat-pending"].unavailable, /on the Beneficiaries page/);
+  assert.equal(byId["naat-pending"].href, "/beneficiaries?outcome=noNaat");
+  // No due dates exist in the database, so this queue is never filled and never holds the badge back.
+  assert.deepEqual([byId["followup-overdue"].untracked, byId["followup-overdue"].count], [true, null]);
+  assert.match(byId["followup-overdue"].unavailable, /Not tracked/);
+  assert.match(byId["rr-mdr-not-started"].rule, /4\.1 less 5\.0/);
+  assert.equal(byId["diagnosed-not-on-treatment"].unavailable, "Not available from the API yet.");
+  const panels = Object.fromEntries(model.supportingLists.map((panel) => [panel.id, panel]));
+  assert.match(panels["sputum-not-collected"].subtitle, /104 people in all/);
+  assert.match(panels["cxr-not-done"].subtitle, /624 people in all/);
+  assert.match(panels["sputum-not-collected"].unavailable, /split is not available/);
+  assert.match(panels["block-team-followup"].unavailable, /split is not available/);
+  for (const id of ["teams-not-synced", "mopup-candidates"]) assert.equal(panels[id].unavailable, "Not available from the API yet.");
+  assert.deepEqual(model.teamBacklog, []);
+  // The cards render without placeholders leaking as text.
+  for (const queue of model.queues) assert.doesNotMatch(renderToStaticMarkup(createElement(QueueCard, { queue })), /NaN|Infinity|undefined|null/);
+});
+
+test("Needs action fills waiting bands, people and areas once the API sends them, and drops incomplete rows", () => {
+  const person = (extra = {}) => ({ beneficiaryId: "281000001", name: "B•••• T•••", age: 41, sex: "Female", village: "Hiroli", team: "GDC-B1 Block Team", since: "2026-09-08", waitingDays: 79, detail: "Bact", ...extra });
+  const raw = {
+    lists: [
+      { key: "noTx", label: "x", count: 66, over14Days: 20, ageing: { "0-7": 31, "8-14": 12, "15-30": 4, "31+": 19 }, rows: [person(), person({ name: undefined }), person({ beneficiaryId: "2", age: null, sex: null })] },
+      { key: "noSputum", label: "x", count: 104 },
+    ],
+    ageingBuckets: ["0-7", "8-14", "15-30", "31+"],
+    byDistrict: [{ districtId: 7, districtName: "Prn", noSputum: 97, noCxr: 4, total: 101 }, { districtId: 8, districtName: "Ndb", noSputum: 100 }, { districtId: 9 }, { districtName: "no id", noSputum: 5 }],
+    teamBacklog: [{ teamId: 403, teamName: "Van 1", noTx: 10, total: 30 }, { teamId: 404, teamName: "Van 2", noTx: 25, total: 12 }],
+    reportingAsOf: "2026-12-10 17:01:00",
+  };
+  const model = needsActionModel(parseFollowup(raw));
+  const queue = model.queues[0];
+  assert.deepEqual([queue.count, queue.over14Days, queue.unavailable], [66, 20, undefined]);
+  assert.deepEqual(queue.ageing.map((band) => [band.label, band.count]), [["0–7 d", 31], ["8–14 d", 12], ["15–30 d", 4], ["31+ d", 19]]);
+  assert.deepEqual(queue.rows.map((row) => [row.beneficiaryId, row.since, row.sex, row.age]), [["281000001", "8 Sep", "F", 41], ["2", "8 Sep", null, null]]);
+  const html = renderToStaticMarkup(createElement(QueueCard, { queue }));
+  assert.match(html, /281000001 · 41 F/);
+  assert.doesNotMatch(html, /NaN|Infinity|undefined|null/);
+  const panels = Object.fromEntries(model.supportingLists.map((panel) => [panel.id, panel]));
+  // Areas without an ID are dropped; the rest are largest first, with their share of the list.
+  assert.deepEqual(panels["sputum-not-collected"].rows.map((row) => [row.name, row.context, row.value]), [["Ndb", "96%", "100"], ["Prn", "93%", "97"]]);
+  assert.equal(panels["sputum-not-collected"].unavailable, undefined);
+  assert.deepEqual(panels["block-team-followup"].rows.map((row) => [row.name, row.context, row.value]), [["Van 1", "10", "30"], ["Van 2", "25", "12"]]);
+  assert.deepEqual(model.teamBacklog, [{ team: "Van 2", count: 25 }, { team: "Van 1", count: 10 }]);
+  // Bands that are not all numbers are ignored rather than half drawn.
+  assert.deepEqual(parseFollowup({ lists: [{ key: "a", label: "a", count: 1, ageing: { "0-7": 1 } }], ageingBuckets: ["0-7", "8-14"] }).lists[0].ageing, null);
+  assert.throws(() => parseFollowup({ lists: [{ key: "a", label: "a", count: 1 }, { key: "a", label: "a", count: 2 }] }), /unique keys/);
 });

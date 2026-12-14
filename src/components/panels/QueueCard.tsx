@@ -1,4 +1,5 @@
 import { clsx } from "clsx";
+import Link from "next/link";
 import { AgeingHistogram } from "@/components/charts/AgeingHistogram";
 import { formatIndianNumber } from "@/lib/utils/format";
 import type { NeedsActionQueue } from "@/types/needsAction";
@@ -16,23 +17,30 @@ export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
       <header className="flex items-start justify-between gap-3 border-b border-line-soft px-4 py-3">
         <div className="min-w-0">
           <h2 className="text-[13.5px] font-semibold">{queue.title}</h2>
-          <p className="text-[11.5px] text-ink-3">{queue.subtitle}</p>
+          <p className="text-[11.5px] text-ink-3" title={queue.rule}>{queue.subtitle}</p>
         </div>
         <div className="shrink-0 text-right">
           <div className={clsx("text-[26px] font-semibold leading-none tnum", tone)}>
             {formatIndianNumber(queue.count)}
           </div>
-          <div className={clsx("mt-1 text-[11px] font-medium", tone)}>
-            {formatIndianNumber(queue.over14Days)} waiting &gt;14 days
-          </div>
+          {queue.over14Days !== null && (
+            <div className={clsx("mt-1 text-[11px] font-medium", tone)}>
+              {formatIndianNumber(queue.over14Days)} waiting &gt;14 days
+            </div>
+          )}
         </div>
       </header>
 
-      <div className="border-b border-line-soft px-4 pb-1 pt-1">
-        <div className="text-[11px] text-ink-3">How long they have been waiting</div>
-        <AgeingHistogram buckets={queue.ageing} />
-      </div>
+      {queue.ageing.length > 0 && (
+        <div className="border-b border-line-soft px-4 pb-1 pt-1">
+          <div className="text-[11px] text-ink-3">How long they have been waiting</div>
+          <AgeingHistogram buckets={queue.ageing} />
+        </div>
+      )}
 
+      {queue.unavailable ? (
+        <p className="px-4 py-6 text-center text-[12px] text-ink-3">{queue.unavailable}</p>
+      ) : (
       <div className="overflow-x-auto px-4 py-2">
         <table className="w-full text-[12.5px]">
           <thead>
@@ -50,7 +58,7 @@ export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
                 <td className="py-1.5 pr-2">
                   <div className="font-medium">{person.maskedName}</div>
                   <div className="text-[11px] text-ink-3">
-                    {person.beneficiaryId} · {person.age} {person.sex}
+                    {person.age !== null && person.sex !== null ? <>{person.beneficiaryId} · {person.age} {person.sex}</> : person.beneficiaryId}
                   </div>
                 </td>
                 <td className="py-1.5 pr-2">
@@ -67,6 +75,7 @@ export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
           </tbody>
         </table>
       </div>
+      )}
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-line-soft px-4 py-2">
         <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3">
@@ -80,12 +89,20 @@ export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
             </span>
           ))}
         </div>
-        <div className="flex items-center gap-3 text-[11.5px] font-medium">
-          <button className="text-primary hover:underline">Download CSV</button>
-          <button className="text-primary hover:underline">
-            All {formatIndianNumber(queue.count)} →
-          </button>
-        </div>
+        {queue.href ? (
+          <div className="flex items-center gap-3 text-[11.5px] font-medium">
+            <Link href={queue.href} className="text-primary hover:underline">
+              All {formatIndianNumber(queue.count)} →
+            </Link>
+          </div>
+        ) : !queue.unavailable && (
+          <div className="flex items-center gap-3 text-[11.5px] font-medium">
+            <button className="text-primary hover:underline">Download CSV</button>
+            <button className="text-primary hover:underline">
+              All {formatIndianNumber(queue.count)} →
+            </button>
+          </div>
+        )}
       </div>
     </section>
   );

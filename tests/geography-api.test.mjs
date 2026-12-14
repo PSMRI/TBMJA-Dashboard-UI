@@ -257,6 +257,8 @@ test("API reach counts match stable levels despite different labels and row orde
     const sample = {
       ...originalReachProps,
       reach: originalReachProps.reach.toReversed().map((row) => ({ ...row, label: `Renamed ${row.level}` })),
+      // The live Overview model supplies the stale-team count from the camps list.
+      staleTeams: 3,
     };
     let props;
     function Probe() { props = useProgrammeGeography(sample); return null; }
@@ -267,7 +269,8 @@ test("API reach counts match stable levels despite different labels and row orde
     assert.equal(tu.active, 3);
     assert.equal(props.reach.find((row) => row.level === "facility").total, 942);
     assert.equal(props.reach.find((row) => row.level === "village").total, null);
-    assert.equal(props.staleTeams, null);
+    // The geo endpoint has no stale-team metric; the count shown is the camps list's, passed in with the Overview data.
+    assert.equal(props.staleTeams, 3);
   });
 });
 

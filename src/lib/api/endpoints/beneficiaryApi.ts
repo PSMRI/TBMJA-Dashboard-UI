@@ -9,8 +9,8 @@ import type { BeneficiaryExportQuery, BeneficiaryListData, BeneficiaryListQuery 
 import type { ApiQueryParams } from "../queryParams";
 
 /** Shared by the list and its CSV export, so the file always matches what is on screen. */
-export function beneficiaryParams({ params, q, view }: BeneficiaryExportQuery): ApiQueryParams {
-  return { ...params, ...(q ? { q } : {}), ...(view ? { view } : {}) };
+export function beneficiaryParams({ params, q, view, outcome }: BeneficiaryExportQuery): ApiQueryParams {
+  return { ...params, ...(q ? { q } : {}), ...(view ? { view } : {}), ...(outcome ? { outcome } : {}) };
 }
 
 export const beneficiaryApi = baseApi.injectEndpoints({

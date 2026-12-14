@@ -48,7 +48,7 @@ export function profileModel(p: BeneficiaryProfileData): BeneficiaryProfile {
       group("Household and contacts", [...p.householdInfo, ...contacts]),
     ],
     provenance: {
-      capturedBy: find(p.audit, "Captured by"), role: MISSING,
+      capturedBy: find(p.audit, "Captured by"), role: find(p.audit, "Captured by role"),
       device: [find(p.audit, "Device (van laptop serial)"), find(p.audit, "Van ID") === MISSING ? "" : `Van ${find(p.audit, "Van ID")}`].filter((x) => x && x !== MISSING).join(" · ") || MISSING,
       capturedAt: find(p.audit, "Captured at"), syncedAt: find(p.audit, "Synced to central"),
     },

@@ -12,3 +12,8 @@ export const PROGRAMME_START_DATE = process.env.NEXT_PUBLIC_PROGRAMME_START_DATE
 export const USE_API_CAMPS = (process.env.NEXT_PUBLIC_CAMPS_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
 export const USE_API_DASHBOARD = (process.env.NEXT_PUBLIC_DASHBOARD_SOURCE ?? (API_BASE_URL ? "api" : "demo")) === "api";
 
+
+/** Real sign-in against the login service. Demo (default) keeps the sample accounts. */
+export const USE_API_AUTH = process.env.NEXT_PUBLIC_AUTH_SOURCE === "api";
+/** Whether the signed-in user's scope pins the filters: sample accounts always do, live ones when sign-in is real. */
+export const APPLY_SESSION_SCOPE = !USE_API_FILTERS || USE_API_AUTH;

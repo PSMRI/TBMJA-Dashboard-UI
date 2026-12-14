@@ -1,18 +1,3 @@
-﻿
-import type { NextConfig } from "next";
+import { createNextConfig } from "./src/lib/build/nextConfig";
 
-const nextConfig: NextConfig = {
-  basePath: "/tbmja-dashboard",
-  output: "export",
-  trailingSlash: true,
-  turbopack: {
-    rules: {
-      "*.css": {
-        loaders: ["@tailwindcss/turbopack"],
-        as: "*.css",
-      },
-    },
-  },
-};
-
-export default nextConfig;
+export default createNextConfig();

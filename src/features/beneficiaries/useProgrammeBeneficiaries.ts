@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { useAppSelector } from "@/lib/hooks/redux";
 import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
@@ -21,10 +22,13 @@ export function useProgrammeBeneficiaries() {
   const [pageState, setPageState] = useState({ key: "", page: 0 });
   const q = useDebouncedValue(search.trim(), 300);
   const { params, sessionKey } = query.context;
-  // Any change to the filters, search or chip returns to the first page without an effect.
-  const key = JSON.stringify([params, view, q]);
+  // A follow-up list opened from Needs action (`?outcome=noTx`); only the live list understands it.
+  const linked = useSearchParams().get("outcome");
+  const outcome = USE_API_DASHBOARD ? linked : null;
+  // Any change to the filters, search, chip or list returns to the first page without an effect.
+  const key = JSON.stringify([params, view, q, outcome]);
   const page = pageState.key === key ? pageState.page : 0;
-  const args = useMemo(() => ({ params, sessionKey, q, view, page }), [params, sessionKey, q, view, page]);
+  const args = useMemo(() => ({ params, sessionKey, q, view, outcome, page }), [params, sessionKey, q, view, outcome, page]);
   const list = useGetBeneficiariesQuery(args, { skip: query.skip });
   const [runExport, exportResult] = useExportBeneficiariesMutation();
   useSampleFallback(USE_API_DASHBOARD, query, loadBeneficiaries);
@@ -39,7 +43,7 @@ export function useProgrammeBeneficiaries() {
     return {
       data, status: sample.status, error: sample.error, fetching: false, search, setSearch: setSearchState,
       view: view ?? sample.data?.chips[0]?.id ?? null, setView: setViewState, page: 0, pages: null, setPage: () => undefined,
-      exportCsv: null, exporting: false, exportError: null,
+      exportCsv: null, exporting: false, exportError: null, outcome: null,
     };
   }
 
@@ -54,10 +58,10 @@ export function useProgrammeBeneficiaries() {
     view: view ?? current?.chips[0]?.id ?? null, setView: setViewState,
     page, pages: current?.pages ?? null, setPage: (next: number) => setPageState({ key, page: next }),
     exportCsv: async () => {
-      const file = await runExport({ params, sessionKey, q, view }).unwrap();
+      const file = await runExport({ params, sessionKey, q, view, outcome }).unwrap();
       saveTextFile(file, "beneficiaries.csv");
     },
-    exporting: exportResult.isLoading,
+    exporting: exportResult.isLoading, outcome,
     exportError: exportResult.isError ? apiErrorMessage(exportResult.error) : null,
   };
 }

@@ -29,6 +29,8 @@ export interface BeneficiaryListQuery {
   q: string;
   /** A filter chip id from the API; empty means the default view. */
   view: string | null;
+  /** A follow-up list to open (for example `noTx`); empty means everyone. */
+  outcome?: string | null;
   /** Zero-based page. */
   page: number;
 }

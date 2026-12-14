@@ -31,6 +31,8 @@ export interface VillageSummary {
   enumeratedPopulation: number;
   campStart: string | null;
   campEnd: string | null;
+  /** The last day a team visited so far; shown while the camp is ongoing and has no end date. */
+  lastVisitDate?: string | null;
   estimatedCampDays: number | null;
   actualCampDays: number | null;
   screened: number;

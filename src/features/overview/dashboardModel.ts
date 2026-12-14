@@ -1,5 +1,5 @@
 import type { CampsData } from "@/lib/api/contracts/camps";
-import type { AnalysisData, BreakdownData, IndicatorsData, UnscreenedData, WeeklyData } from "@/lib/api/contracts/dashboard";
+import type { AnalysisData, BreakdownData, IndicatorsData, UnscreenedData, WeeklyData, WeeklyPointData } from "@/lib/api/contracts/dashboard";
 import type { Filters } from "@/types/filters";
 import { ALL_BLOCKS, ALL_DISTRICTS, ALL_PHIS, ALL_STATES } from "@/types/filters";
 import type { OutcomesResponse } from "@/types/live";
@@ -9,6 +9,12 @@ import * as view from "@/lib/programme/overviewPresentation";
 
 const ratio = (n: number | undefined, d: number | undefined) => n !== undefined && d !== undefined && d > 0 ? n / d * 100 : null;
 const band = (n: number | null, aim: number): StatusBand => n === null ? "blue" : n >= aim ? "green" : n >= aim * 0.85 ? "amber" : "red";
+
+/** One weekly series, or nothing: a line with weeks missing would draw a trend the data does not support. */
+function weeklySeries(weeks: WeeklyPointData[], pick: (week: WeeklyPointData) => number | null): number[] {
+  const values = weeks.map(pick);
+  return values.length > 0 && values.every((value): value is number => value !== null) ? values : [];
+}
 
 /** Translate documented measures into the original Overview; absent measures stay null. */
 export function dashboardModel(
@@ -31,8 +37,25 @@ export function dashboardModel(
   const completeCamps = camps && camps.camps.length === camps.summary.total;
   const campCounts: Record<string, number | null> = {
     "not-conducted": completeCamps ? camps.camps.filter((camp) => camp.status === "NOT_CONDUCTED").length : null,
-    ongoing: camps?.summary.ongoing ?? null, conducted: camps?.summary.conducted ?? null, "mop-up": null,
+    ongoing: camps?.summary.ongoing ?? null, conducted: camps?.summary.conducted ?? null, "mop-up": camps?.summary.mopUp ?? null,
   };
+  const weeks = weekly?.weekly ?? [];
+  const trends: Record<string, number[]> = {
+    screened: weeks.map((point) => point.screened),
+    cxr: weeklySeries(weeks, (point) => point.cxr), presumptive: weeklySeries(weeks, (point) => point.presumptive),
+    detected: weeklySeries(weeks, (point) => point.tbDetected), treatment: weeklySeries(weeks, (point) => point.treated),
+  };
+  // Drug-sensitive and resistant TB together make up the confirmed cases. Clinically diagnosed cases are not recorded,
+  // so that slice is left out rather than drawn as zero; the ring waits for both parts it can show.
+  const found = o.tbFound;
+  const ring = view.howTbWasFound;
+  const foundRing = found.drugSensitive !== null && found.rifampicinResistant !== null
+    ? [
+        { ...ring[0], label: "Drug-sensitive TB", value: found.drugSensitive },
+        { ...ring[1], value: found.rifampicinResistant },
+        ...(found.clinicallyDiagnosed !== null ? [{ ...ring[2], value: found.clinicallyDiagnosed }] : []),
+      ]
+    : ring.map((row) => ({ ...row, value: null }));
   const values: Record<string, number | null> = { screened: o.screened, cxr: o.cxr, presumptive: o.presumptive, detected: o.tbDetected, treatment: o.treated };
   const changes: Record<string, number | null> = {
     screened: o.change.screened, cxr: o.change.cxr, presumptive: o.change.presumptive, detected: o.change.tbDetected, treatment: o.change.treated,
@@ -52,10 +75,10 @@ export function dashboardModel(
   const width = (count: number | null) => count === null || !enumerated ? 0 : Math.max(count / enumerated * 100, 18);
   return {
     reach: view.reach.map((row) => ({ ...row, total: null, active: null, inactive: null })),
-    dataAsOf: camps?.sync.lastSyncAt?.replace("T", " ") ?? "—", staleTeams: null,
+    dataAsOf: camps?.sync.lastSyncAt?.replace("T", " ") ?? "—", staleTeams: camps?.sync.staleTeams ?? null,
     kpis: view.kpis.map((row) => ({
       ...row, value: values[row.id], changePct: changes[row.id], subText: subText[row.id],
-      trend: row.id === "screened" ? weekly?.weekly.map((point) => point.screened) ?? [] : [],
+      trend: trends[row.id] ?? [],
     })),
     actionTiles: view.actionTiles.map((row) => ({ ...row, count: campCounts[row.id] })),
     cascadeFunnel: [
@@ -76,10 +99,11 @@ export function dashboardModel(
     benchmarks: view.benchmarks.map((row) => ({
       ...row, value: benchmarkValues[row.id], status: row.id === "positivity" ? "blue" : band(benchmarkValues[row.id], row.benchmark),
     })),
-    weekly: weekly?.weekly.map((point) => ({ week: point.date, screened: point.screened, cxr: null, presumptive: null })) ?? [],
-    weeklyCases: [], detectedTotal: o.tbDetected, presumptiveTotal: o.presumptive,
-    // The API does not establish an exclusive DS/RR/clinical partition for this ring.
-    howTbWasFound: view.howTbWasFound.map((row) => ({ ...row, value: null })),
+    weekly: weeks.map((point) => ({ week: point.date, screened: point.screened, cxr: point.cxr, presumptive: point.presumptive })),
+    weeklyCases: weeks.flatMap((point) => point.tbDetected !== null && point.treated !== null
+      ? [{ week: point.date, detected: point.tbDetected, treated: point.treated }] : []),
+    detectedTotal: o.tbDetected, presumptiveTotal: o.presumptive,
+    howTbWasFound: foundRing,
     presumptiveRoute: view.presumptiveRoute.map((row, index) => ({ ...row, value: index === 0 ? Math.max(o.presumptive - o.abnormalXray, 0) : o.abnormalXray })),
     breakdownLevel: level, breakdownLevelLower: level === "PHI" || level === "TB unit" ? level : level.toLowerCase(),
     // Charts need both measures; an area without a denominator is left out of them, never plotted as 0.
