@@ -1,3 +1,5 @@
+import type { Types } from "@cornerstonejs/core";
+
 /** Raw intensities of a real radiograph, ready for the viewer's window, zoom and pan controls. */
 export interface LoadedPixels {
   pixels: Float32Array;
@@ -54,10 +56,13 @@ function startDicom(): Promise<void> {
 
 async function loadDicom(url: string): Promise<LoadedPixels> {
   await startDicom();
-  const core = await import("@cornerstonejs/core");
+  const loader = (await import("@cornerstonejs/dicom-image-loader")).default;
   const imageId = `wadouri:${url}`;
+  // Loaded straight from the DICOM loader, not through Cornerstone's image cache: the cache drops the failure of
+  // its own copy of the request, which surfaces as an unhandled rejection (a bare XMLHttpRequest) when a link fails.
+  const loading = loader.wadouri.loadImage(imageId) as { promise: Promise<Types.IImage>; decache?: () => void };
   let image;
-  try { image = await core.imageLoader.loadAndCacheImage(imageId); }
+  try { image = await loading.promise; }
   catch { throw new Error(`The DICOM file could not be loaded. ${EXPIRED}`); }
   try {
     if (image.color) throw new Error("Colour DICOM images are not supported.");
@@ -69,7 +74,7 @@ async function loadDicom(url: string): Promise<LoadedPixels> {
     return summarise(pixels, image.columns, image.rows, centre, span, image.invert);
   } finally {
     // The viewer keeps its own copy; do not hold the file twice.
-    core.cache.removeImageLoadObject(imageId);
+    loading.decache?.();
   }
 }
 

@@ -123,3 +123,10 @@ test("the X-ray is the record's DICOM document; the heatmap and unusable documen
   // The file type comes from the content type, not the link text.
   assert.equal(xray([doc({ url: "https://bucket.s3.amazonaws.com/1400?sig=1" })]).kind, "dicom");
 });
+
+test("the radiologist read shows the record's chest X-ray result, and — when the record has none", () => {
+  const documents = [{ orderType: "XRAY_CHEST", contentType: "application/dicom", url: "https://bucket.s3.amazonaws.com/1.dcm?sig=1" }];
+  const read = (cxr) => profileModel(parseBeneficiaryProfile({ ...documented, cxr, documents, documentsViewer: true })).xray.radiologistRead;
+  assert.equal(read({ facts: [["Chest X-ray result", "TB Presumptive"]] }), "TB Presumptive");
+  assert.equal(read({ facts: [] }), "—");
+});

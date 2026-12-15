@@ -17,10 +17,10 @@ const group = (title: string, rows: ProfilePair[]): ProfileGroup =>
   rows.length ? { title, fields: rows.map(field) } : { title, fields: [], unavailable: "Not available" };
 
 /** A record's X-ray: the API sends only the file link, so every detail it does not send reads "—". */
-const xrayStudy = (file: NonNullable<BeneficiaryProfileData["xray"]>): XrayStudy => ({
+const xrayStudy = (file: NonNullable<BeneficiaryProfileData["xray"]>, read: string): XrayStudy => ({
   source: file, studyId: MISSING, seriesId: MISSING, instanceId: MISSING, modality: MISSING, bodyPart: "Chest",
   viewPosition: MISSING, kvp: MISSING, exposure: MISSING, acquiredAt: MISSING, windowCenter: 0, windowWidth: 0,
-  radiologistRead: MISSING, aiVersion: MISSING, findings: [],
+  radiologistRead: read, aiVersion: MISSING, findings: [],
 });
 
 /**
@@ -59,6 +59,6 @@ export function profileModel(p: BeneficiaryProfileData): BeneficiaryProfile {
       device: [find(p.audit, "Device (van laptop serial)"), find(p.audit, "Van ID") === MISSING ? "" : `Van ${find(p.audit, "Van ID")}`].filter((x) => x && x !== MISSING).join(" · ") || MISSING,
       capturedAt: find(p.audit, "Captured at"), syncedAt: find(p.audit, "Synced to central"),
     },
-    xray: p.xray ? xrayStudy(p.xray) : null,
+    xray: p.xray ? xrayStudy(p.xray, find(p.cxr, "Chest X-ray result")) : null,
   };
 }
