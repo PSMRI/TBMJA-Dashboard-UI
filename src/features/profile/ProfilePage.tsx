@@ -16,7 +16,7 @@ const TONE = {
 
 export function ProfilePage({ id }: { id: string }) {
   const router = useRouter();
-  const { data, status, error } = useProgrammeProfile(id);
+  const { data, status, error, refetch } = useProgrammeProfile(id);
 
   if (status === "failed") {
     return (
@@ -63,9 +63,9 @@ export function ProfilePage({ id }: { id: string }) {
             helper="Window, zoom and pan act on pixel values, as a DICOM viewer does"
           />
           <PanelBody>
-            <XrayViewer study={data.xray} />
+            <XrayViewer study={data.xray} onRetry={refetch} />
           </PanelBody>
-          <PanelFooter sources={["TBMJA_Beneficiary_Profile", "qXR v4.0"]} />
+          <PanelFooter sources={data.xray.findings.length ? ["TBMJA_Beneficiary_Profile", "qXR v4.0"] : ["TBMJA_Beneficiary_Profile"]} />
         </Panel>
       )}
 

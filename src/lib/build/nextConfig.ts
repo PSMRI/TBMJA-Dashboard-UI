@@ -17,6 +17,8 @@ type Env = Record<string, string | undefined>;
 export function createNextConfig(env: Env = process.env): NextConfig {
   const base: NextConfig = {
     turbopack: {
+      // The DICOM decoders (WASM) also ship Node code that asks for `fs`; the browser never runs it.
+      resolveAlias: { fs: { browser: "./src/lib/build/emptyModule.js" } },
       rules: {
         "*.css": {
           loaders: ["@tailwindcss/turbopack"],

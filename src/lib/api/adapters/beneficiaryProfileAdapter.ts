@@ -9,6 +9,25 @@ const pairs = (value: unknown): ProfilePair[] => !Array.isArray(value) ? [] : va
 const facts = (value: unknown): ProfilePair[] =>
   value && typeof value === "object" && !Array.isArray(value) ? pairs((value as Record<string, unknown>).facts) : [];
 
+const webLink = (value: unknown): string | null => typeof value === "string" && /^https?:\/\//i.test(value.trim()) ? value.trim() : null;
+
+/**
+ * The chest X-ray to open. The API lists the record's documents with a short-lived link and a content type: the DICOM is
+ * the picture; a PNG/JPEG counts only when it is not the annotated heatmap. Only web links are used, and
+ * `documentsViewer: false` switches the viewer off.
+ */
+function xrayFile(data: Record<string, unknown>): BeneficiaryProfileData["xray"] {
+  if (data.documentsViewer === false) return null;
+  const files = (Array.isArray(data.documents) ? data.documents : []).flatMap((value) => {
+    const doc = value && typeof value === "object" ? value as Record<string, unknown> : {};
+    const url = webLink(doc.url);
+    const type = typeof doc.contentType === "string" ? doc.contentType : "";
+    const kind = /dicom/i.test(type) ? "dicom" as const : /^image\/(png|jpe?g|webp)$/i.test(type) && !/heatmap/i.test(String(doc.label ?? "")) ? "image" as const : null;
+    return doc.orderType === "XRAY_CHEST" && url && kind ? [{ url, kind }] : [];
+  });
+  return files.find((file) => file.kind === "dicom") ?? files[0] ?? null;
+}
+
 export function parseBeneficiaryProfile(raw: unknown): BeneficiaryProfileData {
   const data = record(raw, "beneficiary profile");
   const id = identifier(data.id, "beneficiary.id");
@@ -27,6 +46,6 @@ export function parseBeneficiaryProfile(raw: unknown): BeneficiaryProfileData {
     identity: pairs(data.identity), vitals: pairs(data.vitals), symptoms: pairs(data.symptoms), risks: pairs(data.risks),
     cxr: facts(data.cxr), sputum: facts(data.sputum), culture: facts(data.culture), clinical: pairs(data.clinical),
     wgs: wgs && wgs.length ? wgs : null, other: pairs(data.other), treatment: pairs(data.treatment),
-    householdInfo: pairs(data.householdInfo), contacts, vital: pairs(data.vital), audit: pairs(data.audit),
+    householdInfo: pairs(data.householdInfo), contacts, vital: pairs(data.vital), audit: pairs(data.audit), xray: xrayFile(data),
   };
 }

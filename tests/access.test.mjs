@@ -5,6 +5,8 @@ import { renderToStaticMarkup } from "react-dom/server";
 import * as fixture from "./fixtures/login.mjs";
 
 process.env.TBMJA_TEST_NAVIGATION = "true";
+// The Fleet address is a per-environment setting.
+process.env.NEXT_PUBLIC_FLEET_URL = "https://stoptb.piramalswasthya.org/fleet-api/";
 globalThis.window = {};
 const { resolveAccess, canAccess, screenForPath, pick, SCREENS } = await import("../src/lib/access/access.ts");
 const { ACCESS_CONFIG } = await import("../src/lib/access/accessConfig.ts");
@@ -83,4 +85,17 @@ test("the menu hides pages the session cannot open and leaves the rest as they w
   assert.match(open, /FCSDS report/);
   assert.doesNotMatch(limited, /FCSDS report/);
   assert.match(limited, /Overview/);
+});
+
+test("the menu lists the other modules: Fleet opens its console in a new tab; Inventory, Micro Planning and Admin & masters are inactive placeholders", () => {
+  const props = { dataRefreshedAt: "now", teamsNotSynced: null, totalTeams: null, needsActionBadge: 0 };
+  const html = renderToStaticMarkup(createElement(AppHeader, { ...props, session: DEMO_ACCOUNTS[2] }));
+  for (const name of ["Inventory", "Micro Planning", "Fleet", "Admin &amp; masters"]) assert.match(html, new RegExp(name));
+  assert.match(html, /<a href="https:\/\/stoptb\.piramalswasthya\.org\/fleet-api\/" target="_blank" rel="noopener noreferrer"[^>]*>/);
+  // Placeholders are not links; only the dashboard pages and Fleet are.
+  assert.equal((html.match(/aria-disabled="true"/g) ?? []).length, 3);
+  assert.equal((html.match(/<a href=/g) ?? []).length, 1 + 8);
+  // Roles can hide them like any page.
+  const limited = renderToStaticMarkup(createElement(AppHeader, { ...props, session: { ...DEMO_ACCOUNTS[2], permissions: ["overview"] } }));
+  assert.doesNotMatch(limited, /Fleet|Inventory/);
 });

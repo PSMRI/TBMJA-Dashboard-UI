@@ -20,11 +20,13 @@ export function useProgrammeProfile(id: string) {
     if (!USE_API_DASHBOARD && session) dispatch(loadProfile({ id, filters, scope: session.scope }));
   }, [dispatch, id, filters, session]);
 
-  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error };
+  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refetch: undefined };
   const error = record.isError ? apiErrorMessage(record.error) : null;
   return {
     data: record.currentData ? profileModel(record.currentData) : null,
     status: error ? "failed" as const : record.currentData ? "succeeded" as const : "loading" as const,
     error,
+    // A new request returns new file links; the X-ray viewer's Retry uses it.
+    refetch: record.refetch,
   };
 }

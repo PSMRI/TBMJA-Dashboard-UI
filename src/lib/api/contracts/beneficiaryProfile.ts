@@ -26,4 +26,6 @@ export interface BeneficiaryProfileData {
   contacts: ProfileContact[];
   vital: ProfilePair[];
   audit: ProfilePair[];
+  /** The chest X-ray file to open; null when the API sends none. The link is short-lived, so it is fetched with each record. */
+  xray: { url: string; kind: "dicom" | "image" } | null;
 }

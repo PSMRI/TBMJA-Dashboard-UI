@@ -1,12 +1,20 @@
 "use client";
 
+import { Fragment } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { clsx } from "clsx";
 import type { Session } from "@/types/session";
 import { canAccess, type Screen } from "@/lib/access/access";
+import { FLEET_URL } from "@/lib/programme/config";
 
-const TABS: readonly { href: string; screen: Screen; name: string; purpose: string }[] = [
+/**
+ * A menu item is a dashboard page (`href`), a link out to another app (`external`, opens in a new tab), or neither:
+ * a placeholder for a module that is not built yet. `separated` starts the group of other modules.
+ */
+interface Tab { screen: Screen; name: string; purpose: string; href?: string; external?: string; separated?: boolean }
+
+const TABS: readonly Tab[] = [
   { href: "/overview", screen: "overview", name: "Overview", purpose: "Where we stand" },
   { href: "/villages", screen: "villages", name: "Villages", purpose: "Camps and coverage" },
   { href: "/screening", screen: "screening", name: "Screening", purpose: "Who was screened, who was not" },
@@ -15,7 +23,13 @@ const TABS: readonly { href: string; screen: Screen; name: string; purpose: stri
   { href: "/fcsds", screen: "fcsds", name: "FCSDS report", purpose: "Monthly reporting tool" },
   { href: "/beneficiaries", screen: "beneficiaries", name: "Beneficiaries", purpose: "Search & full profile" },
   { href: "/teams-data", screen: "teams-data", name: "Teams & data", purpose: "Freshness & user admin" },
+  { screen: "inventory", name: "Inventory", purpose: "Coming soon", separated: true },
+  { screen: "micro-planning", name: "Micro Planning", purpose: "Coming soon" },
+  { screen: "fleet", name: "Fleet", purpose: "Camp laptop fleet", external: FLEET_URL },
+  { screen: "admin", name: "Admin & masters", purpose: "Coming soon" },
 ];
+
+const TAB_BASE = "shrink-0 rounded-t-lg px-4 pb-2.5 pt-2 text-left transition-colors";
 
 export function AppHeader({
   session,
@@ -74,26 +88,18 @@ export function AppHeader({
       </div>
 
       <nav
-        className="mx-auto mt-3 flex max-w-7xl gap-1 overflow-x-auto px-4 md:px-6"
+        className="mx-auto mt-3 flex max-w-7xl gap-1 overflow-x-auto px-4 [scrollbar-width:none] md:px-6 [&::-webkit-scrollbar]:hidden"
         role="tablist"
         aria-label="Dashboard views"
       >
         {TABS.filter((tab) => canAccess(session, tab.screen)).map((tab) => {
           // A static export serves pages with a trailing slash (/overview/); the tab list has none.
-          const active = pathname.replace(/\/+$/, "") === tab.href;
-          return (
-            <Link
-              key={tab.href}
-              href={tab.href}
-              role="tab"
-              aria-selected={active}
-              className={clsx(
-                "shrink-0 rounded-t-lg px-4 pb-2.5 pt-2 text-left transition-colors",
-                active ? "bg-base text-ink" : "text-white/80 hover:bg-white/10 hover:text-white"
-              )}
-            >
+          const active = tab.href !== undefined && pathname.replace(/\/+$/, "") === tab.href;
+          const label = (
+            <>
               <div className="flex items-center gap-1.5 text-[13px] font-semibold">
                 {tab.name}
+                {tab.external && <span aria-hidden="true">↗</span>}
                 {tab.href === "/needs-action" && needsActionBadge > 0 && (
                   <span className="rounded-full bg-bad px-1.5 text-[10px] font-bold text-white">
                     {needsActionBadge}
@@ -103,7 +109,20 @@ export function AppHeader({
               <div className={clsx("text-[11px]", active ? "text-ink-3" : "text-white/55")}>
                 {tab.purpose}
               </div>
-            </Link>
+            </>
+          );
+          const live = clsx(TAB_BASE, active ? "bg-base text-ink" : "text-white/80 hover:bg-white/10 hover:text-white");
+          return (
+            <Fragment key={tab.screen}>
+              {tab.separated && <span className="mx-1 w-px shrink-0 self-stretch bg-white/20" aria-hidden="true" />}
+              {tab.href !== undefined ? (
+                <Link href={tab.href} role="tab" aria-selected={active} className={live}>{label}</Link>
+              ) : tab.external ? (
+                <a href={tab.external} target="_blank" rel="noopener noreferrer" role="tab" aria-selected={false} className={live}>{label}</a>
+              ) : (
+                <span role="tab" aria-selected={false} aria-disabled="true" title="Coming soon" className={clsx(TAB_BASE, "cursor-not-allowed text-white/80 opacity-50")}>{label}</span>
+              )}
+            </Fragment>
           );
         })}
       </nav>

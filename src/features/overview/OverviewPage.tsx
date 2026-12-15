@@ -58,7 +58,7 @@ export function OverviewPage() {
     <div className="space-y-4" title={partialError ?? undefined}>
       <DataSourceBanner live={live} />
 
-      <ProgrammeGeography sample={data} onVillagesClick={() => router.push("/villages")} />
+      <ProgrammeGeography sample={data} />
 
       {/* KPI cards */}
       <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
