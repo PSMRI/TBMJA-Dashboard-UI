@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { usePathname } from "next/navigation";
 import { useAppDispatch } from "@/lib/hooks/redux";
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
 import { useGetFiltersQuery } from "@/lib/api/endpoints/filtersApi";
@@ -9,8 +10,9 @@ import { GEOGRAPHY_FIELDS } from "@/lib/programme/geography";
 import { apiErrorMessage } from "@/lib/api/errors";
 import { geographyOptions } from "@/lib/data/select";
 import { CAMP_STATUSES } from "@/lib/data/villages";
-import { applyScope, reconcileGeography, resetFilters, setBlock, setCampStatus, setCustomRange, setDistrict, setPeriod, setPhi, setState, setTeam, setVillage } from "@/store/slices/filtersSlice";
-import { ALL_CAMP_STATUS } from "@/types/filters";
+import { applyScope, reconcileGeography, resetFilters, setBlock, setCampStatus, setCustomRange, setDateBasis, setDistrict, setPeriod, setPhi, setState, setTeam, setVillage } from "@/store/slices/filtersSlice";
+import { filterProfileFor } from "@/lib/programme/filterProfiles";
+import { ALL_CAMP_STATUS, DATE_BASES, type DateBasis } from "@/types/filters";
 import type { Scope } from "@/types/session";
 import type { FilterBarProps } from "@/components/layout/FilterBar";
 import type { GeographyOptions } from "@/lib/api/contracts/filters";
@@ -24,6 +26,7 @@ export function useProgrammeFilters(): FilterBarProps {
   const query = useProgrammeQuery({ enabled: USE_API_FILTERS });
   const { filters, session, today } = query;
   const [showRange, setShowRange] = useState(false);
+  const profile = filterProfileFor(usePathname());
 
   const result = useGetFiltersQuery(query.context, { skip: query.skip });
   const data = query.validationError ? undefined : result.currentData;
@@ -47,10 +50,11 @@ export function useProgrammeFilters(): FilterBarProps {
     .map((control) => control.selectedName ?? control.options.find((option) => option.id === control.value)?.name ?? control.value);
 
   return {
-    controls, period: filters.period, campStatus: filters.campStatus,
+    controls, period: filters.period, periods: profile.periods, campStatus: filters.campStatus,
+    dateBasis: profile.dateBasis ? { value: filters.dateBasis, options: DATE_BASES, onChange: (value) => dispatch(setDateBasis(value as DateBasis)) } : undefined,
     campStatuses: CAMP_STATUSES.map((value) => ({ id: value, name: value })), allCampStatuses: ALL_CAMP_STATUS,
     range: {
-      visible: showRange,
+      visible: showRange || profile.rangeAlways, fixed: profile.rangeAlways,
       from: filters.from ?? (USE_API_FILTERS ? data?.period.from ?? `${today.slice(0, 7)}-01` : "2026-10-01"),
       to: filters.to ?? (USE_API_FILTERS ? data?.period.to ?? today : "2026-11-25"),
     },

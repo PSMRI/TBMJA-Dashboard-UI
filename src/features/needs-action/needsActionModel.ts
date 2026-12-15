@@ -1,3 +1,4 @@
+import type { CampsData } from "@/lib/api/contracts/camps";
 import type { FollowupCounts, FollowupData, FollowupList } from "@/lib/api/contracts/dashboard";
 import type { NeedsActionData, NeedsActionQueue, SupportingList, SupportingListRow } from "@/types/needsAction";
 import { formatIndianNumber } from "@/lib/utils/format";
@@ -24,11 +25,11 @@ const DISTRICT_PANELS = [
 /** The block-team panel, filled from the follow-up API's team backlog. */
 const TEAM_PANEL = { id: "block-team-followup", title: "Follow-up list by block team", subtitle: "What each team lead needs to close", columns: ["Block team", "Awaiting treatment", "Open items"] } as const;
 
-/** Panels the follow-up API has no data for yet. */
-const PENDING_PANELS = [
-  { id: "teams-not-synced", title: "Block teams not synced in 24 h", subtitle: "Their latest field days are missing from the central server", columns: ["Block team", "District", "Last sync"] },
-  { id: "mopup-candidates", title: "Villages finished with screening coverage below 70%", subtitle: "Mop-up round candidates", columns: ["Village", "District", "Coverage"] },
-] as const;
+/** Filled from the camps API's stale team IDs, named from the camps list. */
+const STALE_TEAMS_PANEL = { id: "teams-not-synced", title: "Block teams not synced", subtitle: "Their latest field days are missing from the central server", columns: ["Block team", "District", "Last sync"] } as const;
+
+/** Filled from the camps API's `mopUpVillages`, which carries no district name. */
+const MOPUP_PANEL = { id: "mopup-candidates", title: "Villages finished with screening coverage below 85%", subtitle: "Mop-up round candidates", columns: ["Village", "Screened of enumerated", "Coverage"] } as const;
 
 const NOT_YET = "Not available from the API yet.";
 const NOT_TRACKED = "Not tracked: the database holds no follow-up due dates.";
@@ -40,7 +41,7 @@ const bandLabel = (label: string) => `${label.replace("-", "–")} d`;
 
 function queueFor(definition: (typeof QUEUES)[number], found: FollowupList | undefined): NeedsActionQueue {
   const { id, title, subtitle, severity, detailHeader } = definition;
-  const base = { id, title, subtitle, severity, detailHeader, count: found?.count ?? null, over14Days: found?.over14Days ?? null, sources: [SOURCE], rule: found?.rule ?? undefined };
+  const base = { id, key: definition.key, title, subtitle, severity, detailHeader, count: found?.count ?? null, over14Days: found?.over14Days ?? null, sources: [SOURCE], rule: found?.rule ?? undefined };
   const ageing = found?.ageing?.map((band) => ({ label: bandLabel(band.label), count: band.count })) ?? [];
   if ("tracked" in definition) return { ...base, ageing, rows: [], unavailable: NOT_TRACKED, untracked: true };
   if (!found) return { ...base, ageing, rows: [], unavailable: NOT_YET };
@@ -70,7 +71,9 @@ export function needsActionBadge(queues: NeedsActionQueue[]): number {
 }
 
 /** The follow-up API's lists, laid out as the Needs action page. Anything it does not send is marked unavailable. */
-export function needsActionModel(data: FollowupData): NeedsActionData {
+/** `camps` is optional: the panels it feeds read "not available" until the camps API answers. */
+export function needsActionModel(data: FollowupData, camps?: Pick<CampsData, "camps" | "sync" | "mopUpVillages"> | null): NeedsActionData {
+  const mopUpVillages = camps?.mopUpVillages;
   const byKey = (key: string) => data.lists.find((entry) => entry.key === key);
   /** Areas with open items in one queue, largest first. */
   const topAreas = <T extends { name: string; counts: FollowupCounts }>(areas: T[], queue: keyof FollowupCounts) =>
@@ -81,7 +84,7 @@ export function needsActionModel(data: FollowupData): NeedsActionData {
     const areas = data.byDistrict ? topAreas(data.byDistrict, panel.key) : [];
     const share = (n: number) => found && found.count > 0 ? `${Math.round(n / found.count * 100)}%` : "—";
     return {
-      id: panel.id, title: panel.title, columns: ["District", "Share of all", "People"], sources: [SOURCE],
+      id: panel.id, title: panel.title, columns: ["District", "Share of all", "People"], sources: [SOURCE], explainScope: "byDistrict",
       subtitle: found ? `${panel.subtitle} · ${formatIndianNumber(found.count)} people in all` : panel.subtitle,
       rows: areas.slice(0, TOP_AREAS).map(({ area, n }): SupportingListRow => ({ name: area.name, context: share(n), value: formatIndianNumber(n) })),
       unavailable: !found ? NOT_YET : data.byDistrict ? undefined : NOT_SPLIT,
@@ -89,15 +92,30 @@ export function needsActionModel(data: FollowupData): NeedsActionData {
   });
   const teams = data.teamBacklog ? topAreas(data.teamBacklog, "noTx") : null;
   const teamPanel: SupportingList = {
-    ...TEAM_PANEL, columns: [...TEAM_PANEL.columns], sources: [SOURCE],
+    ...TEAM_PANEL, columns: [...TEAM_PANEL.columns], sources: [SOURCE], explainScope: "teamBacklog",
     rows: [...(data.teamBacklog ?? [])].filter((team) => (team.total ?? 0) > 0).sort((a, b) => (b.total ?? 0) - (a.total ?? 0)).slice(0, TOP_AREAS)
       .map((team): SupportingListRow => ({ name: team.name, context: formatIndianNumber(team.counts.noTx), value: formatIndianNumber(team.total) })),
     unavailable: data.teamBacklog ? undefined : NOT_SPLIT,
   };
-  const pending = PENDING_PANELS.map((panel): SupportingList => ({ ...panel, columns: [...panel.columns] as SupportingList["columns"], rows: [], sources: [SOURCE], unavailable: NOT_YET }));
+  const staleIds = camps?.sync.staleTeamIds;
+  const staleTeams: SupportingList = {
+    ...STALE_TEAMS_PANEL, columns: [...STALE_TEAMS_PANEL.columns], sources: ["camps"],
+    rows: (staleIds ?? []).map((id) => {
+      const camp = camps?.camps.find((entry) => entry.selection.team === id);
+      return { id, name: camp?.names.team ?? `Team ${id}`, district: camp?.names.district ?? "—", syncedAt: camp?.lastSyncAt ?? null };
+    }).sort((a, b) => (a.syncedAt ?? "").localeCompare(b.syncedAt ?? ""))
+      .map((team): SupportingListRow => ({ key: team.id, name: team.name, context: team.district, value: team.syncedAt ? `${dayLabel(team.syncedAt)}, ${team.syncedAt.slice(11, 16)}` : "Never" })),
+    unavailable: !staleIds ? NOT_YET : staleIds.length === 0 ? `Every block team has synced within ${camps?.sync.staleHours ?? 24} h.` : undefined,
+  };
+  const mopUp: SupportingList = {
+    ...MOPUP_PANEL, columns: [...MOPUP_PANEL.columns], sources: ["camps"],
+    rows: [...(mopUpVillages ?? [])].sort((a, b) => (a.coverage ?? 0) - (b.coverage ?? 0)).slice(0, TOP_AREAS)
+      .map((village): SupportingListRow => ({ key: village.id, name: village.name, context: `${formatIndianNumber(village.screened)} of ${formatIndianNumber(village.enumerated)}`, value: village.coverage === null ? "—" : `${Math.round(village.coverage)}%` })),
+    unavailable: !mopUpVillages ? NOT_YET : mopUpVillages.length === 0 ? "No finished villages below the threshold." : undefined,
+  };
   return {
     queues: QUEUES.map((definition) => queueFor(definition, byKey(definition.key))),
     teamBacklog: (teams ?? []).slice(0, TOP_AREAS).map(({ area, n }) => ({ team: area.name, count: n })),
-    supportingLists: [teamPanel, ...district, pending[0], pending[1]],
+    supportingLists: [teamPanel, ...district, staleTeams, mopUp],
   };
 }

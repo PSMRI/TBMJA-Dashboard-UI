@@ -13,6 +13,9 @@ import filtersReducer, { reconcileGeography } from "../src/store/slices/filtersS
 import { FilterBar } from "../src/components/layout/FilterBar.tsx";
 import { GeographyPanel } from "../src/features/geography/GeographyPanel.tsx";
 
+// Hooks read the filter profile of the current screen; these tests run on one that keeps the default filters.
+process.env.TBMJA_TEST_NAVIGATION = "true";
+globalThis.__testLocation = { pathname: "/beneficiaries" };
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
 process.env.NEXT_PUBLIC_FILTERS_SOURCE = "api";
 const { geographyApi } = await import("../src/lib/api/endpoints/geographyApi.ts");
@@ -220,7 +223,8 @@ const originalReachProps = {
   ...originalUi.reach.props,
   reach: originalUi.reach.props.reach.map((row, index) => ({ ...row, level: reachLevels[index] })),
 };
-const filterActions = { onChange() {}, onPeriodChange() {}, onCampStatusChange() {}, onRangeChange() {}, onToggleRange() {}, onReset() {} };
+// The period buttons every screen but Needs action offers.
+const filterActions = { periods: ["Last 7 days", "This month", "This cycle", "Since launch"], onChange() {}, onPeriodChange() {}, onCampStatusChange() {}, onRangeChange() {}, onToggleRange() {}, onReset() {} };
 
 for (const fixture of originalUi.filters) {
   test(`filter bar preserves original ${fixture.name} markup without Redux or API dependencies`, () => {

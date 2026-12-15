@@ -1,10 +1,11 @@
 import { clsx } from "clsx";
+import type { ReactNode } from "react";
 import Link from "next/link";
 import { AgeingHistogram } from "@/components/charts/AgeingHistogram";
 import { formatIndianNumber } from "@/lib/utils/format";
 import type { NeedsActionQueue } from "@/types/needsAction";
 
-export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
+export function QueueCard({ queue, info }: { queue: NeedsActionQueue; /** Optional ⓘ button (see ChartInfo), inside the title. */ info?: ReactNode }) {
   const tone = queue.severity === "bad" ? "text-bad" : "text-[#9a6210]";
 
   return (
@@ -16,7 +17,7 @@ export function QueueCard({ queue }: { queue: NeedsActionQueue }) {
     >
       <header className="flex items-start justify-between gap-3 border-b border-line-soft px-4 py-3">
         <div className="min-w-0">
-          <h2 className="text-[13.5px] font-semibold">{queue.title}</h2>
+          <h2 className="text-[13.5px] font-semibold">{queue.title}{info}</h2>
           <p className="text-[11.5px] text-ink-3" title={queue.rule}>{queue.subtitle}</p>
         </div>
         <div className="shrink-0 text-right">

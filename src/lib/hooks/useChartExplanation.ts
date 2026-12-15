@@ -21,6 +21,7 @@ const SOURCES = {
   weekly: dashboardApi.endpoints.getWeekly,
   analysis: dashboardApi.endpoints.getAnalysis,
   breakdown: dashboardApi.endpoints.getBreakdown,
+  followup: dashboardApi.endpoints.getFollowup,
   camps: campsApi.endpoints.getCamps,
 } satisfies Record<string, unknown>;
 

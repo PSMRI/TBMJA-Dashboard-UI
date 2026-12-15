@@ -59,7 +59,7 @@ export function AppHeader({
           {teamsNotSynced !== null && totalTeams !== null && (
             <button className="inline-flex items-center gap-1.5 hover:text-white">
               <span className="h-2 w-2 rounded-full bg-[#f2b84b]" aria-hidden="true" />
-              {teamsNotSynced} of {totalTeams} block teams not synced in 24 h
+              {teamsNotSynced} of {totalTeams} block teams not synced
             </button>
           )}
           <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-medium text-white">

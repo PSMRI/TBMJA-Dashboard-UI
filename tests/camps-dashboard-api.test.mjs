@@ -21,6 +21,8 @@ process.env.NEXT_PUBLIC_DASHBOARD_SOURCE = "api";
 process.env.NEXT_PUBLIC_CAMPS_SOURCE = "api";
 process.env.NEXT_PUBLIC_FILTERS_SOURCE = "api";
 process.env.TBMJA_TEST_NAVIGATION = "true";
+// Hooks read the filter profile of the current screen; these tests run on one that keeps the default filters.
+globalThis.__testLocation = { pathname: "/beneficiaries" };
 process.env.NEXT_PUBLIC_LIVE_OUTCOMES_ENABLED = "false";
 const { campsApi } = await import("../src/lib/api/endpoints/campsApi.ts");
 const { dashboardApi } = await import("../src/lib/api/endpoints/dashboardApi.ts");
@@ -453,19 +455,23 @@ test("FCSDS headings say which dates the actuals cover when the period is shorte
   assert.match(whole.footnote, /The quarter actual is the sum of its months/);
 });
 
-test("FCSDS requests follow the period buttons like every other page", async () => {
+test("screens with period buttons send their period; FCSDS sends the date basis and only a chosen range", async () => {
   const respond = async () => Response.json(fixture.indicators);
-  await withRequests(respond, async (_request, store) => {
-    assert.deepEqual(hookResult(useProgrammeIndicators, store).context.params, {});
-  });
-  await withRequests(respond, async (_request, store) => {
-    const { params } = hookResult(useProgrammeIndicators, store).context;
-    assert.deepEqual(Object.keys(params).sort(), ["from", "to"]);
-    assert.ok(params.from <= params.to);
-  }, { ...INITIAL_FILTERS, period: "Last 7 days" });
-  await withRequests(respond, async (_request, store) => {
-    assert.deepEqual(hookResult(useProgrammeIndicators, store).context.params, { from: "2026-10-01", to: "2026-11-30" });
-  }, { ...INITIAL_FILTERS, period: "Custom", from: "2026-10-01", to: "2026-11-30" });
+  const paramsAt = async (pathname, filters) => {
+    globalThis.__testLocation = { pathname };
+    let params;
+    await withRequests(respond, async (_request, store) => { params = hookResult(useProgrammeIndicators, store).context.params; }, filters);
+    return params;
+  };
+  try {
+    assert.deepEqual(await paramsAt("/beneficiaries", INITIAL_FILTERS), {});
+    const last7 = await paramsAt("/beneficiaries", { ...INITIAL_FILTERS, period: "Last 7 days" });
+    assert.deepEqual(Object.keys(last7).sort(), ["from", "to"]);
+    assert.deepEqual(await paramsAt("/fcsds", INITIAL_FILTERS), { dateBasis: "registration" });
+    // A period picked on another screen does not leak into a screen that has no period buttons.
+    assert.deepEqual(await paramsAt("/fcsds", { ...INITIAL_FILTERS, period: "Last 7 days", dateBasis: "screening" }), { dateBasis: "screening" });
+    assert.deepEqual(await paramsAt("/fcsds", { ...INITIAL_FILTERS, period: "Custom", from: "2026-10-01", to: "2026-11-30" }), { from: "2026-10-01", to: "2026-11-30", dateBasis: "registration" });
+  } finally { globalThis.__testLocation = { pathname: "/beneficiaries" }; }
 });
 
 test("Needs action shows the live counts and marks everything the follow-up API does not send as unavailable", () => {
@@ -523,4 +529,39 @@ test("Needs action fills waiting bands, people and areas once the API sends them
   // Bands that are not all numbers are ignored rather than half drawn.
   assert.deepEqual(parseFollowup({ lists: [{ key: "a", label: "a", count: 1, ageing: { "0-7": 1 } }], ageingBuckets: ["0-7", "8-14"] }).lists[0].ageing, null);
   assert.throws(() => parseFollowup({ lists: [{ key: "a", label: "a", count: 1 }, { key: "a", label: "a", count: 2 }] }), /unique keys/);
+});
+
+test("needs action model names the explanation each queue and panel reads", () => {
+  const model = needsActionModel(parseFollowup(fixture.followup));
+  assert.deepEqual(model.queues.map((queue) => queue.key), ["noTx", "noDrtbTx", "noNaat", "followupOverdue"]);
+  const scopes = Object.fromEntries(model.supportingLists.map((list) => [list.id, list.explainScope]));
+  assert.equal(scopes["block-team-followup"], "teamBacklog");
+  assert.equal(scopes["sputum-not-collected"], "byDistrict");
+  assert.equal(scopes["teams-not-synced"], undefined);
+});
+
+test("mop-up panel is filled from the camps API's mopUpVillages", () => {
+  const camps = { camps: [], summary: { total: 0, conducted: 0, ongoing: 0, villages: 0, teams: 0, people: 0 }, sync: {}, period: {}, mopUpVillages: [
+    { villageId: 1, villageName: "Beta", enumerated: 10, screened: 6, coverage: 60 },
+    { villageId: 5443, villageName: "Abhali", enumerated: 8, screened: 0, coverage: 0 },
+    { villageName: "No id", coverage: 1 },
+  ] };
+  const parsed = parseCamps(camps);
+  assert.deepEqual(parsed.mopUpVillages.map((village) => village.name), ["Beta", "Abhali"]);
+  assert.equal(parseCamps({ ...camps, mopUpVillages: undefined }).mopUpVillages, null);
+  const panel = (list) => needsActionModel(parseFollowup(fixture.followup), list && { ...parsed, mopUpVillages: list }).supportingLists.find((entry) => entry.id === "mopup-candidates");
+  assert.deepEqual(panel(parsed.mopUpVillages).rows.map((row) => [row.name, row.context, row.value]), [["Abhali", "0 of 8", "0%"], ["Beta", "6 of 10", "60%"]]);
+  assert.deepEqual(panel(parsed.mopUpVillages).rows.map((row) => row.key), ["5443", "1"]);
+  assert.match(panel(null).unavailable, /Not available/);
+  assert.match(panel([]).unavailable, /No finished villages/);
+});
+
+test("stale block teams are named from the camps list", () => {
+  const base = { camps: [{ id: "403-1", status: "CONDUCTED", statusLabel: "Conducted", villageId: 1, teamId: 403, teamName: "Van 1", districtId: 151, districtName: "Raichur", people: 1, sync: { teamLastSyncAt: "2026-11-30T13:32:54" } }], summary: { total: 1, conducted: 1, ongoing: 0, villages: 1, teams: 1, people: 1 }, period: {}, sync: {} };
+  const model = (sync) => needsActionModel(parseFollowup(fixture.followup), parseCamps({ ...base, sync })).supportingLists.find((entry) => entry.id === "teams-not-synced");
+  assert.equal(parseCamps(base).sync.staleTeamIds, null);
+  const stale = model({ staleTeamIds: [403, 999], staleHours: 24 });
+  assert.deepEqual(stale.rows.map((row) => [row.key, row.name, row.context, row.value]), [["999", "Team 999", "—", "Never"], ["403", "Van 1", "Raichur", "30 Nov, 13:32"]]);
+  assert.match(model({ staleTeamIds: [] }).unavailable, /Every block team has synced within 24 h/);
+  assert.match(model({}).unavailable, /Not available/);
 });

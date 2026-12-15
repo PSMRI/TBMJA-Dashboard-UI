@@ -1,5 +1,12 @@
 export type Period = "Last 7 days" | "This month" | "This cycle" | "Since launch" | "Custom";
 
+/** Which date the period applies to. The id is the API's `dateBasis` value; add an entry to offer another. */
+export type DateBasis = "registration" | "screening";
+export const DATE_BASES: { id: DateBasis; name: string }[] = [
+  { id: "registration", name: "Registration date" },
+  { id: "screening", name: "Screening date" },
+];
+
 export const ALL_STATES = "All states";
 export const ALL_DISTRICTS = "All districts";
 export const ALL_BLOCKS = "All TB units";
@@ -20,6 +27,8 @@ export interface Filters extends SelectedGeography {
   to?: string;
   /** DB-03: Conducted / Ongoing / Not conducted, plus Planned and Postponed. */
   campStatus: string;
+  /** Only sent by screens that ask for it (Needs action). */
+  dateBasis: DateBasis;
 }
 
 export const INITIAL_FILTERS: Filters = {
@@ -31,4 +40,5 @@ export const INITIAL_FILTERS: Filters = {
   village: ALL_VILLAGES,
   team: ALL_TEAMS,
   campStatus: ALL_CAMP_STATUS,
+  dateBasis: "registration",
 };

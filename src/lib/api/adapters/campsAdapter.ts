@@ -1,5 +1,5 @@
 import { GEOGRAPHY_FIELDS } from "@/lib/programme/geography";
-import type { Camp, CampsData, VillageCampData } from "../contracts/camps";
+import type { Camp, CampsData, MopUpVillage, VillageCampData } from "../contracts/camps";
 import { count, identifier, nullableCount, optionalCount, optionalText, record, reportingPeriod as period } from "./validation";
 
 export function parseCamps(raw: unknown): CampsData {
@@ -32,8 +32,16 @@ export function parseCamps(raw: unknown): CampsData {
       mopUpRequired: typeof row.mopUpRequired === "boolean" ? row.mopUpRequired : null,
     };
   });
+  const mopUpVillages = Array.isArray(data.mopUpVillages)
+    ? data.mopUpVillages.flatMap((value): MopUpVillage[] => {
+      const row = record(value, "mopUpVillage");
+      const id = identifier(row.villageId, "mopUpVillage.villageId");
+      const name = optionalText(row.villageName);
+      return id && name ? [{ id, name, enumerated: optionalCount(row.enumerated) ?? 0, screened: optionalCount(row.screened) ?? 0, coverage: typeof row.coverage === "number" && row.coverage >= 0 ? row.coverage : null }] : [];
+    })
+    : null;
   return {
-    camps, period: period(data.period),
+    camps, mopUpVillages, period: period(data.period),
     summary: {
       total: count(summary.total, "summary.total"), conducted: count(summary.conducted, "summary.conducted"),
       ongoing: count(summary.ongoing, "summary.ongoing"), villages: count(summary.villages, "summary.villages"),
@@ -44,6 +52,8 @@ export function parseCamps(raw: unknown): CampsData {
       lastSyncAt: optionalText(sync.lastSyncAt), oldestTeamSyncAt: optionalText(sync.oldestTeamSyncAt),
       teamsNeverSynced: nullableCount(sync.teamsNeverSynced, "teamsNeverSynced"), staleCamps: nullableCount(sync.staleCamps, "staleCamps"),
       staleTeams: optionalCount(sync.staleTeams),
+      staleTeamIds: Array.isArray(sync.staleTeamIds) ? sync.staleTeamIds.flatMap((id) => typeof id === "string" || typeof id === "number" ? [String(id)] : []) : null,
+      staleHours: optionalCount(sync.staleHours),
     },
   };
 }

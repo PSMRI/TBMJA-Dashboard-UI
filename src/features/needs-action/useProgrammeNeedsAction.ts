@@ -1,11 +1,10 @@
 "use client";
 
-import { useMemo } from "react";
 import { useAppSelector } from "@/lib/hooks/redux";
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
-import { PROGRAMME_START_DATE, USE_API_DASHBOARD } from "@/lib/programme/config";
-import { toApiFilterParams } from "@/lib/programme/queryParams";
+import { USE_API_CAMPS, USE_API_DASHBOARD } from "@/lib/programme/config";
 import { useGetFollowupQuery } from "@/lib/api/endpoints/dashboardApi";
+import { useGetCampsQuery } from "@/lib/api/endpoints/campsApi";
 import { combineQueries, useSampleFallback } from "@/lib/hooks/programmeSource";
 import { loadNeedsAction } from "@/store/slices/needsActionSlice";
 import { needsActionModel } from "./needsActionModel";
@@ -19,19 +18,16 @@ function refreshedLabel(value: string | null) {
 export function useProgrammeNeedsAction() {
   const sample = useAppSelector((state) => state.needsAction);
   const query = useProgrammeQuery({ enabled: USE_API_DASHBOARD });
-  const { filters, session, today } = query;
-  // Open items: the geography filters apply, the period buttons never narrow them.
-  const context = useMemo(() => ({
-    params: toApiFilterParams({ ...filters, period: "This cycle" }, today, PROGRAMME_START_DATE),
-    sessionKey: session?.userId ?? "",
-  }), [filters, today, session]);
-  const skip = !USE_API_DASHBOARD || !session;
+  // Open items: the shared query applies the geography, the date basis and any chosen range.
+  const { context, skip } = query;
   const result = useGetFollowupQuery(context, { skip });
+  // Optional: a failure here leaves only the mop-up panel unavailable.
+  const camps = useGetCampsQuery(context, { skip: skip || !USE_API_CAMPS });
   useSampleFallback(USE_API_DASHBOARD, query, loadNeedsAction);
-  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refreshedAt: null };
-  const { error, ready, status } = combineQueries({ skip, validationError: null }, [result]);
+  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refreshedAt: null, context };
+  const { error, ready, status } = combineQueries({ skip, validationError: query.validationError }, [result]);
   return {
-    data: ready ? needsActionModel(result.currentData!) : null, status, error,
-    refreshedAt: refreshedLabel(result.currentData?.reportingAsOf ?? null),
+    data: ready ? needsActionModel(result.currentData!, camps.currentData) : null, status, error,
+    refreshedAt: refreshedLabel(result.currentData?.reportingAsOf ?? null), context,
   };
 }

@@ -147,7 +147,7 @@ export function deriveNeedsAction(filters: Filters, scope: Scope): NeedsActionDa
     },
     {
       id: "teams-not-synced",
-      title: "Block teams not synced in 24 h",
+      title: "Block teams not synced",
       subtitle: "Their latest field days are missing from the central server",
       columns: ["Block team", "District", "Last sync"],
       rows: rows.slice(0, 6).map((r, i) => ({
@@ -160,7 +160,7 @@ export function deriveNeedsAction(filters: Filters, scope: Scope): NeedsActionDa
     },
     {
       id: "mopup-candidates",
-      title: "Villages finished with screening coverage below 70%",
+      title: "Villages finished with screening coverage below 85%",
       subtitle: "Mop-up round candidates",
       columns: ["Village", "District", "Coverage"],
       rows: rows.slice(0, 6).map((r, i) => ({

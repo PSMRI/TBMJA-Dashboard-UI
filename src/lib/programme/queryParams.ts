@@ -1,4 +1,4 @@
-import { ALL_CAMP_STATUS, type Filters } from "@/types/filters";
+import { ALL_CAMP_STATUS, type DateBasis, type Filters } from "@/types/filters";
 import type { ApiQueryParams } from "@/lib/api/queryParams";
 import { GEOGRAPHY_FIELDS } from "./geography";
 
@@ -55,3 +55,6 @@ export function toApiFilterParams(filters: Filters, today = reportingDay(), prog
   }
   return params;
 }
+
+/** For the screens whose API takes a date basis; other endpoints never receive the parameter. */
+export const withDateBasis = (params: ApiQueryParams, dateBasis: DateBasis): ApiQueryParams => ({ ...params, dateBasis });
