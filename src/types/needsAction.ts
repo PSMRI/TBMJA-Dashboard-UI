@@ -21,6 +21,8 @@ export interface AgeingBucket {
 
 export interface NeedsActionQueue {
   id: string;
+  /** The API list behind this queue; names its explanation. Absent for sample data. */
+  key?: string;
   title: string;
   subtitle: string;
   severity: "bad" | "warn";
@@ -45,6 +47,8 @@ export interface NeedsActionQueue {
 }
 
 export interface SupportingListRow {
+  /** Unique within the list when names can repeat (villages); the name is used when absent. */
+  key?: string;
   name: string;
   context: string;
   value: string;
@@ -58,6 +62,8 @@ export interface SupportingList {
   columns: [string, string, string];
   rows: SupportingListRow[];
   sources: string[];
+  /** Which part of the API's explanation describes this panel. Absent when it has none. */
+  explainScope?: string;
   /** Why there are no rows, shown in their place. Absent for sample data. */
   unavailable?: string;
 }

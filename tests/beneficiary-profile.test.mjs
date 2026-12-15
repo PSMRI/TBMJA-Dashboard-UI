@@ -91,3 +91,42 @@ test("the profile is requested by ID alone, an unknown ID reads clearly, and a d
     assert.match((await get({ id: "1", sessionKey: "u" })).error.error, /different beneficiary/);
   });
 });
+
+test("an X-ray document opens the viewer with every unsent detail marked unavailable", async () => {
+  const { XrayViewer } = await import("../src/components/xray/XrayViewer.tsx");
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const link = "https://bucket.s3.amazonaws.com/cxr/45470.dcm?X-Amz-Signature=abc";
+  const documents = [{ orderType: "XRAY_CHEST", contentType: "application/dicom", url: link }];
+  const study = profileModel(parseBeneficiaryProfile({ ...documented, documents, documentsViewer: true })).xray;
+  assert.deepEqual([study.source, study.findings, study.studyId, study.bodyPart], [{ kind: "dicom", url: link }, [], "—", "Chest"]);
+  assert.equal(profileModel(parseBeneficiaryProfile(documented)).xray, null);
+  // Until the file is read, the panel says so and shows neither the synthetic watermark nor AI controls.
+  const html = renderToStaticMarkup(createElement(XrayViewer, { study }));
+  assert.match(html, /Loading image…/);
+  assert.doesNotMatch(html, /SYNTHETIC|AI findings|AI result/);
+});
+
+test("the X-ray is the record's DICOM document; the heatmap and unusable documents never stand in for it", () => {
+  const dcm = "https://bucket.s3.amazonaws.com/1400.dcm?X-Amz-Signature=a";
+  const png = "https://bucket.s3.amazonaws.com/1402.png?X-Amz-Signature=b";
+  const doc = (over) => ({ id: 1, label: "Chest X-ray image", orderType: "XRAY_CHEST", contentType: "application/dicom", inS3: true, url: dcm, urlExpiresIn: 300, ...over });
+  const xray = (documents, extra = {}) => parseBeneficiaryProfile({ ...documented, documents, documentsViewer: true, ...extra }).xray;
+  const heatmap = doc({ id: 2, label: "Chest X-ray annotated heatmap", contentType: "image/png", url: png });
+  assert.deepEqual(xray([heatmap, doc()]), { url: dcm, kind: "dicom" });
+  assert.equal(xray([heatmap]), null);
+  assert.deepEqual(xray([doc({ contentType: "image/jpeg", url: png })]), { url: png, kind: "image" });
+  assert.equal(xray([doc({ orderType: "LAB_REPORT" })]), null);
+  assert.equal(xray([doc({ url: "javascript:alert(1)" }), doc({ url: undefined })]), null);
+  assert.equal(xray([doc()], { documentsViewer: false }), null);
+  assert.equal(xray([]), null);
+  // The file type comes from the content type, not the link text.
+  assert.equal(xray([doc({ url: "https://bucket.s3.amazonaws.com/1400?sig=1" })]).kind, "dicom");
+});
+
+test("the radiologist read shows the record's chest X-ray result, and — when the record has none", () => {
+  const documents = [{ orderType: "XRAY_CHEST", contentType: "application/dicom", url: "https://bucket.s3.amazonaws.com/1.dcm?sig=1" }];
+  const read = (cxr) => profileModel(parseBeneficiaryProfile({ ...documented, cxr, documents, documentsViewer: true })).xray.radiologistRead;
+  assert.equal(read({ facts: [["Chest X-ray result", "TB Presumptive"]] }), "TB Presumptive");
+  assert.equal(read({ facts: [] }), "—");
+});

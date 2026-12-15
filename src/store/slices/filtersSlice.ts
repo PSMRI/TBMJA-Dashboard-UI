@@ -1,6 +1,6 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
 import {
-  ALL_VILLAGES, INITIAL_FILTERS, type Filters, type Period, type SelectedGeography,
+  ALL_VILLAGES, INITIAL_FILTERS, type DateBasis, type Filters, type Period, type SelectedGeography,
 } from "@/types/filters";
 import type { Scope } from "@/types/session";
 import { selectGeography } from "@/lib/programme/geography";
@@ -18,6 +18,7 @@ const filtersSlice = createSlice({
       state.from = action.payload.from;
       state.to = action.payload.to;
     },
+    setDateBasis: (state, action: PayloadAction<DateBasis>) => { state.dateBasis = action.payload; },
     setCampStatus: (state, action: PayloadAction<string>) => {
       state.campStatus = action.payload;
       // A village already selected may not have the new status, which would
@@ -63,7 +64,7 @@ const filtersSlice = createSlice({
 });
 
 export const {
-  setPeriod, setCustomRange, setCampStatus,
+  setPeriod, setCustomRange, setCampStatus, setDateBasis,
   setState, setDistrict, setBlock, setPhi, setVillage, setTeam,
   resetFilters, applyScope, reconcileGeography,
 } = filtersSlice.actions;

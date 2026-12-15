@@ -22,3 +22,17 @@ for (const fixture of fixtures) {
     assert.equal(renderScreen(components[fixture.name], fixture.state), fixture.html);
   });
 }
+
+test("cascade funnel prints the count beside a bar too short to hold it, and a dash for a missing rate", async () => {
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const { createElement } = await import("react");
+  const { CascadeFunnel } = await import("../src/components/charts/CascadeFunnel.tsx");
+  const html = renderToStaticMarkup(createElement(CascadeFunnel, { stages: [
+    { stage: "Wide", count: 1000, widthPct: 100, tone: "blue" },
+    { stage: "Narrow", count: 312, widthPct: 8, tone: "warn", rateLabel: "10.9% initiated" },
+  ] }));
+  assert.match(html, /px-2\.5">312<\/span><\/div>|<\/div><span[^>]*>312<\/span>/);
+  assert.match(html, /10\.9% initiated/);
+  assert.match(html, />—</);
+  assert.match(html, /Needs attention/);
+});

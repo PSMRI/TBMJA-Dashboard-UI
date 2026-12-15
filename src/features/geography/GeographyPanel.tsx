@@ -19,7 +19,7 @@ export function GeographyPanel(props: GeographyPanelProps) {
       <span className="font-semibold text-ink">Programme reach</span>
       {props.reach.map((row) => (
         <span key={row.level} onClick={row.level === "village" ? props.onVillagesClick : undefined}
-          className={clsx("flex items-baseline gap-1.5 text-ink-3", row.level === "village" && "cursor-pointer hover:text-primary")}>
+          className={clsx("flex items-baseline gap-1.5 text-ink-3", row.level === "village" && props.onVillagesClick && "cursor-pointer hover:text-primary")}>
           {row.label}
           <b className="text-[14px] text-ink tnum">{row.total === null ? "—" : formatIndianNumber(row.total)}</b>
           <span className="text-[11px] text-ok tnum">{row.active ?? "—"} active</span>

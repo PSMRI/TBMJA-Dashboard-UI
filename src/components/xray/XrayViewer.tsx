@@ -3,9 +3,12 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { clsx } from "clsx";
 import { synthesisePixels, applyWindow } from "@/lib/xray/renderSynthetic";
+import { loadPixels, type LoadedPixels } from "@/lib/xray/loadPixels";
 import type { XrayStudy } from "@/types/beneficiary";
 
 const SIZE = 512;
+/** Slider limits that suit the synthetic sample; a real file sets its own from its pixel range. */
+const SAMPLE_RANGE = { centre: [-900, 400, 10], width: [200, 3000, 50] } as const;
 
 /**
  * DICOM-style viewer. The controls are real DICOM semantics — window centre and
@@ -16,7 +19,7 @@ const SIZE = 512;
  * touches: add a branch for `dicom` (cornerstone) or `image` (signed URL) and
  * nothing else in this component changes.
  */
-export function XrayViewer({ study }: { study: XrayStudy }) {
+export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches the record again, which returns fresh file links. */ onRetry?: () => unknown }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const [centre, setCentre] = useState(study.windowCenter);
   const [width, setWidth] = useState(study.windowWidth);
@@ -27,19 +30,43 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
   const drag = useRef<{ x: number; y: number } | null>(null);
 
   const suggestive = study.findings.some((f) => f.score >= 0.5);
+  const { source } = study;
+  const link = source.kind === "synthetic" ? null : source.url;
+  const kind = source.kind;
+
+  // A real file: loading, ready or failed. `link` identifies the request so a new record never shows the old picture.
+  const [file, setFile] = useState<{ link: string; image?: LoadedPixels; error?: string } | null>(null);
+  const [attempt, setAttempt] = useState(0);
+  useEffect(() => {
+    if (!link || kind === "synthetic") return;
+    let current = true;
+    loadPixels(kind, link).then(
+      (image) => { if (!current) return; setFile({ link, image }); setCentre(image.windowCenter); setWidth(image.windowWidth); setInvert(image.invert); },
+      (error) => { if (current) setFile({ link, error: error instanceof Error ? error.message : "The image could not be loaded." }); },
+    );
+    return () => { current = false; };
+  }, [kind, link, attempt]);
+  const loaded = link && file?.link === link ? file : null;
+  const image = loaded?.image;
 
   const pixels = useMemo(() => {
-    if (study.source.kind !== "synthetic") return null;
-    return synthesisePixels(SIZE, study.source.seed, suggestive);
-  }, [study.source, suggestive]);
+    if (study.source.kind === "synthetic") return synthesisePixels(SIZE, study.source.seed, suggestive);
+    return image?.pixels ?? null;
+  }, [study.source, suggestive, image]);
+  const columns = image?.width ?? SIZE;
+  const rows = image?.height ?? SIZE;
+  const range = image
+    ? { centre: [image.min, image.max, Math.max((image.max - image.min) / 200, 1)], width: [1, Math.max(image.max - image.min, 1), Math.max((image.max - image.min) / 200, 1)] }
+    : SAMPLE_RANGE;
 
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas || !pixels) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
-    ctx.putImageData(applyWindow(pixels, SIZE, centre, width, invert), 0, 0);
+    ctx.putImageData(applyWindow(pixels, columns, centre, width, invert), 0, 0);
 
+    if (study.source.kind !== "synthetic") return;
     // Watermark on the pixels themselves, so it survives a screenshot.
     ctx.save();
     ctx.font = "600 13px ui-sans-serif, system-ui, sans-serif";
@@ -47,15 +74,17 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
     ctx.textAlign = "center";
     ctx.fillText("SYNTHETIC SAMPLE - NOT A PATIENT RADIOGRAPH", SIZE / 2, SIZE - 14);
     ctx.restore();
-  }, [pixels, centre, width, invert]);
+  }, [pixels, columns, centre, width, invert, study.source.kind]);
 
   const reset = () => {
-    setCentre(study.windowCenter);
-    setWidth(study.windowWidth);
-    setInvert(false);
+    setCentre(image?.windowCenter ?? study.windowCenter);
+    setWidth(image?.windowWidth ?? study.windowWidth);
+    setInvert(image?.invert ?? false);
     setZoom(1);
     setPan({ x: 0, y: 0 });
   };
+  // File links expire, so Retry first asks for the record again (new links), then loads whatever link it now has.
+  const retry = async () => { setFile(null); await onRetry?.(); setAttempt((n) => n + 1); };
 
   return (
     <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_280px]">
@@ -75,7 +104,7 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
             className="absolute inset-0"
             style={{ transform: `translate(${pan.x}px, ${pan.y}px) scale(${zoom})` }}
           >
-            <canvas ref={canvasRef} width={SIZE} height={SIZE} className="h-full w-full" />
+            <canvas ref={canvasRef} width={columns} height={rows} className="h-full w-full object-contain" />
 
             {showAi && study.findings.filter((f) => f.score >= 0.5).map((f) => (
               <div
@@ -93,9 +122,14 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
             ))}
           </div>
 
+          {link && !image && (
+            <div className="absolute inset-0 grid place-items-center px-4 text-center text-[12px] text-white/80">
+              {loaded?.error ? <span>{loaded.error} <button onClick={retry} className="font-medium underline">Retry</button></span> : "Loading image…"}
+            </div>
+          )}
           <div className="pointer-events-none absolute left-2 top-2 font-mono text-[10px] leading-4 text-white/70">
-            <div>{study.modality} · {study.bodyPart} · {study.viewPosition}</div>
-            <div>{study.kvp} · {study.exposure}</div>
+            <div>{[study.modality, study.bodyPart, study.viewPosition].filter((part) => part !== "—").join(" · ")}</div>
+            <div>{[study.kvp, study.exposure].filter((part) => part !== "—").join(" · ")}</div>
           </div>
           <div className="pointer-events-none absolute right-2 top-2 text-right font-mono text-[10px] leading-4 text-white/70">
             <div>W {Math.round(width)} / C {Math.round(centre)}</div>
@@ -106,13 +140,13 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
         <div className="mt-3 flex flex-wrap items-center gap-3 text-[11.5px]">
           <label className="flex items-center gap-2 text-ink-3">
             Window width
-            <input type="range" min={200} max={3000} step={50} value={width}
+            <input type="range" min={range.width[0]} max={range.width[1]} step={range.width[2]} value={width}
               aria-label="Window width"
               onChange={(e) => setWidth(Number(e.target.value))} className="w-28" />
           </label>
           <label className="flex items-center gap-2 text-ink-3">
             Window centre
-            <input type="range" min={-900} max={400} step={10} value={centre}
+            <input type="range" min={range.centre[0]} max={range.centre[1]} step={range.centre[2]} value={centre}
               aria-label="Window centre"
               onChange={(e) => setCentre(Number(e.target.value))} className="w-28" />
           </label>
@@ -123,7 +157,7 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
               onChange={(e) => setZoom(Number(e.target.value))} className="w-20" />
           </label>
           <Toggle on={invert} onClick={() => setInvert((v) => !v)}>Invert</Toggle>
-          <Toggle on={showAi} onClick={() => setShowAi((v) => !v)}>AI findings</Toggle>
+          {study.findings.length > 0 && <Toggle on={showAi} onClick={() => setShowAi((v) => !v)}>AI findings</Toggle>}
           <button onClick={reset} className="font-medium text-primary hover:underline">Reset</button>
         </div>
       </div>
@@ -140,7 +174,7 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
           <p className="text-ink-2">{study.radiologistRead}</p>
         </Meta>
 
-        <Meta title={`AI result · ${study.aiVersion}`}>
+        {study.findings.length > 0 && <Meta title={`AI result · ${study.aiVersion}`}>
           {study.findings.map((f) => (
             <div key={f.label} className="flex items-center justify-between gap-2 py-0.5">
               <span className="text-ink-2">{f.label}</span>
@@ -157,7 +191,7 @@ export function XrayViewer({ study }: { study: XrayStudy }) {
               </span>
             </div>
           ))}
-        </Meta>
+        </Meta>}
       </div>
     </div>
   );

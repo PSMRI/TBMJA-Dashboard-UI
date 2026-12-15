@@ -10,6 +10,9 @@ import filtersReducer, {
 } from "../src/store/slices/filtersSlice.ts";
 import { apiErrorMessage } from "../src/lib/api/errors.ts";
 
+// Hooks read the filter profile of the current screen; these tests run on one that keeps the default filters.
+process.env.TBMJA_TEST_NAVIGATION = "true";
+globalThis.__testLocation = { pathname: "/beneficiaries" };
 // Another module must remain able to query when geography uses demo data.
 process.env.NEXT_PUBLIC_FILTERS_SOURCE = "demo";
 const { useProgrammeQuery } = await import("../src/lib/hooks/useProgrammeQuery.ts");

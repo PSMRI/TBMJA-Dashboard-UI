@@ -1,6 +1,6 @@
 import type { BeneficiaryProfileData, ProfilePair } from "@/lib/api/contracts/beneficiaryProfile";
 import { statusTone } from "@/lib/programme/statusTone";
-import type { BeneficiaryProfile, ProfileField, ProfileGroup } from "@/types/beneficiary";
+import type { BeneficiaryProfile, ProfileField, ProfileGroup, XrayStudy } from "@/types/beneficiary";
 
 const MISSING = "—";
 const ADDRESS = ["Address", "PIN code", "DIGIPIN", "GPS location"];
@@ -16,9 +16,16 @@ const field = ([label, value]: ProfilePair): ProfileField => ({ label, value, ma
 const group = (title: string, rows: ProfilePair[]): ProfileGroup =>
   rows.length ? { title, fields: rows.map(field) } : { title, fields: [], unavailable: "Not available" };
 
+/** A record's X-ray: the API sends only the file link, so every detail it does not send reads "—". */
+const xrayStudy = (file: NonNullable<BeneficiaryProfileData["xray"]>, read: string): XrayStudy => ({
+  source: file, studyId: MISSING, seriesId: MISSING, instanceId: MISSING, modality: MISSING, bodyPart: "Chest",
+  viewPosition: MISSING, kvp: MISSING, exposure: MISSING, acquiredAt: MISSING, windowCenter: 0, windowWidth: 0,
+  radiologistRead: read, aiVersion: MISSING, findings: [],
+});
+
 /**
  * The API record as the original Profile screen shows it. The API's own rows fill each panel, in the original
- * order; nothing is invented. A record has no X-ray image or consent in the API yet, so those are left out.
+ * order; nothing is invented. The X-ray appears when the API sends its link; consent is not in the API yet, so it is left out.
  */
 export function profileModel(p: BeneficiaryProfileData): BeneficiaryProfile {
   const ageSex = /^(\d+)\s*yrs?\s*·\s*(.+)$/.exec(find(p.identity, "Age / sex"));
@@ -52,6 +59,6 @@ export function profileModel(p: BeneficiaryProfileData): BeneficiaryProfile {
       device: [find(p.audit, "Device (van laptop serial)"), find(p.audit, "Van ID") === MISSING ? "" : `Van ${find(p.audit, "Van ID")}`].filter((x) => x && x !== MISSING).join(" · ") || MISSING,
       capturedAt: find(p.audit, "Captured at"), syncedAt: find(p.audit, "Synced to central"),
     },
-    xray: null,
+    xray: p.xray ? xrayStudy(p.xray, find(p.cxr, "Chest X-ray result")) : null,
   };
 }

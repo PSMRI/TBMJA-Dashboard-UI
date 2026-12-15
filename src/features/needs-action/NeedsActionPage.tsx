@@ -4,10 +4,11 @@ import { useProgrammeNeedsAction } from "./useProgrammeNeedsAction";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { QueueCard } from "@/components/panels/QueueCard";
 import { TeamBacklogBar } from "@/components/charts/TeamBacklogBar";
+import { ChartInfo } from "@/components/ui/ChartInfo";
 import { clsx } from "clsx";
 
 export function NeedsActionPage() {
-  const { data, status, error } = useProgrammeNeedsAction();
+  const { data, status, error, context } = useProgrammeNeedsAction();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load work queues.{error ? ` ${error}` : ""}</div>;
@@ -19,20 +20,20 @@ export function NeedsActionPage() {
   return (
     <div className="space-y-4">
       <p className="text-[13px] text-ink-2">
-        Open items for the selected geography across the whole campaign, oldest first. The period
-        filter does not hide open items.
+        Open items for the selected geography across the whole campaign, oldest first. Choose whether
+        dates follow registration or screening.
       </p>
 
       <div className="grid gap-4 lg:grid-cols-2">
         {data.queues.map((queue) => (
-          <QueueCard key={queue.id} queue={queue} />
+          <QueueCard key={queue.id} queue={queue} info={queue.key ? <ChartInfo source="followup" scope={`lists.${queue.key}`} context={context} /> : undefined} />
         ))}
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2 xl:grid-cols-3">
         {data.supportingLists.map((list) => (
           <Panel key={list.id}>
-            <PanelHeader title={list.title} helper={list.subtitle} />
+            <PanelHeader title={list.title} helper={list.subtitle} info={list.explainScope ? <ChartInfo source="followup" scope={list.explainScope} context={context} /> : undefined} />
             <PanelBody className="p-0">
               {list.id === "block-team-followup" && data.teamBacklog.length > 0 && (
                 <div className="px-4 pt-3">
@@ -56,7 +57,7 @@ export function NeedsActionPage() {
                   </thead>
                   <tbody>
                     {list.rows.map((row) => (
-                      <tr key={`${list.id}-${row.name}`} className="border-t border-line-soft">
+                      <tr key={`${list.id}-${row.key ?? row.name}`} className="border-t border-line-soft">
                         <td className="px-4 py-1.5 font-medium">{row.name}</td>
                         <td className="px-4 py-1.5 text-ink-3">{row.context}</td>
                         <td

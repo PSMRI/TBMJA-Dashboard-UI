@@ -129,12 +129,13 @@ export function synthesisePixels(size: number, seed: string, suggestive: boolean
 /** DICOM window transform: map raw intensity to 0-255 through centre/width. */
 export function applyWindow(
   px: Float32Array,
+  /** Pixels per row; the height follows from the pixel count. */
   size: number,
   centre: number,
   width: number,
   invert: boolean
 ): ImageData {
-  const out = new Uint8ClampedArray(size * size * 4);
+  const out = new Uint8ClampedArray(px.length * 4);
   const lo = centre - width / 2;
   const hi = centre + width / 2;
   for (let i = 0; i < px.length; i++) {
@@ -145,5 +146,5 @@ export function applyWindow(
     out[o] = out[o + 1] = out[o + 2] = g;
     out[o + 3] = 255;
   }
-  return new ImageData(out, size, size);
+  return new ImageData(out, size, px.length / size);
 }

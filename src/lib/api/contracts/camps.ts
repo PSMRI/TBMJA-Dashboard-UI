@@ -18,8 +18,13 @@ export interface Camp {
   mopUpRequired: boolean | null;
 }
 
+/** A finished village whose screening coverage (percent) is under the mop-up threshold. */
+export interface MopUpVillage { id: string; name: string; enumerated: number; screened: number; coverage: number | null }
+
 export interface CampsData {
   camps: Camp[];
+  /** Null when the API sends no list, so "none below the threshold" stays distinct from "not sent". */
+  mopUpVillages: MopUpVillage[] | null;
   summary: {
     total: number; conducted: number; ongoing: number; villages: number; teams: number; people: number;
     /** Villages whose finished camp closed below the threshold. Null until the API sends it. */
@@ -30,6 +35,10 @@ export interface CampsData {
     lastSyncAt: string | null; oldestTeamSyncAt: string | null; teamsNeverSynced: number | null; staleCamps: number | null;
     /** Distinct camp teams with a stale camp. Null until the API sends it. */
     staleTeams: number | null;
+    /** IDs of the teams the API calls stale; null when it sends no list. */
+    staleTeamIds: string[] | null;
+    /** Hours without a sync after which a team is stale, as the API defines it. */
+    staleHours: number | null;
   };
 }
 
