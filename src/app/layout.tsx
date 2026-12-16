@@ -16,7 +16,7 @@ const plexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "TBMJA Admin Dashboard",
+  title: "Intelligent TB Portal",
   description: "TB Mukt Janjati Abhiyan - TB elimination cascade",
 };
 

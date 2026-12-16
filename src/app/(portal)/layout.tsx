@@ -5,6 +5,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { useAppDispatch, useAppSelector } from "@/lib/hooks/redux";
 import { applyScope } from "@/store/slices/filtersSlice";
 import { AppHeader } from "@/components/layout/AppHeader";
+import { AppSidebar } from "@/components/layout/AppSidebar";
 import { ProgrammeFilters } from "@/features/geography/ProgrammeFilters";
 import { DATA_REFRESHED_AT, TEAMS_NOT_SYNCED_24H, TOTAL_BLOCK_TEAMS } from "@/store/mockData";
 import { APPLY_SESSION_SCOPE, USE_API_AUTH, USE_API_DASHBOARD } from "@/lib/programme/config";
@@ -52,8 +53,13 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
         needsActionBadge={badge}
         onSignOut={USE_API_AUTH ? () => dispatch(signOutFromService()) : undefined}
       />
-      <ProgrammeFilters />
-      <main className="mx-auto w-full max-w-7xl px-4 py-5 md:px-6">{allowed ? children : <AccessDenied />}</main>
+      <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
+        <AppSidebar session={session} />
+        <div className="min-w-0 flex-1">
+          <ProgrammeFilters />
+          <main className="mx-auto w-full max-w-7xl px-4 py-5 md:px-6">{allowed ? children : <AccessDenied />}</main>
+        </div>
+      </div>
     </div>
   );
 }

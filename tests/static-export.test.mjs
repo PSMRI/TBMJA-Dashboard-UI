@@ -63,7 +63,7 @@ test("the active tab is highlighted with or without the trailing slash a static 
   for (const pathname of ["/villages", "/villages/"]) {
     globalThis.__testLocation = { pathname };
     const markup = renderToStaticMarkup(createElement(AppHeader, props));
-    assert.equal((markup.match(/aria-selected="true"/g) ?? []).length, 1);
-    assert.match(markup, /aria-selected="true"[^>]*>[\s\S]{0,200}?Villages/);
+    assert.equal((markup.match(/aria-current="page"/g) ?? []).length, 1);
+    assert.match(markup, /aria-current="page"[^>]*>[\s\S]{0,200}?Villages/);
   }
 });
