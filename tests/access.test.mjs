@@ -14,6 +14,7 @@ const { DEMO_ACCOUNTS } = await import("../src/lib/api/authApi.ts");
 const { sessionFromLogin } = await import("../src/features/auth/loginSession.ts");
 const { parseLogin } = await import("../src/lib/api/adapters/authAdapter.ts");
 const { AppHeader } = await import("../src/components/layout/AppHeader.tsx");
+const { AppSidebar } = await import("../src/components/layout/AppSidebar.tsx");
 
 const config = (over = {}) => ({ ...ACCESS_CONFIG, ...over });
 const response = fixture.login.data;
@@ -89,13 +90,30 @@ test("the menu hides pages the session cannot open and leaves the rest as they w
 
 test("the menu lists the other modules: Fleet opens its console in a new tab; Inventory, Micro Planning and Admin & masters are inactive placeholders", () => {
   const props = { dataRefreshedAt: "now", teamsNotSynced: null, totalTeams: null, needsActionBadge: 0 };
-  const html = renderToStaticMarkup(createElement(AppHeader, { ...props, session: DEMO_ACCOUNTS[2] }));
+  const session = DEMO_ACCOUNTS[2];
+  const menu = (extra = {}) => renderToStaticMarkup(createElement(AppHeader, { ...props, session, ...extra })) + renderToStaticMarkup(createElement(AppSidebar, { session, ...extra }));
+  const html = menu();
   for (const name of ["Inventory", "Micro Planning", "Fleet", "Admin &amp; masters"]) assert.match(html, new RegExp(name));
   assert.match(html, /<a href="https:\/\/stoptb\.piramalswasthya\.org\/fleet-api\/" target="_blank" rel="noopener noreferrer"[^>]*>/);
   // Placeholders are not links; only the dashboard pages and Fleet are.
   assert.equal((html.match(/aria-disabled="true"/g) ?? []).length, 3);
   assert.equal((html.match(/<a href=/g) ?? []).length, 1 + 8);
   // Roles can hide them like any page.
-  const limited = renderToStaticMarkup(createElement(AppHeader, { ...props, session: { ...DEMO_ACCOUNTS[2], permissions: ["overview"] } }));
+  const limited = menu({ session: { ...session, permissions: ["overview"] } });
   assert.doesNotMatch(limited, /Fleet|Inventory/);
+});
+
+test("the header lists the dashboard pages and the side menu the other modules, each with the label and Soon marker", () => {
+  const session = DEMO_ACCOUNTS[2];
+  const header = renderToStaticMarkup(createElement(AppHeader, { dataRefreshedAt: "14 Dec", teamsNotSynced: 2, totalTeams: 9, needsActionBadge: 3, session }));
+  const side = renderToStaticMarkup(createElement(AppSidebar, { session }));
+  assert.match(header, /Overview[\s\S]*Teams &amp; data/);
+  assert.match(header, /Data refreshed 14 Dec[\s\S]*2 of 9 block teams not synced/);
+  assert.doesNotMatch(header, /Fleet|Inventory|Micro Planning|Admin &amp; masters/);
+  assert.match(side, /Operations &amp; admin/);
+  for (const name of ["Fleet", "Inventory", "Micro Planning", "Admin &amp; masters"]) assert.match(side, new RegExp(name));
+  assert.equal((side.match(/Soon<\/span>/g) ?? []).length, 3);
+  assert.doesNotMatch(side, /Overview|Villages/);
+  // With every module hidden the side menu is not drawn at all.
+  assert.equal(renderToStaticMarkup(createElement(AppSidebar, { session: { ...session, permissions: ["overview"] } })), "");
 });

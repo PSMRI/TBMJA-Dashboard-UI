@@ -45,7 +45,7 @@ export function LoginForm() {
           TB
         </div>
         <div>
-          <p className="text-sm font-semibold text-ink">TBMJA Admin Dashboard</p>
+          <p className="text-sm font-semibold text-ink">Intelligent TB Portal</p>
           <p className="text-xs text-ink-3">TB elimination cascade</p>
         </div>
       </div>

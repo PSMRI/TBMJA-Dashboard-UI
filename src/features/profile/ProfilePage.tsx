@@ -57,20 +57,6 @@ export function ProfilePage({ id }: { id: string }) {
 
       {error && <p className="text-[12px] text-bad">Could not refresh this record. {error}</p>}
 
-      {/* DB-25: the X-ray viewer sits with the rest of the record. */}
-      {data.xray && (
-        <Panel>
-          <PanelHeader
-            title="Chest X-ray"
-            helper="Window, zoom and pan act on pixel values, as a DICOM viewer does"
-          />
-          <PanelBody>
-            <XrayViewer study={data.xray} onRetry={refetch} />
-          </PanelBody>
-          <PanelFooter sources={data.xray.findings.length && data.xray.aiVersion !== "—" ? ["TBMJA_Beneficiary_Profile", data.xray.aiVersion] : ["TBMJA_Beneficiary_Profile"]} />
-        </Panel>
-      )}
-
       <div className="grid gap-4 lg:grid-cols-2">
         {data.groups.map((g) => <Group key={g.title} group={g} />)}
       </div>
@@ -89,6 +75,20 @@ export function ProfilePage({ id }: { id: string }) {
         </PanelBody>
         <PanelFooter sources={["TBMJA_Lastsyncdate"]} />
       </Panel>
+
+      {/* DB-25: the X-ray viewer sits below the record's tables and details. */}
+      {data.xray && (
+        <Panel>
+          <PanelHeader
+            title="Chest X-ray"
+            helper="Window, zoom and pan act on pixel values, as a DICOM viewer does"
+          />
+          <PanelBody>
+            <XrayViewer study={data.xray} onRetry={refetch} />
+          </PanelBody>
+          <PanelFooter sources={data.xray.findings.length && data.xray.aiVersion !== "—" ? ["TBMJA_Beneficiary_Profile", data.xray.aiVersion] : ["TBMJA_Beneficiary_Profile"]} />
+        </Panel>
+      )}
 
       <p className="text-[11px] text-ink-3">
         The name and other identifiers are masked for every dashboard user, on screen and in
