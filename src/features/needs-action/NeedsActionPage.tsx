@@ -8,7 +8,7 @@ import { ChartInfo } from "@/components/ui/ChartInfo";
 import { clsx } from "clsx";
 
 export function NeedsActionPage() {
-  const { data, status, error, context } = useProgrammeNeedsAction();
+  const { data, status, error, context, partialError } = useProgrammeNeedsAction();
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load work queues.{error ? ` ${error}` : ""}</div>;
@@ -23,6 +23,8 @@ export function NeedsActionPage() {
         Open items for the selected geography across the whole campaign, oldest first. Choose whether
         dates follow registration or screening.
       </p>
+
+      {partialError && <p className="text-[12px] text-bad">Some panels could not be loaded. {partialError}</p>}
 
       <div className="grid gap-4 lg:grid-cols-2">
         {data.queues.map((queue) => (

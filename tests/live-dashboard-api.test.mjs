@@ -31,7 +31,7 @@ test("weekly: the current names win, the earlier names still work, and the extra
 test("weekly feeds the chart, every KPI trend and the weekly cases; a series with a gap is left out whole", () => {
   const data = overview({}, { weekly: parseWeekly(live.weekly) });
   assert.deepEqual(data.weekly.slice(5, 6), [{ week: "2026-11-16", screened: 4729, cxr: 3169, presumptive: 2756 }]);
-  assert.deepEqual(data.kpis.map((kpi) => kpi.trend.length), [8, 8, 8, 8, 8]);
+  assert.deepEqual(data.kpis.map((kpi) => kpi.trend.length), [8, 8, 8, 8, 8, 0]);
   assert.deepEqual(data.kpis[3].trend.slice(-3), [1768, 1091, 0]);
   assert.equal(data.weeklyCases.length, 8);
   assert.deepEqual(data.weeklyCases[6], { week: "2026-11-23", detected: 1091, treated: 260 });

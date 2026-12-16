@@ -1,9 +1,19 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { clsx } from "clsx";
 import { AreaChart, Area, ResponsiveContainer } from "recharts";
 import { formatIndianNumber } from "@/lib/utils/format";
 import type { Kpi } from "@/types/overview";
+
+/** A card's `icon` is a glyph unless it names one of these line icons. */
+const LINE_ICONS: Record<string, ReactNode> = {
+  house: (
+    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M3 10.5 12 3l9 7.5" /><path d="M5 9.5V21h14V9.5" /><path d="M10 21v-6h4v6" />
+    </svg>
+  ),
+};
 
 export function KpiCard({ kpi, onClick }: { kpi: Kpi; onClick?: () => void }) {
   const isUp = kpi.changePct !== null && kpi.changePct >= 0;
@@ -29,7 +39,7 @@ export function KpiCard({ kpi, onClick }: { kpi: Kpi; onClick?: () => void }) {
               color: kpi.color,
             }}
           >
-            {kpi.icon}
+            {LINE_ICONS[kpi.icon] ?? kpi.icon}
           </span>
           {kpi.label}
         </div>

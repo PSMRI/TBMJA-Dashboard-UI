@@ -22,9 +22,11 @@ export function useProgrammeProfile(id: string) {
 
   if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refetch: undefined };
   const error = record.isError ? apiErrorMessage(record.error) : null;
+  const data = record.currentData ? profileModel(record.currentData) : null;
   return {
-    data: record.currentData ? profileModel(record.currentData) : null,
-    status: error ? "failed" as const : record.currentData ? "succeeded" as const : "loading" as const,
+    data,
+    // A loaded record stays on screen when a later refresh fails; the error is then only a notice.
+    status: data ? "succeeded" as const : error ? "failed" as const : "loading" as const,
     error,
     // A new request returns new file links; the X-ray viewer's Retry uses it.
     refetch: record.refetch,

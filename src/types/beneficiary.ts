@@ -28,7 +28,7 @@ export interface XrayFinding {
   label: string;
   score: number;
   /** Normalised 0-1 box over the image: [x, y, width, height]. */
-  box: [number, number, number, number];
+  box?: [number, number, number, number];
 }
 
 export interface XrayStudy {
@@ -49,6 +49,10 @@ export interface XrayStudy {
   radiologistRead: string;
   aiVersion: string;
   findings: XrayFinding[];
+  /** The annotated heat-map picture, when the record has one. */
+  heatmapUrl?: string | null;
+  /** The AI's one-line summary of the X-ray. */
+  aiSummary?: string;
 }
 
 export interface BeneficiaryProfile {

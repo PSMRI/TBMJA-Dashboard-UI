@@ -23,7 +23,7 @@ for (const fixture of fixtures) {
   });
 }
 
-test("cascade funnel prints the count beside a bar too short to hold it, and a dash for a missing rate", async () => {
+test("cascade funnel prints every count after its bar, a dash for a missing rate, and no performance legend", async () => {
   const { renderToStaticMarkup } = await import("react-dom/server");
   const { createElement } = await import("react");
   const { CascadeFunnel } = await import("../src/components/charts/CascadeFunnel.tsx");
@@ -31,8 +31,9 @@ test("cascade funnel prints the count beside a bar too short to hold it, and a d
     { stage: "Wide", count: 1000, widthPct: 100, tone: "blue" },
     { stage: "Narrow", count: 312, widthPct: 8, tone: "warn", rateLabel: "10.9% initiated" },
   ] }));
-  assert.match(html, /px-2\.5">312<\/span><\/div>|<\/div><span[^>]*>312<\/span>/);
+  assert.match(html, /<span class="whitespace-nowrap[^>]*>1,000<\/span>/);
+  assert.match(html, /<span class="whitespace-nowrap[^>]*>312<\/span>/);
   assert.match(html, /10\.9% initiated/);
   assert.match(html, />—</);
-  assert.match(html, /Needs attention/);
+  assert.doesNotMatch(html, /On track|Needs attention/);
 });

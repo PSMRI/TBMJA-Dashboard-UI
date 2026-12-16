@@ -55,6 +55,8 @@ export function ProfilePage({ id }: { id: string }) {
 
       {(data.path || data.consent) && <p className="text-[11px] text-ink-3">{[data.path, data.consent?.label].filter(Boolean).join(" · ")}</p>}
 
+      {error && <p className="text-[12px] text-bad">Could not refresh this record. {error}</p>}
+
       {/* DB-25: the X-ray viewer sits with the rest of the record. */}
       {data.xray && (
         <Panel>
@@ -65,7 +67,7 @@ export function ProfilePage({ id }: { id: string }) {
           <PanelBody>
             <XrayViewer study={data.xray} onRetry={refetch} />
           </PanelBody>
-          <PanelFooter sources={data.xray.findings.length ? ["TBMJA_Beneficiary_Profile", "qXR v4.0"] : ["TBMJA_Beneficiary_Profile"]} />
+          <PanelFooter sources={data.xray.findings.length && data.xray.aiVersion !== "—" ? ["TBMJA_Beneficiary_Profile", data.xray.aiVersion] : ["TBMJA_Beneficiary_Profile"]} />
         </Panel>
       )}
 
