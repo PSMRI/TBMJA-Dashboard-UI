@@ -174,13 +174,19 @@ test("weekly uses structured dates/counts and discards server SVG; unknown serie
 });
 
 test("outcomes extras feed the Overview, and stay null when the API omits or malforms them", () => {
-  const extras = { sputumCollected: 8213, change: { screened: -96.7, cxr: 9.1, presumptive: 6.8, tbDetected: -2.1, treated: 3.5 },
+  const extras = { sputumCollected: 8213, households: 4419, change: { screened: -96.7, cxr: 9.1, presumptive: 6.8, tbDetected: -2.1, treated: 3.5, households: -92 },
     tbFound: { bacteriologicallyConfirmed: 4263, rifampicinResistant: 1872, drugSensitive: 2391, clinicallyDiagnosed: null } };
   const outcomes = parseOutcomes({ ...fixture.outcomes, ...extras });
   assert.deepEqual(outcomes.change, extras.change);
   assert.deepEqual(outcomes.tbFound, extras.tbFound);
   const data = dashboardModel(outcomes, INITIAL_FILTERS);
-  assert.deepEqual(data.kpis.map((kpi) => kpi.changePct), [-96.7, 9.1, 6.8, -2.1, 3.5]);
+  assert.deepEqual(data.kpis.map((kpi) => kpi.changePct), [-96.7, 9.1, 6.8, -2.1, 3.5, -92]);
+  const households = data.kpis[5];
+  assert.deepEqual([households.label, households.value, households.subText, households.trend, households.href], ["Households", 4419, "Unique households registered", [55238, 4419], "/villages"]);
+  assert.equal(households.icon, "house");
+  // A backend that does not send households leaves the card unavailable, never zero.
+  const without = dashboardModel(parseOutcomes(fixture.outcomes), INITIAL_FILTERS).kpis[5];
+  assert.deepEqual([without.value, without.changePct], [null, null]);
   const sputum = data.cascadeFunnel.find((row) => row.stage === "Sputum collected");
   assert.equal(sputum.count, 8213);
   assert.equal(sputum.rateLabel, undefined);
@@ -564,4 +570,51 @@ test("stale block teams are named from the camps list", () => {
   assert.deepEqual(stale.rows.map((row) => [row.key, row.name, row.context, row.value]), [["999", "Team 999", "—", "Never"], ["403", "Van 1", "Raichur", "30 Nov, 13:32"]]);
   assert.match(model({ staleTeamIds: [] }).unavailable, /Every block team has synced within 24 h/);
   assert.match(model({}).unavailable, /Not available/);
+});
+
+test("the Needs action query (and so the tab badge) does not depend on the route it is read from", async () => {
+  const { useProgrammeNeedsAction } = await import("../src/features/needs-action/useProgrammeNeedsAction.ts");
+  const paramsAt = async (pathname) => {
+    globalThis.__testLocation = { pathname };
+    let params;
+    await withRequests(allResponse, async (_request, store) => { params = hookResult(useProgrammeNeedsAction, store).context.params; });
+    return params;
+  };
+  try {
+    const onOverview = await paramsAt("/overview");
+    assert.deepEqual(onOverview, { dateBasis: "registration" });
+    assert.deepEqual(await paramsAt("/beneficiaries"), onOverview);
+    assert.deepEqual(await paramsAt("/needs-action"), onOverview);
+  } finally { globalThis.__testLocation = { pathname: "/beneficiaries" }; }
+});
+
+test("a failed camps request is reported while the work queues still load", async () => {
+  const { useProgrammeNeedsAction } = await import("../src/features/needs-action/useProgrammeNeedsAction.ts");
+  const ours = { params: { dateBasis: "registration" }, sessionKey: "user-a" };
+  await withRequests(async (request) => new URL(request.url).pathname === "/api/camps"
+    ? Response.json({ error: "unavailable" }, { status: 500 }) : allResponse(request), async (request, store) => {
+    await request("getFollowup", ours);
+    await request("getCamps", ours);
+    const result = hookResult(useProgrammeNeedsAction, store);
+    assert.ok(result.data, "the queues load without camps");
+    assert.match(result.partialError, /500/);
+  });
+});
+
+test("a loaded record stays on screen when a later refresh of it fails", async () => {
+  const { useProgrammeProfile } = await import("../src/features/profile/useProgrammeProfile.ts");
+  const { beneficiaryApi } = await import("../src/lib/api/endpoints/beneficiaryApi.ts");
+  const args = { id: "7", sessionKey: "user-a" };
+  let healthy = true;
+  await withRequests(async () => healthy ? Response.json({ id: 7, name: "A" }) : Response.json({ error: "down" }, { status: 500 }), async (_request, store) => {
+    const first = store.dispatch(beneficiaryApi.endpoints.getBeneficiaryProfile.initiate(args));
+    await first;
+    healthy = false;
+    await store.dispatch(beneficiaryApi.endpoints.getBeneficiaryProfile.initiate(args, { forceRefetch: true }));
+    const result = hookResult(() => useProgrammeProfile("7"), store);
+    first.unsubscribe();
+    assert.equal(result.status, "succeeded");
+    assert.ok(result.data);
+    assert.match(result.error, /500/);
+  });
 });

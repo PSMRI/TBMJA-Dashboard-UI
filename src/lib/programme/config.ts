@@ -14,7 +14,7 @@ export const USE_API_DASHBOARD = (process.env.NEXT_PUBLIC_DASHBOARD_SOURCE ?? (A
 
 
 /** Real sign-in against the login service. Demo (default) keeps the sample accounts. */
-/** The fleet console the "Fleet" menu item opens. Set per environment; the default is the UAT address. */
+/** The fleet console the "Fleet" menu item opens. Set per environment; there is no default, and without it the menu item stays a placeholder. */
 export const FLEET_URL = process.env.NEXT_PUBLIC_FLEET_URL;
 
 export const USE_API_AUTH = process.env.NEXT_PUBLIC_AUTH_SOURCE === "api";

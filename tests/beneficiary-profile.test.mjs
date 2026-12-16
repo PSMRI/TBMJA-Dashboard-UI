@@ -113,9 +113,9 @@ test("the X-ray is the record's DICOM document; the heatmap and unusable documen
   const doc = (over) => ({ id: 1, label: "Chest X-ray image", orderType: "XRAY_CHEST", contentType: "application/dicom", inS3: true, url: dcm, urlExpiresIn: 300, ...over });
   const xray = (documents, extra = {}) => parseBeneficiaryProfile({ ...documented, documents, documentsViewer: true, ...extra }).xray;
   const heatmap = doc({ id: 2, label: "Chest X-ray annotated heatmap", contentType: "image/png", url: png });
-  assert.deepEqual(xray([heatmap, doc()]), { url: dcm, kind: "dicom" });
+  assert.deepEqual(xray([heatmap, doc()]), { url: dcm, kind: "dicom", heatmapUrl: png });
   assert.equal(xray([heatmap]), null);
-  assert.deepEqual(xray([doc({ contentType: "image/jpeg", url: png })]), { url: png, kind: "image" });
+  assert.deepEqual(xray([doc({ contentType: "image/jpeg", url: png })]), { url: png, kind: "image", heatmapUrl: null });
   assert.equal(xray([doc({ orderType: "LAB_REPORT" })]), null);
   assert.equal(xray([doc({ url: "javascript:alert(1)" }), doc({ url: undefined })]), null);
   assert.equal(xray([doc()], { documentsViewer: false }), null);
@@ -129,4 +129,25 @@ test("the radiologist read shows the record's chest X-ray result, and — when t
   const read = (cxr) => profileModel(parseBeneficiaryProfile({ ...documented, cxr, documents, documentsViewer: true })).xray.radiologistRead;
   assert.equal(read({ facts: [["Chest X-ray result", "TB Presumptive"]] }), "TB Presumptive");
   assert.equal(read({ facts: [] }), "—");
+});
+
+test("the AI reading and heat-map come from what the API sends; scores without a position draw no boxes", async () => {
+  const { XrayViewer } = await import("../src/components/xray/XrayViewer.tsx");
+  const { createElement } = await import("react");
+  const { renderToStaticMarkup } = await import("react-dom/server");
+  const dcm = "https://bucket.s3.amazonaws.com/1.dcm?sig=a", png = "https://bucket.s3.amazonaws.com/2.png?sig=b";
+  const cxr = { facts: [["Chest X-ray result", "TB Presumptive"], ["Visit date", "18 Nov 2026"]], ai: { summary: "TB Presumptive", provider: "DRONGOAI", findings: [
+    { name: "Tuberculosis", presence: true, confidence: 0.582 }, { name: "Cardiomegaly", presence: false, confidence: 0.081 }, { name: "Bad", confidence: 4 }, { confidence: 0.5 } ] } };
+  const documents = [{ orderType: "XRAY_CHEST", contentType: "application/dicom", url: dcm },
+    { orderType: "XRAY_CHEST", label: "Chest X-ray annotated heatmap (image)", contentType: "image/png", url: png }];
+  const study = profileModel(parseBeneficiaryProfile({ ...documented, cxr, documents, documentsViewer: true })).xray;
+  assert.deepEqual(study.findings, [{ label: "Tuberculosis", score: 0.582 }, { label: "Cardiomegaly", score: 0.081 }]);
+  assert.deepEqual([study.heatmapUrl, study.aiSummary, study.aiVersion, study.acquiredAt], [png, "TB Presumptive", "DRONGOAI", "18 Nov 2026"]);
+  const html = renderToStaticMarkup(createElement(XrayViewer, { study }));
+  assert.match(html, /AI result · DRONGOAI/);
+  assert.match(html, /Tuberculosis/);
+  assert.match(html, /AI heat-map/);
+  assert.doesNotMatch(html, /AI findings/);
+  const none = profileModel(parseBeneficiaryProfile({ ...documented, documents, documentsViewer: true })).xray;
+  assert.deepEqual([none.findings, none.aiSummary], [[], undefined]);
 });

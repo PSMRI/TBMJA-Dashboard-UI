@@ -20,6 +20,7 @@ export function parseOutcomes(raw: unknown): OutcomesResponse {
   return {
     ...Object.fromEntries(OUTCOME_KEYS.map((key) => [key, count(data[key], key)])),
     sputumCollected: optionalCount(data.sputumCollected),
+    households: optionalCount(data.households),
     symptomatic: optionalCount(data.symptomatic),
     abnormalCxr: optionalCount(data.abnormalCxr),
     change: optionalGroup(OUTCOME_CHANGE_KEYS, data.change, optionalNumber),

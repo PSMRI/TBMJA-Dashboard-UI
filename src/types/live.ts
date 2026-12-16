@@ -24,13 +24,15 @@ export interface OutcomesResponse {
   symptomatic: number | null;
   /** People with an abnormal chest X-ray, distinct from `abnormalXray` (X-ray only). Null when not sent. */
   abnormalCxr: number | null;
+  /** Unique households registered (counted by registration date). Null when the API does not send it. */
+  households: number | null;
   /** Percentage change against the previous period; null where the API sends none. */
   change: Record<OutcomeChangeKey, number | null>;
   /** TB detected, by how it was found; null where the API has no rule for it yet. */
   tbFound: Record<TbFoundKey, number | null>;
 }
 
-export const OUTCOME_CHANGE_KEYS = ["screened", "cxr", "presumptive", "tbDetected", "treated"] as const;
+export const OUTCOME_CHANGE_KEYS = ["screened", "cxr", "presumptive", "tbDetected", "treated", "households"] as const;
 export type OutcomeChangeKey = (typeof OUTCOME_CHANGE_KEYS)[number];
 export const TB_FOUND_KEYS = ["bacteriologicallyConfirmed", "rifampicinResistant", "drugSensitive", "clinicallyDiagnosed"] as const;
 export type TbFoundKey = (typeof TB_FOUND_KEYS)[number];

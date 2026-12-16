@@ -63,12 +63,18 @@ async function loadDicom(url: string): Promise<LoadedPixels> {
   const loading = loader.wadouri.loadImage(imageId) as { promise: Promise<Types.IImage>; decache?: () => void };
   let image;
   try { image = await loading.promise; }
-  catch { throw new Error(`The DICOM file could not be loaded. ${EXPIRED}`); }
+  catch {
+    // A decode failure leaves the downloaded file in the loader's cache; release it.
+    loading.decache?.();
+    throw new Error(`The DICOM file could not be loaded. ${EXPIRED}`);
+  }
   try {
     if (image.color) throw new Error("Colour DICOM images are not supported.");
     const raw = image.getPixelData();
     const pixels = new Float32Array(raw.length);
-    for (let i = 0; i < raw.length; i++) pixels[i] = raw[i] * image.slope + image.intercept;
+    // The loader already applies the file's rescale slope/intercept (pre-scaling); apply it only when it did not.
+    const [slope, intercept] = image.preScale?.scaled ? [1, 0] : [image.slope, image.intercept];
+    for (let i = 0; i < raw.length; i++) pixels[i] = raw[i] * slope + intercept;
     const centre = Array.isArray(image.windowCenter) ? image.windowCenter[0] : image.windowCenter;
     const span = Array.isArray(image.windowWidth) ? image.windowWidth[0] : image.windowWidth;
     return summarise(pixels, image.columns, image.rows, centre, span, image.invert);

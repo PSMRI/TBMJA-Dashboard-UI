@@ -18,14 +18,32 @@ const webLink = (value: unknown): string | null => typeof value === "string" && 
  */
 function xrayFile(data: Record<string, unknown>): BeneficiaryProfileData["xray"] {
   if (data.documentsViewer === false) return null;
-  const files = (Array.isArray(data.documents) ? data.documents : []).flatMap((value) => {
+  const heatmapLabel = /heatmap/i;
+  const docs = (Array.isArray(data.documents) ? data.documents : []).flatMap((value) => {
     const doc = value && typeof value === "object" ? value as Record<string, unknown> : {};
     const url = webLink(doc.url);
     const type = typeof doc.contentType === "string" ? doc.contentType : "";
-    const kind = /dicom/i.test(type) ? "dicom" as const : /^image\/(png|jpe?g|webp)$/i.test(type) && !/heatmap/i.test(String(doc.label ?? "")) ? "image" as const : null;
-    return doc.orderType === "XRAY_CHEST" && url && kind ? [{ url, kind }] : [];
+    const heatmap = heatmapLabel.test(String(doc.label ?? ""));
+    const kind = /dicom/i.test(type) ? "dicom" as const : /^image\/(png|jpe?g|webp)$/i.test(type) && !heatmap ? "image" as const : null;
+    return doc.orderType === "XRAY_CHEST" && url ? [{ url, kind, heatmap: heatmap && /^image\//i.test(type) }] : [];
   });
-  return files.find((file) => file.kind === "dicom") ?? files[0] ?? null;
+  const files = docs.flatMap((doc) => doc.kind ? [{ url: doc.url, kind: doc.kind }] : []);
+  const file = files.find((entry) => entry.kind === "dicom") ?? files[0];
+  return file ? { ...file, heatmapUrl: docs.find((doc) => doc.heatmap)?.url ?? null } : null;
+}
+
+/** `cxr.ai`: a summary and a 0-1 confidence per condition. An entry without a usable score is skipped. */
+function aiReading(cxr: unknown): BeneficiaryProfileData["ai"] {
+  const ai = cxr && typeof cxr === "object" ? (cxr as Record<string, unknown>).ai : null;
+  if (!ai || typeof ai !== "object") return null;
+  const data = ai as Record<string, unknown>;
+  const findings = (Array.isArray(data.findings) ? data.findings : []).flatMap((value) => {
+    const row = value && typeof value === "object" ? value as Record<string, unknown> : {};
+    const score = row.confidence;
+    return typeof row.name === "string" && typeof score === "number" && score >= 0 && score <= 1 ? [{ label: row.name, score }] : [];
+  });
+  const summary = optionalText(data.summary), provider = optionalText(data.provider);
+  return findings.length || summary ? { summary, provider, findings } : null;
 }
 
 export function parseBeneficiaryProfile(raw: unknown): BeneficiaryProfileData {
@@ -46,6 +64,6 @@ export function parseBeneficiaryProfile(raw: unknown): BeneficiaryProfileData {
     identity: pairs(data.identity), vitals: pairs(data.vitals), symptoms: pairs(data.symptoms), risks: pairs(data.risks),
     cxr: facts(data.cxr), sputum: facts(data.sputum), culture: facts(data.culture), clinical: pairs(data.clinical),
     wgs: wgs && wgs.length ? wgs : null, other: pairs(data.other), treatment: pairs(data.treatment),
-    householdInfo: pairs(data.householdInfo), contacts, vital: pairs(data.vital), audit: pairs(data.audit), xray: xrayFile(data),
+    householdInfo: pairs(data.householdInfo), contacts, vital: pairs(data.vital), audit: pairs(data.audit), xray: xrayFile(data), ai: aiReading(data.cxr),
   };
 }

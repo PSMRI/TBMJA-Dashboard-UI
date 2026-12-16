@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { clsx } from "clsx";
 import { useProgrammeDashboard } from "./useProgrammeDashboard";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { ChartInfo } from "@/components/ui/ChartInfo";
@@ -61,7 +62,7 @@ export function OverviewPage() {
       <ProgrammeGeography sample={data} />
 
       {/* KPI cards */}
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-5">
+      <section className={clsx("grid gap-3 sm:grid-cols-2", data.kpis.length > 5 ? "xl:grid-cols-3 2xl:grid-cols-6" : "xl:grid-cols-5")}>
         {data.kpis.map((kpi) => (
           <KpiCard key={kpi.id} kpi={kpi} onClick={() => router.push(kpi.href)} />
         ))}

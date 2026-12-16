@@ -27,5 +27,7 @@ export interface BeneficiaryProfileData {
   vital: ProfilePair[];
   audit: ProfilePair[];
   /** The chest X-ray file to open; null when the API sends none. The link is short-lived, so it is fetched with each record. */
-  xray: { url: string; kind: "dicom" | "image" } | null;
+  xray: { url: string; kind: "dicom" | "image"; /** The annotated heat-map picture, when the record has one. */ heatmapUrl: string | null } | null;
+  /** The AI reading of the X-ray: its summary and one 0-1 score per condition; null when the API sends none. */
+  ai: { summary: string | null; provider: string | null; findings: { label: string; score: number }[] } | null;
 }

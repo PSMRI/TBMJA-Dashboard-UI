@@ -40,10 +40,14 @@ export function dashboardModel(
     ongoing: camps?.summary.ongoing ?? null, conducted: camps?.summary.conducted ?? null, "mop-up": camps?.summary.mopUp ?? null,
   };
   const weeks = weekly?.weekly ?? [];
+  // Households have no weekly series, so the line runs from the previous period (worked out from the API's own change) to this one.
+  const households = o.households !== null && o.change.households !== null && o.change.households > -100
+    ? [Math.round(o.households / (1 + o.change.households / 100)), o.households] : [];
   const trends: Record<string, number[]> = {
     screened: weeks.map((point) => point.screened),
     cxr: weeklySeries(weeks, (point) => point.cxr), presumptive: weeklySeries(weeks, (point) => point.presumptive),
     detected: weeklySeries(weeks, (point) => point.tbDetected), treatment: weeklySeries(weeks, (point) => point.treated),
+    households,
   };
   // Drug-sensitive and resistant TB together make up the confirmed cases. Clinically diagnosed cases are not recorded,
   // so that slice is left out rather than drawn as zero; the ring waits for both parts it can show.
@@ -56,9 +60,9 @@ export function dashboardModel(
         ...(found.clinicallyDiagnosed !== null ? [{ ...ring[2], value: found.clinicallyDiagnosed }] : []),
       ]
     : ring.map((row) => ({ ...row, value: null }));
-  const values: Record<string, number | null> = { screened: o.screened, cxr: o.cxr, presumptive: o.presumptive, detected: o.tbDetected, treatment: o.treated };
+  const values: Record<string, number | null> = { screened: o.screened, cxr: o.cxr, presumptive: o.presumptive, detected: o.tbDetected, treatment: o.treated, households: o.households };
   const changes: Record<string, number | null> = {
-    screened: o.change.screened, cxr: o.change.cxr, presumptive: o.change.presumptive, detected: o.change.tbDetected, treatment: o.change.treated,
+    screened: o.change.screened, cxr: o.change.cxr, presumptive: o.change.presumptive, detected: o.change.tbDetected, treatment: o.change.treated, households: o.change.households,
   };
   const subText: Record<string, string> = {
     screened: `${formatPercent(coverage)} of ${formatIndianNumber(enumerated)} enumerated`,
@@ -66,6 +70,7 @@ export function dashboardModel(
     presumptive: `${formatIndianNumber(o.sputumCollected)} sputum collected`,
     detected: `NNS ${formatIndianNumber(nns)} · ${formatPercent(ratio(o.conf, o.truenat))} positivity`,
     treatment: `${formatPercent(initiation)} of diagnosed`,
+    households: "Unique households registered",
   };
   const benchmarkValues: Record<string, number | null> = {
     coverage, cxr, truenat, positivity: ratio(o.conf, o.truenat), initiation, camps: null,

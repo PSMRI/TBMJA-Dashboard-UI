@@ -17,17 +17,18 @@ function refreshedLabel(value: string | null) {
 
 export function useProgrammeNeedsAction() {
   const sample = useAppSelector((state) => state.needsAction);
-  const query = useProgrammeQuery({ enabled: USE_API_DASHBOARD });
+  // Always the Needs action profile: the tab badge in the layout reads this on every page and must not vary with the route.
+  const query = useProgrammeQuery({ enabled: USE_API_DASHBOARD, path: "/needs-action" });
   // Open items: the shared query applies the geography, the date basis and any chosen range.
   const { context, skip } = query;
   const result = useGetFollowupQuery(context, { skip });
-  // Optional: a failure here leaves only the mop-up panel unavailable.
+  // Optional: a failure here leaves only the mop-up and stale-team panels unavailable, and is reported.
   const camps = useGetCampsQuery(context, { skip: skip || !USE_API_CAMPS });
   useSampleFallback(USE_API_DASHBOARD, query, loadNeedsAction);
-  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refreshedAt: null, context };
-  const { error, ready, status } = combineQueries({ skip, validationError: query.validationError }, [result]);
+  if (!USE_API_DASHBOARD) return { data: sample.data, status: sample.status, error: sample.error, refreshedAt: null, context, partialError: null };
+  const { error, ready, status, partialError } = combineQueries({ skip, validationError: query.validationError }, [result], [camps]);
   return {
-    data: ready ? needsActionModel(result.currentData!, camps.currentData) : null, status, error,
+    data: ready ? needsActionModel(result.currentData!, camps.currentData) : null, status, error, partialError,
     refreshedAt: refreshedLabel(result.currentData?.reportingAsOf ?? null), context,
   };
 }

@@ -36,13 +36,13 @@ export function combineQueries(
  */
 export function useSampleFallback(
   apiEnabled: boolean,
-  query: Pick<ProgrammeQuery, "filters" | "session">,
-  load: (args: { filters: ProgrammeQuery["filters"]; scope: NonNullable<ProgrammeQuery["session"]>["scope"] }) => ThunkAction<unknown, RootState, unknown, UnknownAction>,
+  query: Pick<ProgrammeQuery, "effectiveFilters" | "session">,
+  load: (args: { filters: ProgrammeQuery["effectiveFilters"]; scope: NonNullable<ProgrammeQuery["session"]>["scope"] }) => ThunkAction<unknown, RootState, unknown, UnknownAction>,
 ) {
   const dispatch = useAppDispatch();
   useEffect(() => {
-    if (!apiEnabled && query.session) dispatch(load({ filters: query.filters, scope: query.session.scope }));
+    if (!apiEnabled && query.session) dispatch(load({ filters: query.effectiveFilters, scope: query.session.scope }));
     // `load` is a stable module-level action creator.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dispatch, query.filters, query.session]);
+  }, [dispatch, query.effectiveFilters, query.session]);
 }

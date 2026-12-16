@@ -27,9 +27,14 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
   const [zoom, setZoom] = useState(1);
   const [pan, setPan] = useState({ x: 0, y: 0 });
   const [showAi, setShowAi] = useState(true);
+  const [showHeat, setShowHeat] = useState(false);
+  const [heatFailed, setHeatFailed] = useState<string | null>(null);
   const drag = useRef<{ x: number; y: number } | null>(null);
 
   const suggestive = study.findings.some((f) => f.score >= 0.5);
+  // Scores arrive without a position; only findings that carry a box can be drawn over the picture.
+  const boxed = study.findings.filter((f) => f.box && f.score >= 0.5);
+  const heatmap = study.heatmapUrl && heatFailed !== study.heatmapUrl ? study.heatmapUrl : null;
   const { source } = study;
   const link = source.kind === "synthetic" ? null : source.url;
   const kind = source.kind;
@@ -55,8 +60,10 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
   }, [study.source, suggestive, image]);
   const columns = image?.width ?? SIZE;
   const rows = image?.height ?? SIZE;
+  // The file's own window defaults must stay reachable, so the bounds include them.
+  const step = image ? Math.max((image.max - image.min) / 200, 1) : 1;
   const range = image
-    ? { centre: [image.min, image.max, Math.max((image.max - image.min) / 200, 1)], width: [1, Math.max(image.max - image.min, 1), Math.max((image.max - image.min) / 200, 1)] }
+    ? { centre: [Math.min(image.min, image.windowCenter), Math.max(image.max, image.windowCenter), step], width: [1, Math.max(image.max - image.min, image.windowWidth, 1), step] }
     : SAMPLE_RANGE;
 
   useEffect(() => {
@@ -106,7 +113,7 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
           >
             <canvas ref={canvasRef} width={columns} height={rows} className="h-full w-full object-contain" />
 
-            {showAi && study.findings.filter((f) => f.score >= 0.5).map((f) => (
+            {showAi && boxed.map((f) => f.box && (
               <div
                 key={f.label}
                 className="absolute border-2 border-[#eb6834]"
@@ -120,6 +127,11 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
                 </span>
               </div>
             ))}
+
+            {showHeat && heatmap && (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={heatmap} alt="AI heat-map" onError={() => setHeatFailed(heatmap)} className="absolute inset-0 h-full w-full object-contain" />
+            )}
           </div>
 
           {link && !image && (
@@ -157,7 +169,8 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
               onChange={(e) => setZoom(Number(e.target.value))} className="w-20" />
           </label>
           <Toggle on={invert} onClick={() => setInvert((v) => !v)}>Invert</Toggle>
-          {study.findings.length > 0 && <Toggle on={showAi} onClick={() => setShowAi((v) => !v)}>AI findings</Toggle>}
+          {study.findings.some((f) => f.box) && <Toggle on={showAi} onClick={() => setShowAi((v) => !v)}>AI findings</Toggle>}
+          {heatmap && <Toggle on={showHeat} onClick={() => setShowHeat((v) => !v)}>AI heat-map</Toggle>}
           <button onClick={reset} className="font-medium text-primary hover:underline">Reset</button>
         </div>
       </div>
@@ -174,7 +187,8 @@ export function XrayViewer({ study, onRetry }: { study: XrayStudy; /** Fetches t
           <p className="text-ink-2">{study.radiologistRead}</p>
         </Meta>
 
-        {study.findings.length > 0 && <Meta title={`AI result · ${study.aiVersion}`}>
+        {study.findings.length > 0 && <Meta title={study.aiVersion === "—" ? "AI result" : `AI result · ${study.aiVersion}`}>
+          {study.aiSummary && <p className="pb-1 font-medium text-ink-2">{study.aiSummary}</p>}
           {study.findings.map((f) => (
             <div key={f.label} className="flex items-center justify-between gap-2 py-0.5">
               <span className="text-ink-2">{f.label}</span>
