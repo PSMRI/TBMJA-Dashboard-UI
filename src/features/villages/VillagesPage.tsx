@@ -1,6 +1,8 @@
 "use client";
 
 import { useState } from "react";
+import { Pager } from "@/components/ui/Pager";
+import { pageCount, usePageState } from "@/lib/hooks/usePageState";
 import { clsx } from "clsx";
 import { useAppDispatch } from "@/lib/hooks/redux";
 import { useProgrammeCamps } from "./useProgrammeCamps";
@@ -15,12 +17,16 @@ import type { VillageListRow } from "@/types/villages";
 
 type SortKey = "name" | "status" | "screened" | "coverage";
 
+/** Rows drawn at a time. Search and sorting still cover every loaded village, so a page is a slice of that result. */
+export const PAGE_SIZE = 25;
+
 export function VillagesPage() {
   const dispatch = useAppDispatch();
-  const { data, status, filters, partialError } = useProgrammeCamps();
+  const { data, status, filters, partialError, exportCsv, exporting, exportError } = useProgrammeCamps();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<SortKey>("screened");
   const [asc, setAsc] = useState(false);
+  const { page: requestedPage, setPage } = usePageState(JSON.stringify([query.trim().toLowerCase(), sort, asc, data?.scopeLabel, data?.rows.length]));
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load villages.</div>;
@@ -40,6 +46,10 @@ export function VillagesPage() {
       return ((a.screened ?? -1) - (b.screened ?? -1)) * dir;
     });
 
+  const pages = pageCount(rows.length, PAGE_SIZE);
+  const page = Math.min(requestedPage, pages - 1);
+  const shown = rows.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+
   const toggleSort = (key: SortKey) => {
     if (key === sort) setAsc((v) => !v);
     else { setSort(key); setAsc(false); }
@@ -55,7 +65,16 @@ export function VillagesPage() {
           title={`Villages · ${data.scopeLabel}`}
           info={<ChartInfo source="camps" />}
           helper={`${formatIndianNumber(data.totals.villages)} ${data.totals.villages === 1 ? "village" : "villages"} · ${formatIndianNumber(data.totals.screened)} screened · ${formatPercent(data.totals.coverage)} coverage`}
-          action={<button className="ml-3 font-medium text-primary hover:underline">Download CSV</button>}
+          action={
+            <>
+              {exportError && <span className="ml-3 text-[11px] text-bad">{exportError}</span>}
+              <button
+                onClick={exportCsv ? () => void exportCsv().catch(() => undefined) : undefined}
+                disabled={exporting}
+                className="ml-3 font-medium text-primary hover:underline"
+              >{exporting ? "Preparing…" : "Download CSV"}</button>
+            </>
+          }
         />
 
         <div className="border-b border-line-soft px-4 py-3">
@@ -83,7 +102,7 @@ export function VillagesPage() {
                 </tr>
               </thead>
               <tbody>
-                {rows.map((row) => (
+                {shown.map((row) => (
                   <Row
                     key={row.id}
                     row={row}
@@ -103,13 +122,14 @@ export function VillagesPage() {
               </tbody>
             </table>
           </div>
+          <Pager page={page} pages={pages} total={rows.length} pageSize={PAGE_SIZE} noun={term ? "matching villages" : "villages"} onPage={setPage} />
         </PanelBody>
         <PanelFooter sources={["TBMJA_data"]} />
       </Panel>
 
       <p className="text-[11px] text-ink-3">
-        Select a village to open its camp summary. Sorting and search run on the loaded page here;
-        with live data both move to the server, along with paging.
+        Select a village to open its camp summary. Search, sorting and paging cover the villages loaded for the
+        current filters.
       </p>
     </div>
   );

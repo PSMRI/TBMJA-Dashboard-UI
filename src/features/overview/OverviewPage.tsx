@@ -210,6 +210,9 @@ export function OverviewPage() {
         <DataTable
           columns={performanceColumns}
           rows={data.performance}
+          pageSize={15}
+          resetKey={data.performanceLevel}
+          noun={`${data.performanceLevel.toLowerCase()}s`}
           rowKey={(r) => r.id ?? r.name}
           onRowClick={(r) => router.push(`/cascade?area=${encodeURIComponent(r.name)}`)}
         />

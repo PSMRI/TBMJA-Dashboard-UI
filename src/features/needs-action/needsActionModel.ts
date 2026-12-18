@@ -72,7 +72,7 @@ export function needsActionBadge(queues: NeedsActionQueue[]): number {
 
 /** The follow-up API's lists, laid out as the Needs action page. Anything it does not send is marked unavailable. */
 /** `camps` is optional: the panels it feeds read "not available" until the camps API answers. */
-export function needsActionModel(data: FollowupData, camps?: Pick<CampsData, "camps" | "sync" | "mopUpVillages"> | null): NeedsActionData {
+export function needsActionModel(data: FollowupData, camps?: (Pick<CampsData, "camps" | "sync" | "mopUpVillages"> & { summary?: Pick<CampsData["summary"], "mopUp"> }) | null): NeedsActionData {
   const mopUpVillages = camps?.mopUpVillages;
   const byKey = (key: string) => data.lists.find((entry) => entry.key === key);
   /** Areas with open items in one queue, largest first. */
@@ -86,7 +86,7 @@ export function needsActionModel(data: FollowupData, camps?: Pick<CampsData, "ca
     return {
       id: panel.id, title: panel.title, columns: ["District", "Share of all", "People"], sources: [SOURCE], explainScope: "byDistrict",
       subtitle: found ? `${panel.subtitle} · ${formatIndianNumber(found.count)} people in all` : panel.subtitle,
-      rows: areas.slice(0, TOP_AREAS).map(({ area, n }): SupportingListRow => ({ name: area.name, context: share(n), value: formatIndianNumber(n) })),
+      rows: areas.map(({ area, n }): SupportingListRow => ({ name: area.name, context: share(n), value: formatIndianNumber(n) })),
       unavailable: !found ? NOT_YET : data.byDistrict ? undefined : NOT_SPLIT,
     };
   });
@@ -107,9 +107,13 @@ export function needsActionModel(data: FollowupData, camps?: Pick<CampsData, "ca
       .map((team): SupportingListRow => ({ key: team.id, name: team.name, context: team.district, value: team.syncedAt ? `${dayLabel(team.syncedAt)}, ${team.syncedAt.slice(11, 16)}` : "Never" })),
     unavailable: !staleIds ? NOT_YET : staleIds.length === 0 ? `Every block team has synced within ${camps?.sync.staleHours ?? 24} h.` : undefined,
   };
+  // The list says how many it holds; when the API counts more villages than it listed, say so rather than imply it is complete.
+  const mopUpTotal = camps?.summary?.mopUp ?? null;
+  const mopUpNote = mopUpVillages && mopUpVillages.length > 0
+    ? ` · ${formatIndianNumber(mopUpVillages.length)} villages${mopUpTotal !== null && mopUpTotal > mopUpVillages.length ? ` listed of ${formatIndianNumber(mopUpTotal)}` : ""}` : "";
   const mopUp: SupportingList = {
-    ...MOPUP_PANEL, columns: [...MOPUP_PANEL.columns], sources: ["camps"],
-    rows: [...(mopUpVillages ?? [])].sort((a, b) => (a.coverage ?? 0) - (b.coverage ?? 0)).slice(0, TOP_AREAS)
+    ...MOPUP_PANEL, columns: [...MOPUP_PANEL.columns], sources: ["camps"], subtitle: `${MOPUP_PANEL.subtitle}${mopUpNote}`,
+    rows: [...(mopUpVillages ?? [])].sort((a, b) => (a.coverage ?? 0) - (b.coverage ?? 0))
       .map((village): SupportingListRow => ({ key: village.id, name: village.name, context: `${formatIndianNumber(village.screened)} of ${formatIndianNumber(village.enumerated)}`, value: village.coverage === null ? "—" : `${Math.round(village.coverage)}%` })),
     unavailable: !mopUpVillages ? NOT_YET : mopUpVillages.length === 0 ? "No finished villages below the threshold." : undefined,
   };

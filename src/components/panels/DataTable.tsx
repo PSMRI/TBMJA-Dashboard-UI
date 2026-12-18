@@ -1,5 +1,6 @@
 import { clsx } from "clsx";
 import type { ReactNode } from "react";
+import { Paginated } from "@/components/ui/Paginated";
 
 export interface DataTableColumn<Row> {
   key: string;
@@ -13,13 +14,21 @@ export function DataTable<Row>({
   rows,
   onRowClick,
   rowKey,
+  pageSize,
+  resetKey = "",
+  noun,
 }: {
   columns: DataTableColumn<Row>[];
   rows: Row[];
   onRowClick?: (row: Row) => void;
   rowKey: (row: Row) => string;
+  /** Draw this many rows at a time with a pager underneath. Without it every row is drawn. */
+  pageSize?: number;
+  /** What the rows depend on, so a change returns to the first page. */
+  resetKey?: string;
+  noun?: string;
 }) {
-  return (
+  const table = (shown: Row[]) => (
     <div className="overflow-x-auto">
       <table className="w-full text-[12px]">
         <thead className="sticky top-0 bg-white">
@@ -38,7 +47,7 @@ export function DataTable<Row>({
           </tr>
         </thead>
         <tbody>
-          {rows.map((row) => (
+          {shown.map((row) => (
             <tr
               key={rowKey(row)}
               onClick={() => onRowClick?.(row)}
@@ -61,4 +70,5 @@ export function DataTable<Row>({
       </table>
     </div>
   );
+  return pageSize === undefined ? table(rows) : <Paginated items={rows} pageSize={pageSize} resetKey={resetKey} noun={noun}>{table}</Paginated>;
 }

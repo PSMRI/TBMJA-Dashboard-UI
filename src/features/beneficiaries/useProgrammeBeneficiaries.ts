@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { useAppSelector } from "@/lib/hooks/redux";
+import { usePageState } from "@/lib/hooks/usePageState";
 import { useDebouncedValue } from "@/lib/hooks/useDebouncedValue";
 import { useProgrammeQuery } from "@/lib/hooks/useProgrammeQuery";
 import { USE_API_DASHBOARD } from "@/lib/programme/config";
@@ -19,7 +20,6 @@ export function useProgrammeBeneficiaries() {
   const query = useProgrammeQuery({ enabled: USE_API_DASHBOARD });
   const [view, setViewState] = useState<string | null>(null);
   const [search, setSearchState] = useState("");
-  const [pageState, setPageState] = useState({ key: "", page: 0 });
   const q = useDebouncedValue(search.trim(), 300);
   const { params, sessionKey } = query.context;
   // A follow-up list opened from Needs action (`?outcome=noTx`); only the live list understands it.
@@ -27,7 +27,7 @@ export function useProgrammeBeneficiaries() {
   const outcome = USE_API_DASHBOARD ? linked : null;
   // Any change to the filters, search, chip or list returns to the first page without an effect.
   const key = JSON.stringify([params, view, q, outcome]);
-  const page = pageState.key === key ? pageState.page : 0;
+  const { page, setPage } = usePageState(key);
   const args = useMemo(() => ({ params, sessionKey, q, view, outcome, page }), [params, sessionKey, q, view, outcome, page]);
   const list = useGetBeneficiariesQuery(args, { skip: query.skip });
   const [runExport, exportResult] = useExportBeneficiariesMutation();
@@ -56,7 +56,7 @@ export function useProgrammeBeneficiaries() {
     error, fetching: list.isFetching,
     search, setSearch: setSearchState,
     view: view ?? current?.chips[0]?.id ?? null, setView: setViewState,
-    page, pages: current?.pages ?? null, setPage: (next: number) => setPageState({ key, page: next }),
+    page, pages: current?.pages ?? null, setPage,
     exportCsv: async () => {
       const file = await runExport({ params, sessionKey, q, view, outcome }).unwrap();
       saveTextFile(file, "beneficiaries.csv");

@@ -1,6 +1,7 @@
 "use client";
 
 import { clsx } from "clsx";
+import { Paginated } from "@/components/ui/Paginated";
 import { useProgrammeCascade } from "./useProgrammeCascade";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
 import { ChartInfo } from "@/components/ui/ChartInfo";
@@ -36,6 +37,9 @@ export function CascadePage() {
   if (!data) {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading cascade…</div>;
   }
+
+  // A state is named on its first district; that is worked out on the whole list, before it is cut into pages.
+  const districts = data.summary.map((row, i) => ({ row, firstOfState: i === 0 || data.summary[i - 1].state !== row.state }));
 
   return (
     <div className="space-y-4" title={partialError ?? undefined}>
@@ -113,6 +117,8 @@ export function CascadePage() {
           info={<ChartInfo source="breakdown" />}
         />
         <PanelBody className="p-0">
+          <Paginated items={districts} pageSize={15} resetKey="district-summary" noun="districts">
+            {(shown) => (
           <div className="overflow-x-auto">
             <table className="w-full min-w-[980px] text-[12.5px]">
               <thead>
@@ -131,12 +137,12 @@ export function CascadePage() {
                 </tr>
               </thead>
               <tbody>
-                {data.summary.map((row, i) => {
-                  // Only name the state on its first district, as the prototype does.
-                  const firstOfState = i === 0 || data.summary[i - 1].state !== row.state;
+                {shown.map(({ row, firstOfState }, i) => {
+                  // Name the state on its first district, as the prototype does, and again at the top of a page.
+                  const showState = firstOfState || i === 0;
                   return (
                     <tr key={row.district} className="border-b border-line-soft last:border-0">
-                      <td className="px-4 py-2 font-medium text-ink-2">{firstOfState ? row.state : ""}</td>
+                      <td className="px-4 py-2 font-medium text-ink-2">{showState ? row.state : ""}</td>
                       <td className="px-4 py-2 font-medium text-primary">{row.district}</td>
                       <td className="px-4 py-2 text-right tnum">{formatIndianNumber(row.enumerated)}</td>
                       <td className="px-4 py-2 text-right tnum">{formatIndianNumber(row.screened)}</td>
@@ -157,6 +163,8 @@ export function CascadePage() {
               </tbody>
             </table>
           </div>
+            )}
+          </Paginated>
         </PanelBody>
         <PanelFooter sources={[breakdownSource ?? "TBMJA_Cascade"]} />
       </Panel>
