@@ -1,5 +1,6 @@
 import type { FetchArgs, FetchBaseQueryError, FetchBaseQueryMeta } from "@reduxjs/toolkit/query";
 import { parseExplanation } from "./adapters/explanationAdapter";
+import { API_EXPORT_TIMEOUT_MS } from "./config";
 import { validatedData } from "./adapters/validation";
 import type { WithExplanation } from "./contracts/explanation";
 import type { ApiQueryParams } from "./queryParams";
@@ -34,7 +35,7 @@ export function validatedGet<Arg extends { params: ApiQueryParams }, Result>(
  */
 export function validatedCsv<Arg>(url: string, buildParams: (arg: Arg) => ApiQueryParams) {
   return async (arg: Arg, _api: unknown, _extra: unknown, request: Request) => {
-    const response = await request({ url, params: { ...buildParams(arg), format: "csv" }, headers: { Accept: "text/csv" }, responseHandler: "text" });
+    const response = await request({ url, params: { ...buildParams(arg), format: "csv" }, headers: { Accept: "text/csv" }, responseHandler: "text", timeout: API_EXPORT_TIMEOUT_MS });
     if (response.error) return { error: response.error };
     if (typeof response.data !== "string" || !response.meta?.response?.headers.get("content-type")?.toLowerCase().includes("text/csv")) {
       return { error: { status: "CUSTOM_ERROR" as const, error: "The export endpoint did not return a CSV file." } };

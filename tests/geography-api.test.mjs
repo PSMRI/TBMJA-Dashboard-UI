@@ -166,6 +166,23 @@ test("CSV export shares level/status/scope, omits paging and returns text rather
   });
 });
 
+test("the Villages CSV asks for every village (status=total) in CSV form with the page's filters", async () => {
+  await withMockFetch(async (request) => {
+    const url = new URL(request.url);
+    assert.equal(url.pathname.endsWith("/api/dashboard/geo/list"), true);
+    assert.equal(url.searchParams.get("level"), "village");
+    assert.equal(url.searchParams.get("status"), "total");
+    assert.equal(url.searchParams.get("format"), "csv");
+    assert.equal(url.searchParams.get("district"), "151");
+    assert.equal(url.searchParams.has("page"), false);
+    assert.equal(url.searchParams.has("pageSize"), false);
+    return new Response("ID,Name\n1,Village", { headers: { "Content-Type": "text/csv" } });
+  }, async (initiate) => {
+    const result = await initiate(geographyApi.endpoints.exportGeography, { ...listArgs, level: "village", status: "total" }).unwrap();
+    assert.match(result, /^ID,Name/);
+  });
+});
+
 test("CSV export rejects HTML/JSON responses and does not disguise HTTP errors as files", async () => {
   await withMockFetch(async () => new Response("<html>warning</html>", { headers: { "Content-Type": "text/html" } }), async (initiate) => {
     const result = await initiate(geographyApi.endpoints.exportGeography, listArgs);

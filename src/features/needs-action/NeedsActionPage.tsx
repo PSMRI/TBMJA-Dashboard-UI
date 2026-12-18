@@ -6,6 +6,10 @@ import { QueueCard } from "@/components/panels/QueueCard";
 import { TeamBacklogBar } from "@/components/charts/TeamBacklogBar";
 import { ChartInfo } from "@/components/ui/ChartInfo";
 import { clsx } from "clsx";
+import { Paginated } from "@/components/ui/Paginated";
+
+/** Rows a list shows at a time. */
+const LIST_PAGE_SIZE = 10;
 
 export function NeedsActionPage() {
   const { data, status, error, context, partialError } = useProgrammeNeedsAction();
@@ -48,6 +52,8 @@ export function NeedsActionPage() {
               {list.unavailable ? (
                 <p className="px-4 py-6 text-center text-[12px] text-ink-3">{list.unavailable}</p>
               ) : (
+              <Paginated items={list.rows} pageSize={LIST_PAGE_SIZE} resetKey={list.id} noun="rows">
+              {(rows) => (
               <div className="overflow-x-auto">
                 <table className="w-full text-[12.5px]">
                   <thead>
@@ -58,7 +64,7 @@ export function NeedsActionPage() {
                     </tr>
                   </thead>
                   <tbody>
-                    {list.rows.map((row) => (
+                    {rows.map((row) => (
                       <tr key={`${list.id}-${row.key ?? row.name}`} className="border-t border-line-soft">
                         <td className="px-4 py-1.5 font-medium">{row.name}</td>
                         <td className="px-4 py-1.5 text-ink-3">{row.context}</td>
@@ -75,6 +81,8 @@ export function NeedsActionPage() {
                   </tbody>
                 </table>
               </div>
+              )}
+              </Paginated>
               )}
             </PanelBody>
             <PanelFooter sources={list.sources} />

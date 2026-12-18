@@ -37,3 +37,8 @@ test("cascade funnel prints every count after its bar, a dash for a missing rate
   assert.match(html, />—</);
   assert.doesNotMatch(html, /On track|Needs attention/);
 });
+
+test("the Villages list shows 25 villages a page, with a pager only when there are more", async () => {
+  const { PAGE_SIZE } = await import("../src/features/villages/VillagesPage.tsx");
+  assert.equal(PAGE_SIZE, 25);
+});

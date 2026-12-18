@@ -1,7 +1,8 @@
 import type { ApiQueryContext } from "../queryParams";
 import type { GeographyLevel, SelectedGeography } from "@/types/filters";
 
-export type GeographyStatus = "all" | "active" | "inactive";
+/** `total` asks for every unit, active or not, by name; `all` sends no status at all. */
+export type GeographyStatus = "all" | "total" | "active" | "inactive";
 export interface GeographyCount {
   level: GeographyLevel;
   label: string;

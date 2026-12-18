@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { clsx } from "clsx";
 import { useProgrammeBeneficiaries } from "./useProgrammeBeneficiaries";
 import { Panel, PanelHeader, PanelBody, PanelFooter } from "@/components/ui/Panel";
+import { Pager } from "@/components/ui/Pager";
 import { Input } from "@/components/ui/Input";
 import { formatIndianNumber } from "@/lib/utils/format";
 import { FOLLOWUP_OUTCOME_LABELS } from "@/lib/programme/followupOutcomes";
@@ -140,13 +141,7 @@ export function BeneficiariesPage() {
             </table>
           </div>
         </PanelBody>
-        {pages !== null && pages > 1 && (
-          <div className="flex items-center justify-end gap-3 border-t border-line-soft px-4 py-2 text-[12px] text-ink-2">
-            <span>Page {page + 1} of {formatIndianNumber(pages)}</span>
-            <button onClick={() => setPage(page - 1)} disabled={page === 0} className="font-medium text-primary hover:underline disabled:opacity-40">Previous</button>
-            <button onClick={() => setPage(page + 1)} disabled={page + 1 >= pages} className="font-medium text-primary hover:underline disabled:opacity-40">Next</button>
-          </div>
-        )}
+        {pages !== null && <Pager page={page} pages={pages} onPage={setPage} />}
         <PanelFooter sources={["TBMJA_Beneficiary_Profile"]} />
       </Panel>
 
