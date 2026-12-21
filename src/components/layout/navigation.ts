@@ -16,6 +16,7 @@ export const NAV: readonly NavItem[] = [
   { href: "/fcsds", screen: "fcsds", name: "FCSDS report", purpose: "Monthly reporting tool", group: "Pages" },
   { href: "/beneficiaries", screen: "beneficiaries", name: "Beneficiaries", purpose: "Search & full profile", group: "Pages" },
   { href: "/teams-data", screen: "teams-data", name: "Teams & data", purpose: "Freshness & user admin", group: "Pages" },
+  { href: "/assistant", screen: "assistant", name: "Ask the Assistant", purpose: "Quick answers from the data", group: "Assistant" },
   { screen: "inventory", name: "Inventory", purpose: "Coming soon", group: "Operations & admin" },
   { screen: "micro-planning", name: "Micro Planning", purpose: "Coming soon", group: "Operations & admin" },
   { screen: "fleet", name: "Fleet", purpose: "Camp laptop fleet", external: FLEET_URL, group: "Operations & admin" },
