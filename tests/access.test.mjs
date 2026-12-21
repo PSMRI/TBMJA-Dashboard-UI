@@ -10,7 +10,7 @@ process.env.NEXT_PUBLIC_FLEET_URL = "https://stoptb.piramalswasthya.org/fleet-ap
 globalThis.window = {};
 const { resolveAccess, canAccess, screenForPath, pick, SCREENS } = await import("../src/lib/access/access.ts");
 const { ACCESS_CONFIG } = await import("../src/lib/access/accessConfig.ts");
-const { DEMO_ACCOUNTS } = await import("../src/lib/api/authApi.ts");
+const { TEST_SESSIONS, TEST_SESSION } = await import("./support/sessions.mjs");
 const { sessionFromLogin } = await import("../src/features/auth/loginSession.ts");
 const { parseLogin } = await import("../src/lib/api/adapters/authAdapter.ts");
 const { AppHeader } = await import("../src/components/layout/AppHeader.tsx");
@@ -74,23 +74,23 @@ test("unmapped users follow the config's fail mode; screenForPath resolves URLs"
   assert.equal(screenForPath("/login"), null);
 });
 
-test("every demo account keeps every screen, so demo behaviour does not change", () => {
-  for (const account of DEMO_ACCOUNTS) for (const screen of SCREENS) assert.equal(canAccess(account, screen), true);
+test("every test session keeps every screen when the config maps no roles", () => {
+  for (const account of TEST_SESSIONS) for (const screen of SCREENS) assert.equal(canAccess(account, screen), true);
 });
 
 test("the menu hides pages the session cannot open and leaves the rest as they were", () => {
-  const props = { dataRefreshedAt: "now", teamsNotSynced: null, totalTeams: null, needsActionBadge: 0 };
+  const props = { dataRefreshedAt: "now", needsActionBadge: 0 };
   const render = (session) => renderToStaticMarkup(createElement(AppHeader, { ...props, session }));
-  const open = render(DEMO_ACCOUNTS[2]);
-  const limited = render({ ...DEMO_ACCOUNTS[2], permissions: ["overview"] });
+  const open = render(TEST_SESSION);
+  const limited = render({ ...TEST_SESSION, permissions: ["overview"] });
   assert.match(open, /FCSDS report/);
   assert.doesNotMatch(limited, /FCSDS report/);
   assert.match(limited, /Overview/);
 });
 
 test("the menu lists the other modules: Fleet opens its console in a new tab; Inventory, Micro Planning and Admin & masters are inactive placeholders", () => {
-  const props = { dataRefreshedAt: "now", teamsNotSynced: null, totalTeams: null, needsActionBadge: 0 };
-  const session = DEMO_ACCOUNTS[2];
+  const props = { dataRefreshedAt: "now", needsActionBadge: 0 };
+  const session = TEST_SESSION;
   const menu = (extra = {}) => renderToStaticMarkup(createElement(AppHeader, { ...props, session, ...extra })) + renderToStaticMarkup(createElement(AppSidebar, { session, ...extra }));
   const html = menu();
   for (const name of ["Inventory", "Micro Planning", "Fleet", "Admin &amp; masters"]) assert.match(html, new RegExp(name));
@@ -104,11 +104,11 @@ test("the menu lists the other modules: Fleet opens its console in a new tab; In
 });
 
 test("the header lists the dashboard pages and the side menu the other modules, each with the label and Soon marker", () => {
-  const session = DEMO_ACCOUNTS[2];
-  const header = renderToStaticMarkup(createElement(AppHeader, { dataRefreshedAt: "14 Dec", teamsNotSynced: 2, totalTeams: 9, needsActionBadge: 3, session }));
+  const session = TEST_SESSION;
+  const header = renderToStaticMarkup(createElement(AppHeader, { dataRefreshedAt: "14 Dec", needsActionBadge: 3, session }));
   const side = renderToStaticMarkup(createElement(AppSidebar, { session }));
   assert.match(header, /Overview[\s\S]*Teams &amp; data/);
-  assert.match(header, /Data refreshed 14 Dec[\s\S]*2 of 9 block teams not synced/);
+  assert.match(header, /Data refreshed 14 Dec/);
   assert.doesNotMatch(header, /Fleet|Inventory|Micro Planning|Admin &amp; masters/);
   assert.match(side, /Operations &amp; admin/);
   for (const name of ["Fleet", "Inventory", "Micro Planning", "Admin &amp; masters"]) assert.match(side, new RegExp(name));

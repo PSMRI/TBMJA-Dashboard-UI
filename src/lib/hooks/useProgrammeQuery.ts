@@ -10,7 +10,7 @@ import type { ApiQueryParams } from "@/lib/api/queryParams";
 
 /** Shared query identity for features using the programme geography/date filters. */
 /** `path` fixes which screen's filter profile applies; by default it is the current route. */
-export function useProgrammeQuery({ enabled = true, path }: { enabled?: boolean; path?: string } = {}) {
+export function useProgrammeQuery({ path }: { path?: string } = {}) {
   const filters = useAppSelector((state) => state.filters);
   const session = useAppSelector((state) => state.auth.session);
   const today = reportingDay();
@@ -28,7 +28,6 @@ export function useProgrammeQuery({ enabled = true, path }: { enabled?: boolean;
   return {
     filters, effectiveFilters, session, today, validationError,
     context: { params, sessionKey: session?.userId ?? "" },
-    // Each feature chooses its own source; geography mode must not gate other modules.
-    skip: !enabled || !session || Boolean(validationError),
+    skip: !session || Boolean(validationError),
   };
 }

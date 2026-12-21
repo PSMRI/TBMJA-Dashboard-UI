@@ -26,7 +26,7 @@ function NotAvailable() {
 
 export function CascadePage() {
   const { data, status, partialError } = useProgrammeCascade();
-  // The API names the source of each panel's numbers; the typed names stay as the demo-mode fallback.
+  // The API names the source of each panel's numbers; a panel it names none for shows no source.
   const outcomesSource = useChartExplanation("outcomes")?.source;
   const indicatorsSource = useChartExplanation("indicators")?.source;
   const breakdownSource = useChartExplanation("breakdown")?.source;
@@ -81,7 +81,7 @@ export function CascadePage() {
             </table>
           </div>
         </PanelBody>
-        <PanelFooter sources={[outcomesSource ?? "TBMJA_Cascade_KPI"]} />
+        <PanelFooter sources={outcomesSource ? [outcomesSource] : []} />
       </Panel>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -94,7 +94,7 @@ export function CascadePage() {
           <PanelBody>
             {data.bySex.length ? <GroupCascadeTable rows={data.bySex} /> : <NotAvailable />}
           </PanelBody>
-          <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade_Long"]} />
+          <PanelFooter sources={indicatorsSource ? [indicatorsSource] : []} />
         </Panel>
 
         <Panel>
@@ -106,7 +106,7 @@ export function CascadePage() {
           <PanelBody>
             {data.byAge.length ? <GroupCascadeTable rows={data.byAge} /> : <NotAvailable />}
           </PanelBody>
-          <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade_Long"]} />
+          <PanelFooter sources={indicatorsSource ? [indicatorsSource] : []} />
         </Panel>
       </div>
 
@@ -166,7 +166,7 @@ export function CascadePage() {
             )}
           </Paginated>
         </PanelBody>
-        <PanelFooter sources={[breakdownSource ?? "TBMJA_Cascade"]} />
+        <PanelFooter sources={breakdownSource ? [breakdownSource] : []} />
       </Panel>
 
       <Panel>
@@ -187,7 +187,7 @@ export function CascadePage() {
             </>
           ) : <NotAvailable />}
         </PanelBody>
-        <PanelFooter sources={[indicatorsSource ?? "TBMJA_Cascade"]} />
+        <PanelFooter sources={indicatorsSource ? [indicatorsSource] : []} />
       </Panel>
     </div>
   );

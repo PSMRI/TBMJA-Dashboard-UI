@@ -17,9 +17,6 @@ import { indicatorsModel } from "../src/features/fcsds/indicatorsModel.ts";
 import { CampSummary } from "../src/features/villages/CampSummary.tsx";
 
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
-process.env.NEXT_PUBLIC_DASHBOARD_SOURCE = "api";
-process.env.NEXT_PUBLIC_CAMPS_SOURCE = "api";
-process.env.NEXT_PUBLIC_FILTERS_SOURCE = "api";
 process.env.TBMJA_TEST_NAVIGATION = "true";
 // Hooks read the filter profile of the current screen; these tests run on one that keeps the default filters.
 globalThis.__testLocation = { pathname: "/beneficiaries" };
