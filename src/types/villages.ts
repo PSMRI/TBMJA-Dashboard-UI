@@ -1,4 +1,4 @@
-import type { CampStatus } from "@/lib/data/villages";
+import type { CampStatus } from "@/lib/programme/campStatus";
 
 /** DB-09: one row of the village list under the selected PHI. */
 export interface VillageListRow {

@@ -17,7 +17,6 @@ import { GeographyPanel } from "../src/features/geography/GeographyPanel.tsx";
 process.env.TBMJA_TEST_NAVIGATION = "true";
 globalThis.__testLocation = { pathname: "/beneficiaries" };
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
-process.env.NEXT_PUBLIC_FILTERS_SOURCE = "api";
 const { geographyApi } = await import("../src/lib/api/endpoints/geographyApi.ts");
 const { filtersApi } = await import("../src/lib/api/endpoints/filtersApi.ts");
 const { useProgrammeGeography } = await import("../src/features/geography/useProgrammeGeography.ts");

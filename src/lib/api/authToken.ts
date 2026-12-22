@@ -1,17 +1,10 @@
-import { USE_API_AUTH } from "@/lib/programme/config";
+/** The only token is the one the login service returned; the browser keeps it in memory, never in the bundle. */
+let clientToken: string | null = null;
 
-/**
- * Temporary shared token for development. It is readable in the browser bundle, so it is ignored
- * whenever real sign-in is on: the only token then is the one the login service returned.
- */
-const bootstrapToken = USE_API_AUTH ? null : process.env.NEXT_PUBLIC_API_JWT_TOKEN?.trim() || null;
-let clientToken: string | null | undefined;
-
-/** Tokens set after login take precedence; clearing one never restores the bootstrap. */
 export function getApiToken(): string | null {
   // Never share a browser login token between server requests during SSR.
   if (typeof window === "undefined") return null;
-  return clientToken === undefined ? bootstrapToken : clientToken;
+  return clientToken;
 }
 
 /** Call with the Java login response token; call with null on logout. */

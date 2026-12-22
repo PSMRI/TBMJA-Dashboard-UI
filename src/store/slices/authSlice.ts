@@ -1,10 +1,8 @@
 import { createAsyncThunk, createSlice, isAnyOf, type Dispatch, type PayloadAction } from "@reduxjs/toolkit";
-import { login as loginRequest } from "@/lib/api/authApi";
 import { getAuthKey, setAuthKey } from "@/lib/api/authKey";
 import { setApiToken } from "@/lib/api/authToken";
 import { baseApi } from "@/lib/api/baseApi";
 import { loginWithApi, logoutWithApi, restoreWithApi } from "@/lib/api/loginApi";
-import { USE_API_AUTH } from "@/lib/programme/config";
 import { sessionFromLogin } from "@/features/auth/loginSession";
 import type { Session } from "@/types/session";
 
@@ -12,7 +10,7 @@ interface AuthState {
   session: Session | null;
   status: "idle" | "loading" | "succeeded" | "failed";
   error: string | null;
-  /** False until the first attempt to resume an earlier sign-in has finished; demo mode has nothing to resume. */
+  /** False until the first attempt to resume an earlier sign-in has finished. */
   restored: boolean;
 }
 
@@ -20,10 +18,8 @@ const initialState: AuthState = {
   session: null,
   status: "idle",
   error: null,
-  restored: !USE_API_AUTH,
+  restored: false,
 };
-
-export const login = createAsyncThunk("auth/login", (username: string) => loginRequest(username));
 
 /** Real sign-in: the login service answers with the user's identity and, for non-browser clients, a token; browsers get an HttpOnly cookie instead. */
 export const loginWithCredentials = createAsyncThunk("auth/loginWithCredentials", async (credentials: { username: string; password: string }) => {
@@ -78,15 +74,15 @@ const authSlice = createSlice({
         if (action.payload && !state.session) { state.session = action.payload; state.status = "succeeded"; }
       })
       .addCase(restoreSession.rejected, (state) => { state.restored = true; })
-      .addMatcher(isAnyOf(login.pending, loginWithCredentials.pending), (state) => {
+      .addMatcher(isAnyOf(loginWithCredentials.pending), (state) => {
         state.status = "loading";
         state.error = null;
       })
-      .addMatcher(isAnyOf(login.fulfilled, loginWithCredentials.fulfilled), (state, action) => {
+      .addMatcher(isAnyOf(loginWithCredentials.fulfilled), (state, action) => {
         state.status = "succeeded";
         state.session = action.payload;
       })
-      .addMatcher(isAnyOf(login.rejected, loginWithCredentials.rejected), (state, action) => {
+      .addMatcher(isAnyOf(loginWithCredentials.rejected), (state, action) => {
         state.status = "failed";
         state.error = action.error.message ?? "Login failed";
       });

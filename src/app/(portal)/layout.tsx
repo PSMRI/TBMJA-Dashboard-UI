@@ -7,8 +7,6 @@ import { applyScope } from "@/store/slices/filtersSlice";
 import { AppHeader } from "@/components/layout/AppHeader";
 import { AppSidebar } from "@/components/layout/AppSidebar";
 import { ProgrammeFilters } from "@/features/geography/ProgrammeFilters";
-import { DATA_REFRESHED_AT, TEAMS_NOT_SYNCED_24H, TOTAL_BLOCK_TEAMS } from "@/store/mockData";
-import { APPLY_SESSION_SCOPE, USE_API_AUTH, USE_API_DASHBOARD } from "@/lib/programme/config";
 import { AccessDenied } from "@/components/layout/AccessDenied";
 import { canAccess, screenForPath } from "@/lib/access/access";
 import { signOutFromService } from "@/store/slices/authSlice";
@@ -30,9 +28,9 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     }
   }, [session, restored, router]);
 
-  // Sample scopes name sample geography, so they are applied only where the filters are sample too.
+  // The signed-in user's scope pins the filters.
   useEffect(() => {
-    if (session && APPLY_SESSION_SCOPE) dispatch(applyScope(session.scope));
+    if (session) dispatch(applyScope(session.scope));
   }, [dispatch, session]);
 
   if (!session) {
@@ -47,11 +45,9 @@ export default function PortalLayout({ children }: { children: React.ReactNode }
     <div className="flex min-h-screen flex-1 flex-col bg-base">
       <AppHeader
         session={session}
-        dataRefreshedAt={USE_API_DASHBOARD ? refreshedAt ?? "—" : DATA_REFRESHED_AT}
-        teamsNotSynced={USE_API_DASHBOARD ? null : TEAMS_NOT_SYNCED_24H}
-        totalTeams={USE_API_DASHBOARD ? null : TOTAL_BLOCK_TEAMS}
+        dataRefreshedAt={refreshedAt ?? "—"}
         needsActionBadge={badge}
-        onSignOut={USE_API_AUTH ? () => dispatch(signOutFromService()) : undefined}
+        onSignOut={() => dispatch(signOutFromService())}
       />
       <div className="flex min-w-0 flex-1 flex-col lg:flex-row">
         <AppSidebar session={session} />

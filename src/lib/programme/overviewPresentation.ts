@@ -35,7 +35,7 @@ export const kpis = [
     "color": "var(--ok)",
     "href": "/needs-action"
   },
-  // Live API only: the demo builder takes the first five by position.
+  // The first five by position.
   {
     "id": "households",
     "label": "Households",

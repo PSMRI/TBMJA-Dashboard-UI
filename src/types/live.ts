@@ -37,9 +37,7 @@ export type OutcomeChangeKey = (typeof OUTCOME_CHANGE_KEYS)[number];
 export const TB_FOUND_KEYS = ["bacteriologicallyConfirmed", "rifampicinResistant", "drugSensitive", "clinicallyDiagnosed"] as const;
 export type TbFoundKey = (typeof TB_FOUND_KEYS)[number];
 
-export type LiveStatus =
-  | { state: "live"; fetchedAt: string }
-  | { state: "demo"; reason: string; detail?: string };
+export interface LiveStatus { state: "live"; fetchedAt: string }
 
 /** Required whole-number counts; the extras above are optional and handled leniently. */
 export const OUTCOME_KEYS: (keyof OutcomesResponse)[] = [

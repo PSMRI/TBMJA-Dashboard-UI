@@ -10,7 +10,7 @@ const { profileHref } = await import("../src/lib/programme/routes.ts");
 const { ProfileRoute } = await import("../src/features/profile/ProfileRoute.tsx");
 const { default: Home } = await import("../src/app/page.tsx");
 const { AppHeader } = await import("../src/components/layout/AppHeader.tsx");
-const { DEMO_ACCOUNTS } = await import("../src/lib/api/authApi.ts");
+const { TEST_SESSION } = await import("./support/sessions.mjs");
 
 test.afterEach(() => { delete globalThis.__testLocation; delete process.env.NEXT_OUTPUT; });
 
@@ -59,7 +59,7 @@ test("the root page redirects on the server in a normal build and in the browser
 });
 
 test("the active tab is highlighted with or without the trailing slash a static export adds", () => {
-  const props = { dataRefreshedAt: "now", teamsNotSynced: null, totalTeams: null, needsActionBadge: 0, session: DEMO_ACCOUNTS[2] };
+  const props = { dataRefreshedAt: "now", needsActionBadge: 0, session: TEST_SESSION };
   for (const pathname of ["/villages", "/villages/"]) {
     globalThis.__testLocation = { pathname };
     const markup = renderToStaticMarkup(createElement(AppHeader, props));

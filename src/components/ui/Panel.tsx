@@ -44,7 +44,9 @@ export function PanelBody({ children, className }: { children: ReactNode; classN
   return <div className={clsx("p-4", className)}>{children}</div>;
 }
 
+/** The data sources behind a panel; with none named, the footer is left out instead of showing a guess. */
 export function PanelFooter({ sources }: { sources: string[] }) {
+  if (sources.length === 0) return null;
   return (
     <div className="border-t border-line-soft px-4 py-2">
       <div className="flex flex-wrap items-center gap-1.5 text-[11px] text-ink-3">

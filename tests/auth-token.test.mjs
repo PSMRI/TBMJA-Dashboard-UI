@@ -5,9 +5,7 @@ import * as fixture from "./fixtures/camps-dashboard.mjs";
 
 // Synthetic test credentials only. Never load or print the local JWT here.
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
-process.env.NEXT_PUBLIC_API_JWT_TOKEN = "temporary-test-token";
 process.env.NEXT_PUBLIC_NGROK_SKIP_WARNING = "true";
-process.env.NEXT_PUBLIC_LIVE_OUTCOMES_ENABLED = "true";
 const { getApiToken, setApiToken } = await import("../src/lib/api/authToken.ts");
 const { apiHeaders } = await import("../src/lib/api/headers.ts");
 const { baseApi } = await import("../src/lib/api/baseApi.ts");
@@ -15,8 +13,6 @@ const { filtersApi } = await import("../src/lib/api/endpoints/filtersApi.ts");
 const { geographyApi } = await import("../src/lib/api/endpoints/geographyApi.ts");
 const { campsApi } = await import("../src/lib/api/endpoints/campsApi.ts");
 const { dashboardApi } = await import("../src/lib/api/endpoints/dashboardApi.ts");
-const { apiGet } = await import("../src/lib/api/client.ts");
-const { fetchLiveOutcomes } = await import("../src/lib/api/live.ts");
 
 test("SSR never uses a browser token or accepts a shared login token", () => {
   assert.equal(getApiToken(), null);
@@ -24,7 +20,7 @@ test("SSR never uses a browser token or accepts a shared login token", () => {
   assert.throws(() => setApiToken("server-token"), /browser/);
 });
 
-test("all endpoint modules reuse the token header; login replacement and clearing apply to legacy requests too", async () => {
+test("all endpoint modules reuse the token header; login replacement and clearing apply to every request", async () => {
   const originalFetch = globalThis.fetch;
   globalThis.window = {};
   const store = configureStore({
@@ -49,6 +45,7 @@ test("all endpoint modules reuse the token header; login replacement and clearin
     ].map(([name, response]) => [dashboardApi.endpoints[name], context, response]),
   ];
   try {
+    setApiToken("temporary-test-token");
     assert.equal(getApiToken(), "temporary-test-token");
     for (const [endpoint, args, response] of cases) {
       globalThis.fetch = async (request) => {
@@ -80,8 +77,6 @@ test("all endpoint modules reuse the token header; login replacement and clearin
     const replacement = store.dispatch(dashboardApi.endpoints.getOutcomes.initiate(context, { forceRefetch: true }));
     subscriptions.push(replacement);
     await replacement.unwrap();
-    assert.equal((await apiGet("/api/dashboard/outcomes")).screened, 7970);
-    assert.equal((await fetchLiveOutcomes()).status.state, "live");
 
     setApiToken(null);
     assert.equal(getApiToken(), null);

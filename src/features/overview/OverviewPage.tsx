@@ -19,7 +19,6 @@ import { PaceBar } from "@/components/charts/PaceBar";
 import { formatIndianNumber, formatPercent } from "@/lib/utils/format";
 import type { PerformanceRow } from "@/types/overview";
 import { ProgrammeGeography } from "@/features/geography/ProgrammeGeography";
-import { USE_API_DASHBOARD, USE_API_FILTERS } from "@/lib/programme/config";
 
 export function OverviewPage() {
   const router = useRouter();
@@ -31,19 +30,6 @@ export function OverviewPage() {
 
   if (!data) {
     return <div className="flex h-64 items-center justify-center text-sm text-ink-3">Loading overview…</div>;
-  }
-
-  // Defensive: scope + filters should never combine to an empty set now that
-  // the dropdowns cascade, but say so plainly rather than drawing blank panels.
-  if (!USE_API_DASHBOARD && !USE_API_FILTERS && data.reach[1]?.total === 0) {
-    return (
-      <div className="rounded-xl border border-line bg-panel p-8 text-center shadow-[var(--shadow)]">
-        <p className="text-[14px] font-semibold text-ink">No data for this combination</p>
-        <p className="mt-1 text-[12.5px] text-ink-3">
-          No camps have been recorded for the selected geography and period. Try widening the filters.
-        </p>
-      </div>
-    );
   }
 
   const performanceColumns: DataTableColumn<PerformanceRow>[] = [
@@ -59,7 +45,7 @@ export function OverviewPage() {
     <div className="space-y-4" title={partialError ?? undefined}>
       <DataSourceBanner live={live} />
 
-      <ProgrammeGeography sample={data} />
+      <ProgrammeGeography overview={data} />
 
       {/* KPI cards */}
       <section className={clsx("grid gap-3 sm:grid-cols-2", data.kpis.length > 5 ? "xl:grid-cols-3 2xl:grid-cols-6" : "xl:grid-cols-5")}>
