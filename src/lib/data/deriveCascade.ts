@@ -59,7 +59,7 @@ export function deriveCascade(filters: Filters, scope: Scope): CascadeData {
   const bactTreated = Math.round(treated * BACT_TREATED_OF_ALL);
 
   const benchmarkTable = cascadeBenchmarkRows({
-    enumerated, screened, presumptive, cxrDone, cxrBase: screened, abnormalCxr, sputumCollected: sputum,
+    enumerated, screened, presumptive, cxrDone, cxrBase: screened, abnormalCxr, tnEligible: presumptive,
     naatTested, bacConfirmed, detected, rifTested, treated: bactTreated,
   });
 

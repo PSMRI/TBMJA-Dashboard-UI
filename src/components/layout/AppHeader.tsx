@@ -26,7 +26,7 @@ export function AppHeader({
 }) {
   const pathname = usePathname();
   // The header lists the dashboard pages; the other modules are in the side menu.
-  const tabs = NAV.filter((item) => item.href !== undefined && canAccess(session, item.screen));
+  const tabs = NAV.filter((item) => item.group === "Pages" && item.href !== undefined && canAccess(session, item.screen));
 
   return (
     <header className="bg-gradient-to-r from-[#0d2a45] via-primary-deep to-[#1d5688] text-white shadow-[0_2px_10px_rgba(10,30,60,.25)]">

@@ -78,7 +78,7 @@ export function cascadeModel(
     benchmarkTable: cascadeBenchmarkRows({
       enumerated: sources.unscreened?.enumerated ?? null, screened: o.screened, presumptive: o.presumptive,
       cxrDone: o.cxr, cxrBase: o.cxrEligible, abnormalCxr: o.abnormalCxr,
-      sputumCollected: o.sputumCollected, naatTested: o.truenat, bacConfirmed: o.conf,
+      tnEligible: o.tnEligible, naatTested: o.truenat, bacConfirmed: o.conf,
       detected: o.tbDetected, rifTested: o.rif, treated: o.treated, drTb: o.drtb, drTbTreated: o.drtbTreated,
     }),
     bySex: indicators ? groupRows(indicators, enumeratedTotal, [
