@@ -18,8 +18,11 @@ export interface Camp {
   mopUpRequired: boolean | null;
 }
 
-/** A finished village whose screening coverage (percent) is under the mop-up threshold. */
-export interface MopUpVillage { id: string; name: string; enumerated: number; screened: number; coverage: number | null }
+/**
+ * A finished village whose screening coverage (percent) is under the mop-up threshold.
+ * Counts the API leaves out stay null, so they show as "—" rather than an invented 0.
+ */
+export interface MopUpVillage { id: string; name: string; enumerated: number | null; screened: number | null; coverage: number | null }
 
 export interface CampsData {
   camps: Camp[];

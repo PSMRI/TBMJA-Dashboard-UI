@@ -36,6 +36,14 @@ export function useAssistant({ resolver = exactMatchResolver, questions = QUESTI
   const to = dayLabel(query.filters.to ?? filterData?.period.to);
   const period = from && to ? `${from} – ${to}` : null;
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  // Answers belong to the filters they were asked with. When the filters change the chat starts again, and a reply
+  // still loading is dropped because its message is gone. The key is a string: `query.context` is a new object each render.
+  const scope = JSON.stringify(query.context);
+  const [answeredScope, setAnsweredScope] = useState(scope);
+  if (answeredScope !== scope) {
+    setAnsweredScope(scope);
+    setMessages([]);
+  }
   const lastId = useRef(0);
   const busy = messages.some((message) => message.from === "assistant" && message.reply === null);
 
