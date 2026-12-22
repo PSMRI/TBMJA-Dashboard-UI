@@ -11,9 +11,9 @@ import { MonitoringTable } from "./MonitoringTable";
 
 export function FcsdsPage() {
   const { data, status, context } = useProgrammeIndicators();
-  // Live data names its own source; the typed names stay as the demo-mode fallback.
+  // The API names the source of the numbers; with none named, no source is shown.
   const apiSource = useChartExplanation("indicators", undefined, context)?.source;
-  const sources = (typed: string[]) => (apiSource ? [apiSource] : typed);
+  const sources = () => (apiSource ? [apiSource] : []);
 
   if (status === "failed") {
     return <div className="flex h-64 items-center justify-center text-sm text-bad">Could not load the FC-SDS report.</div>;
@@ -38,7 +38,7 @@ export function FcsdsPage() {
         <PanelBody className="p-0">
           <MonitoringTable sections={data.sections} monthLabels={data.monthLabels} quarterName={data.quarterName} actualLabel={data.actualLabel} />
         </PanelBody>
-        <PanelFooter sources={sources(["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"])} />
+        <PanelFooter sources={sources()} />
       </Panel>
 
       <p className="text-[11px] text-ink-3">
@@ -63,7 +63,7 @@ export function FcsdsPage() {
             today. Green ≥95% of pace · amber 80–95% · red below 80%.
           </p>
         </PanelBody>
-        <PanelFooter sources={sources(["FCSDS_report", "5 FCSDS Monitoring 2026.xlsx (targets)"])} />
+        <PanelFooter sources={sources()} />
       </Panel>
 
       <div className="grid gap-4 xl:grid-cols-2">
@@ -80,7 +80,7 @@ export function FcsdsPage() {
               ]}
             />
           </PanelBody>
-          <PanelFooter sources={sources(["TBMJA_Datasetv1"])} />
+          <PanelFooter sources={sources()} />
         </Panel>
 
         <Panel>
@@ -96,7 +96,7 @@ export function FcsdsPage() {
               ]}
             />
           </PanelBody>
-          <PanelFooter sources={sources(["TBMJA_Datasetv1"])} />
+          <PanelFooter sources={sources()} />
         </Panel>
       </div>
 

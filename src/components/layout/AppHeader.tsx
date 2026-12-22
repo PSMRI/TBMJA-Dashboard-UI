@@ -10,18 +10,13 @@ import { NAV, isActive } from "./navigation";
 export function AppHeader({
   session,
   dataRefreshedAt,
-  teamsNotSynced,
-  totalTeams,
   needsActionBadge,
   onSignOut,
 }: {
   session: Session;
   dataRefreshedAt: string;
-  /** Null when no source reports it (live data), so the line is left out rather than shown with a made-up figure. */
-  teamsNotSynced: number | null;
-  totalTeams: number | null;
   needsActionBadge: number;
-  /** Given only when sign-in is real; the demo has nothing to sign out of. */
+  /** Ends the session; the button is left out where a screen has no session to end. */
   onSignOut?: () => void;
 }) {
   const pathname = usePathname();
@@ -48,12 +43,6 @@ export function AppHeader({
 
         <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-white/70">
           <span>Data refreshed {dataRefreshedAt}</span>
-          {teamsNotSynced !== null && totalTeams !== null && (
-            <button className="inline-flex items-center gap-1.5 hover:text-white">
-              <span className="h-2 w-2 rounded-full bg-[#f2b84b]" aria-hidden="true" />
-              {teamsNotSynced} of {totalTeams} block teams not synced
-            </button>
-          )}
           <span className="rounded-full bg-white/15 px-2.5 py-0.5 font-medium text-white">
             {session.scopeLabel}
           </span>

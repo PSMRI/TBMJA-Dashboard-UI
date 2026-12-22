@@ -31,7 +31,7 @@ export type ExplanationSource = keyof typeof SOURCES;
  * Reads the `explanation` the API sent with a chart's data, straight from the
  * RTK Query cache entry the feature hook already fetched (same filters, same
  * session). Returns undefined when nothing was fetched or the API sent none, so
- * demo/sample screens simply show no info button. `context` overrides the shared filters. `scope` limits a shared
+ * screens without a source simply show no info button. `context` overrides the shared filters. `scope` limits a shared
  * explanation to one chart's metrics (see pickExplanation).
  */
 export function useChartExplanation(source: ExplanationSource, scope?: string, context?: ApiQueryContext): ChartExplanation | undefined {

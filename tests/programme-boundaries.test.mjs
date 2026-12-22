@@ -13,10 +13,7 @@ import { apiErrorMessage } from "../src/lib/api/errors.ts";
 // Hooks read the filter profile of the current screen; these tests run on one that keeps the default filters.
 process.env.TBMJA_TEST_NAVIGATION = "true";
 globalThis.__testLocation = { pathname: "/beneficiaries" };
-// Another module must remain able to query when geography uses demo data.
-process.env.NEXT_PUBLIC_FILTERS_SOURCE = "demo";
 const { useProgrammeQuery } = await import("../src/lib/hooks/useProgrammeQuery.ts");
-const { USE_API_FILTERS } = await import("../src/lib/programme/config.ts");
 
 function readQuery({ filters = INITIAL_FILTERS, session = { userId: "user-a" }, options } = {}) {
   const store = configureStore({ reducer: {
@@ -29,11 +26,8 @@ function readQuery({ filters = INITIAL_FILTERS, session = { userId: "user-a" }, 
   return query;
 }
 
-test("request readiness is chosen by each feature independently of geography mode", () => {
-  assert.equal(USE_API_FILTERS, false);
+test("a signed-in session with valid filters is ready to query", () => {
   assert.equal(readQuery().skip, false);
-  assert.equal(readQuery({ options: { enabled: true } }).skip, false);
-  assert.equal(readQuery({ options: { enabled: false } }).skip, true);
   assert.deepEqual(readQuery().context, { params: {}, sessionKey: "user-a" });
 });
 

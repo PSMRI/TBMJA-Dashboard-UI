@@ -21,7 +21,7 @@ export interface AgeingBucket {
 
 export interface NeedsActionQueue {
   id: string;
-  /** The API list behind this queue; names its explanation. Absent for sample data. */
+  /** The API list behind this queue; names its explanation. Absent when the API names none. */
   key?: string;
   title: string;
   subtitle: string;
@@ -38,9 +38,9 @@ export interface NeedsActionQueue {
   sources: string[];
   /** The API's own definition of the list, shown on hover. */
   rule?: string;
-  /** Why there are no rows, shown in their place. Absent for sample data. */
+  /** Why there are no rows, shown in their place. Absent when the API names none. */
   unavailable?: string;
-  /** The Beneficiaries list that opens these people. Absent for sample data. */
+  /** The Beneficiaries list that opens these people. Absent when the API names none. */
   href?: string;
   /** The data has no way to produce this queue, so it never has a count and must not hold the tab badge back. */
   untracked?: boolean;
@@ -64,7 +64,7 @@ export interface SupportingList {
   sources: string[];
   /** Which part of the API's explanation describes this panel. Absent when it has none. */
   explainScope?: string;
-  /** Why there are no rows, shown in their place. Absent for sample data. */
+  /** Why there are no rows, shown in their place. Absent when the API names none. */
   unavailable?: string;
 }
 

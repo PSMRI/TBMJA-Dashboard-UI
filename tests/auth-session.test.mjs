@@ -3,7 +3,6 @@ import assert from "node:assert/strict";
 import * as fixture from "./fixtures/login.mjs";
 
 process.env.NEXT_PUBLIC_API_BASE_URL = "https://java.test";
-process.env.NEXT_PUBLIC_AUTH_SOURCE = "api";
 process.env.NEXT_PUBLIC_AUTH_BASE_URL = "https://auth.test/common-api";
 const stored = new Map();
 globalThis.window = { sessionStorage: { getItem: (k) => stored.get(k) ?? null, setItem: (k, v) => stored.set(k, String(v)), removeItem: (k) => stored.delete(k) } };

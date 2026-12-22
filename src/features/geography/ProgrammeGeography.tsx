@@ -1,8 +1,8 @@
 "use client";
 
 import { GeographyPanel } from "./GeographyPanel";
-import { useProgrammeGeography, type SampleReach } from "./useProgrammeGeography";
+import { useProgrammeGeography, type ReachInput } from "./useProgrammeGeography";
 
-export function ProgrammeGeography({ sample, onVillagesClick }: { sample: SampleReach; onVillagesClick?: () => void }) {
-  return <GeographyPanel {...useProgrammeGeography(sample)} onVillagesClick={onVillagesClick} />;
+export function ProgrammeGeography({ overview, onVillagesClick }: { overview: ReachInput; onVillagesClick?: () => void }) {
+  return <GeographyPanel {...useProgrammeGeography(overview)} onVillagesClick={onVillagesClick} />;
 }

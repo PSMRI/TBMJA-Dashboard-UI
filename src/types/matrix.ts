@@ -6,7 +6,7 @@ export interface MatrixRow {
   group: "sex" | "age" | "overlap" | "total";
   /** People who completed TB symptom screening (the API's `sym`). */
   screened: number;
-  /** Share of the group's screening visits that included symptom screening; absent in sample data. */
+  /** Share of the group's screening visits that included symptom screening. */
   screenedPct?: number | null;
   cxrDone: number;
   truenatDone: number;

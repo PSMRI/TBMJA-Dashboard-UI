@@ -10,40 +10,24 @@ npm install
 npm run dev          # http://localhost:3000
 ```
 
-Copy `.env.example` to `.env.local` to connect the geography filters to Java:
+Copy `.env.example` to `.env.local`. Every screen reads the programme API and
+signing in uses the real login service; there is no sample-data mode.
 
 ```dotenv
-NEXT_PUBLIC_API_BASE_URL=https://unmarked-parkway-national.ngrok-free.dev
-NEXT_PUBLIC_FILTERS_SOURCE=api
-NEXT_PUBLIC_CAMPS_SOURCE=api
-NEXT_PUBLIC_DASHBOARD_SOURCE=api
+NEXT_PUBLIC_API_BASE_URL=/tbmja-api
+NEXT_PUBLIC_AUTH_BASE_URL=/common-api
+BACKEND_PROXY_TARGET=https://uatstoptb.piramalswasthya.org
 NEXT_PUBLIC_NGROK_SKIP_WARNING=true
-NEXT_PUBLIC_LIVE_OUTCOMES_ENABLED=false
 ```
 
 Restart the dev server after changing these values; public environment variables
 are compiled into production builds. `NEXT_PUBLIC_API_BASE_URL` is the server
-origin, without `/api`. For same-origin Java hosting it can be empty when
-`NEXT_PUBLIC_FILTERS_SOURCE=api` is explicit.
-
-The existing geography dropdowns and compact programme-reach strip use the Java
-API without changing the original dummy-data layout. Search, list, CSV export and
-administration queries are available in the API layer; no extra controls or panels
-are added for them. Camps, Overview, Screening and the FC-SDS indicator table now
-use the shared API layer when their feature modes are `api`. Needs action,
-Cascade, Beneficiaries and Teams & data retain their existing sample integrations.
-The older optional Overview outcomes overlay is disabled by the example
-configuration and is bypassed by the new dashboard hook in API mode.
-
-Set `NEXT_PUBLIC_FILTERS_SOURCE`, `NEXT_PUBLIC_CAMPS_SOURCE` and
-`NEXT_PUBLIC_DASHBOARD_SOURCE` to `demo` for the original sample experience.
-Each mode defaults to `api` when a base URL is configured; same-origin hosting
-requires explicit `api` modes when the base URL is empty. An API error
-never falls back to sample filter options. A temporary JWT can be configured in
-ignored `.env.local` as `NEXT_PUBLIC_API_JWT_TOKEN`; browser requests send it in
-the Java API's `Jwttoken` header. Login and token refresh APIs remain pending.
-Synthetic role scope is not sent to Java. Existing browser cookies are included. Request failures are available through the existing
-filter bar's tooltip and an accessible, visually hidden alert.
+origin or path prefix, without `/api`. Without it the dashboard has nothing to
+call and every screen shows its error state. A failed request never falls back
+to sample data. The signed-in user's token comes from the login service and is
+sent in the Java API's `Jwttoken` header; the browser also sends its HttpOnly
+sign-in cookie. Request failures are available through the filter bar's tooltip
+and an accessible, visually hidden alert.
 
 For cross-origin requests, Java must allow the frontend origin and credentials.
 When the ngrok warning header is enabled, allow `ngrok-skip-browser-warning` in
@@ -74,10 +58,8 @@ Shared boundaries are kept separate:
   suggestions, adapters and dependent Redux selection resets.
 - `types/filters.ts` owns `SelectedGeography`; Redux does not depend on an API
   response contract to describe its selected values.
-- Feature hooks call `useProgrammeQuery({ enabled })` with their own source
-  decision. The shared hook checks session readiness and filter validation;
-  it does not gate another module on geography's API mode. Geography callers
-  still pass the existing `USE_API_FILTERS` value, preserving current behavior.
+- Feature hooks call `useProgrammeQuery()`. The shared hook checks session
+  readiness and filter validation before a request is sent.
 - Reach counts and village interactions use stable geography levels rather
   than display labels. The existing labels, markup and styling are retained.
 
@@ -96,7 +78,7 @@ same programme filters; keep other endpoint-specific parameters in that module.
 - Higher-level changes clear child selections. The response's `applied` IDs
   reconcile server-resolved parents/defaults into Redux. Only the current query's
   response populates the controls; requests/cache entries are keyed by filters
-  and the demo session identifier. The session identifier is not sent to Java.
+  and the signed-in user identifier. The identifier is not sent to Java.
 - Loading disables geography selection without changing the layout. Invalid
   response contracts and API failures do not fall back to sample options. No auth
   bypass is implemented.
@@ -134,8 +116,8 @@ response: its adapter supports named option lists like the filter adapter, pendi
 confirmation of the Java success contract.
 
 `GeographyPanel` renders the original inline reach strip. `useProgrammeGeography`
-supplies API counts in API mode and sample counts in demo mode. Loading/error
-values are shown as unavailable rather than replaced with sample counts. The
+supplies the API counts. Loading/error values are shown as unavailable rather
+than replaced with made-up counts. The
 original Villages click still opens `/villages`; other totals have no new actions.
 The geo response does not supply the original stale-team count, so that optional
 value is omitted in API mode rather than relabeling a different metric. Other
@@ -143,11 +125,9 @@ geography controls and all authentication APIs are unchanged.
 
 ## Shared JWT header
 
-`lib/api/authToken.ts` owns the browser token source. For this temporary setup,
-set `NEXT_PUBLIC_API_JWT_TOKEN` in ignored `.env.local` and restart the dev server.
-This value is browser-visible and compiled into the frontend build, so do not
-commit a real token or use the temporary bootstrap for production authentication.
-The actual supplied token is not present in `.env.example` or tracked source.
+`lib/api/authToken.ts` owns the browser token source. The only token is the one
+the login service returned; it is held in memory and never compiled into the
+bundle. Never put secrets in `NEXT_PUBLIC_` variables.
 
 `lib/api/headers.ts` applies `Jwttoken: <token>` without a Bearer prefix.
 `baseQuery`, the legacy `apiGet`, and the optional legacy outcomes request all use
@@ -196,8 +176,7 @@ and matching `contracts`/`adapters` files. No additional store registration is n
 | `/api/dashboard/weekly` | Existing weekly screened line and screened sparkline |
 | `/api/dashboard/analysis` | Existing Overview coverage denominator if enumeration is unavailable |
 
-Feature hooks select API or demo behavior. API mode does not dispatch the legacy
-sample-loading thunk for those screens. Only data for the current parameters is
+Feature hooks read the API only. Only data for the current parameters is
 rendered; old selections cannot populate a new selection. Required-query errors
 use the screens' existing failure states. Secondary Overview failures leave their
 values unavailable, with the error in the existing page container's tooltip.
@@ -240,22 +219,8 @@ network requests and no browser testing is performed.
 
 ## Signing in
 
-Any of these usernames with password `Demo@123` (the password is not checked —
-authentication is a backend integration, not yet wired):
-
-| Username | Role | Sees |
-|---|---|---|
-| `national.admin` | National Admin | All states |
-| `state.admin` | State Admin | One state |
-| `district.admin` | District Admin | One district |
-| `block.admin` | Block/TU Admin | One TB unit |
-| `phi.admin` | PHI Admin | One PHI |
-| `village.user` | Village User | One village |
-| `campteam.lead` | Camp Team Lead | One camp team |
-
-In demo filter mode, filters are pre-set to the role's sample scope. In API mode,
-those synthetic geography IDs are not used: the Java server must enforce the
-actual user's permissions when authentication is integrated.
+Sign in with a real account from the Stop TB login service (`NEXT_PUBLIC_AUTH_BASE_URL`).
+The server resolves the user's role and scope; the browser only reflects it.
 
 ## What is built
 
@@ -282,10 +247,8 @@ src/
   types/          domain types
 ```
 
-Feature hooks read geography, camp and supported dashboard API data using
-generated RTK Query hooks and keep selected values in the existing filters slice.
-Unintegrated domains still read Redux slices whose fetchers derive sample data. Their future integration includes
-response contracts, adapters where needed, and connecting any unfinished controls.
+Feature hooks read geography, camp and dashboard API data using generated
+RTK Query hooks and keep selected values in the existing filters slice.
 
 ## Verification scripts
 
@@ -295,38 +258,28 @@ The API-layer tests run without a browser, dev server or network connection:
 npm run test:api  # Node >=22.15; API contracts, cache/errors, CSV and original UI markup
 ```
 
-`tests/fixtures/original-ui.json` captures the original dummy UI's static markup.
-Regression tests compare national, district and village filter states and the
-compact reach strip against that baseline. `tests/fixtures/dashboard-ui.json`
-also captures Overview, Villages, selected-village summary, Screening and FC-SDS
-before the camp/dashboard integration. Exact markup comparisons protect those
-screens in demo mode. The test runner preloads the existing Recharts dependency
+`tests/fixtures/original-ui.json` captures the filter bar and compact reach strip
+markup; regression tests compare national, district and village filter states
+against it. The test runner preloads the existing Recharts dependency
 to avoid a Node 22 CommonJS loader interop issue. These checks do not launch a browser.
 
-The existing browser scripts below need demo filter mode and a dev server on port 3101
-(`npm run dev -- -p 3101`).
+The browser scripts below are manual and need a dev server on port 3101
+(`npm run dev -- -p 3101`) and a real sign-in; some still log in with the retired
+sample accounts and need updating before they can run.
 
 | Script | Checks |
 |---|---|
 | `node scripts/audit.mjs` | Every tab at 1440/1280/1024 px, across six roles |
 | `node scripts/a11y.mjs` | Labels on charts, selects and tables; keyboard focus |
 | `node scripts/filter-matrix.mjs` | Every state/district/period combination returns data |
-| `node scripts/race.mjs` | Rapid filter changes never leave stale data on screen |
 | `node scripts/fr1-day1..4.mjs` | Per-requirement checks for each FR-1 block |
 | `node scripts/live-check.mjs` | Whether the live API is reachable and authenticated |
-
-`race.mjs` needs randomised latency to be meaningful:
-
-```bash
-NEXT_PUBLIC_LATENCY_CHAOS=1400 npm run dev -- -p 3103
-PORT=3103 node scripts/race.mjs
-```
 
 ## Known gaps
 
 - Authentication, OTP and server-enforced scope are backend work. Role scope is
   applied in the browser today, so it shapes the view but protects nothing.
-- Lists page and filter in the browser. Fine at demo scale, not at national
+- Lists page and filter in the browser. Fine at small scale, not at national
   volumes — server-side paging and virtualisation are needed before real data.
 - Masking is applied where data is produced; in production it must happen on
   the server so an unmasked value never reaches the browser.
