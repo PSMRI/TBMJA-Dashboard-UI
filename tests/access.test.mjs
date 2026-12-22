@@ -95,9 +95,9 @@ test("the menu lists the other modules: Fleet opens its console in a new tab; In
   const html = menu();
   for (const name of ["Inventory", "Micro Planning", "Fleet", "Admin &amp; masters"]) assert.match(html, new RegExp(name));
   assert.match(html, /<a href="https:\/\/stoptb\.piramalswasthya\.org\/fleet-api\/" target="_blank" rel="noopener noreferrer"[^>]*>/);
-  // Placeholders are not links; only the dashboard pages and Fleet are.
+  // Placeholders are not links; only the dashboard pages, the assistant and Fleet are.
   assert.equal((html.match(/aria-disabled="true"/g) ?? []).length, 3);
-  assert.equal((html.match(/<a href=/g) ?? []).length, 1 + 8);
+  assert.equal((html.match(/<a href=/g) ?? []).length, 1 + 8 + 1);
   // Roles can hide them like any page.
   const limited = menu({ session: { ...session, permissions: ["overview"] } });
   assert.doesNotMatch(limited, /Fleet|Inventory/);
@@ -114,6 +114,9 @@ test("the header lists the dashboard pages and the side menu the other modules, 
   for (const name of ["Fleet", "Inventory", "Micro Planning", "Admin &amp; masters"]) assert.match(side, new RegExp(name));
   assert.equal((side.match(/Soon<\/span>/g) ?? []).length, 3);
   assert.doesNotMatch(side, /Overview|Villages/);
+  // The assistant opens in place from the side menu, not from the header tabs.
+  assert.match(side, /<a [^>]*href="\/assistant"[^>]*>[\s\S]*Ask the Assistant/);
+  assert.doesNotMatch(header, /Ask the Assistant/);
   // With every module hidden the side menu is not drawn at all.
   assert.equal(renderToStaticMarkup(createElement(AppSidebar, { session: { ...session, permissions: ["overview"] } })), "");
 });

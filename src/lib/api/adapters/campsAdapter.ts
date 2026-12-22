@@ -37,7 +37,7 @@ export function parseCamps(raw: unknown): CampsData {
       const row = record(value, "mopUpVillage");
       const id = identifier(row.villageId, "mopUpVillage.villageId");
       const name = optionalText(row.villageName);
-      return id && name ? [{ id, name, enumerated: optionalCount(row.enumerated) ?? 0, screened: optionalCount(row.screened) ?? 0, coverage: typeof row.coverage === "number" && row.coverage >= 0 ? row.coverage : null }] : [];
+      return id && name ? [{ id, name, enumerated: optionalCount(row.enumerated), screened: optionalCount(row.screened), coverage: typeof row.coverage === "number" && row.coverage >= 0 ? row.coverage : null }] : [];
     })
     : null;
   return {

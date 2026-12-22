@@ -218,16 +218,23 @@ test("cascade benchmarks come from outcomes and unscreened; missing counts stay 
   assert.equal(rows.length, 12);
   assert.equal(row("Screening coverage").result, `${(7970 / 10184 * 100).toFixed(1)}%`);
   assert.equal(row("Screening coverage").numerator, "7,970");
-  assert.equal(row("NAAT completion").result, "82.5%");
+  // Truenat completion is Truenat done ÷ presumptive (tnEligible), as on Overview and in the backend.
+  assert.equal(row("NAAT completion").result, `${(33 / 7931 * 100).toFixed(1)}%`);
+  assert.equal(row("NAAT completion").denominator, "7,931");
   assert.equal(row("Presumptive % of screened").numerator, "7,931");
   assert.equal(row("Treatment initiation").denominator, "22");
   assert.deepEqual([row("RR/MDR-TB treatment initiation").numerator, row("RR/MDR-TB treatment initiation").denominator], ["0", "8"]);
   assert.equal(row("Number needed to screen").result, "362");
   assert.equal(row("Diagnosed, not yet on treatment").result, "20");
   assert.equal(row("Diagnosed, not yet on treatment").status, "red");
+  // Initiation and "not on treatment" use everyone diagnosed (2.0), not only confirmed cases, like the backend's noTx.
+  const fewerConfirmed = cascadeModel(parseOutcomes({ ...fixture.outcomes, conf: 10 })).benchmarkTable;
+  const confRow = (name) => fewerConfirmed.find((r) => r.indicator === name);
+  assert.deepEqual([confRow("Treatment initiation").denominator, confRow("Treatment initiation").result], ["22", `${(2 / 22 * 100).toFixed(1)}%`]);
+  assert.equal(confRow("Diagnosed, not yet on treatment").result, "20");
   // Without the optional counts, those rows show "—" and no status instead of a made-up 0.
   const bare = cascadeModel(parseOutcomes(fixture.outcomes)).benchmarkTable;
-  for (const name of ["Abnormal CXR %", "NAAT completion", "Screening coverage"]) {
+  for (const name of ["Abnormal CXR %", "Screening coverage"]) {
     const missing = bare.find((r) => r.indicator === name);
     assert.equal(missing.result, "—", name);
     assert.equal(missing.status, null, name);
@@ -557,6 +564,10 @@ test("mop-up panel is filled from the camps API's mopUpVillages", () => {
   assert.deepEqual(panel(parsed.mopUpVillages).rows.map((row) => row.key), ["5443", "1"]);
   assert.match(panel(null).unavailable, /Not available/);
   assert.match(panel([]).unavailable, /No finished villages/);
+  // Counts the API leaves out stay unavailable; an explicit 0 (Abhali above) is kept.
+  const [missing] = parseCamps({ ...camps, mopUpVillages: [{ villageId: 7, villageName: "Gamma", coverage: 20 }] }).mopUpVillages;
+  assert.deepEqual([missing.screened, missing.enumerated], [null, null]);
+  assert.deepEqual(panel([missing]).rows.map((row) => row.context), ["— of —"]);
 });
 
 test("stale block teams are named from the camps list", () => {

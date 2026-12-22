@@ -19,6 +19,8 @@ const BY_DATE_BASIS: FilterProfile = { periods: [], dateBasis: true, rangeAlways
 /** Add a screen here once its API accepts `dateBasis`. */
 const PROFILES: Partial<Record<Screen, FilterProfile>> = {
   overview: BY_DATE_BASIS, villages: BY_DATE_BASIS, screening: BY_DATE_BASIS, "needs-action": BY_DATE_BASIS, cascade: BY_DATE_BASIS, fcsds: BY_DATE_BASIS,
+  // The assistant answers with the same filters as the pages it links to.
+  assistant: BY_DATE_BASIS,
 };
 
 export function filterProfileFor(pathname: string | null): FilterProfile {
